@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl" class="forest"><head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>flashcards.</title>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -44,10 +44,26 @@
             box-sizing: border-box;
         }
 
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            overscroll-behavior-x: none;
+        }
+
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             transition: background-color 0.2s ease, color 0.2s ease;
-            overflow-x: hidden;
+        }
+
+        /* Blokada przewijania strony w trybie Study na telefonie */
+        html.study-locked,
+        html.study-locked body {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden !important;
+            overscroll-behavior: none !important;
         }
 
         /* Motywy kolorystyczne */
@@ -64,20 +80,31 @@
             color: #f4f4f5;
         }
 
-        /* Karty fiszek w trybie nauki */
+        /* Karty fiszek */
         .flashcard-perspective {
             perspective: 1400px;
-            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        html.study-locked .flashcard-perspective {
+            touch-action: none;
         }
         .flashcard-inner {
             position: relative;
             width: 100%;
-            min-height: 340px;
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            height: 340px;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
             transform-style: preserve-3d;
+            will-change: transform;
+        }
+        html.study-locked .flashcard-inner {
+            height: 100%;
+            min-height: 290px;
+            max-height: 440px;
+            touch-action: none;
         }
         .flashcard-inner.is-dragging {
-            transition: none;
+            transition: none !important;
         }
         .flashcard-inner.is-flipped {
             transform: rotateY(180deg);
@@ -90,7 +117,7 @@
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
             border-radius: 1.5rem;
-            padding: 2rem;
+            padding: 1.75rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -100,7 +127,7 @@
             transform: rotateY(180deg);
         }
 
-        /* Wygląd kart w motywie Forest (domyślny) */
+        /* Wygląd kart w motywach */
         html.forest .flashcard-face {
             background: linear-gradient(145deg, #25462e 0%, #17301e 100%);
             color: #f4f7f2;
@@ -117,7 +144,7 @@
             border: 1px solid #2e343d;
         }
 
-        /* Wyróżnienie markerem (Highlight) */
+        /* Marker */
         mark.hl,
         mark {
             background-color: #fef08a;
@@ -149,7 +176,7 @@
             border-color: rgba(255, 255, 255, 0.22);
         }
 
-        /* Listy punktowane wewnątrz edytora i kart */
+        /* Listy punktowane */
         [contenteditable] ul,
         .flashcard-face ul {
             list-style-type: disc;
@@ -163,7 +190,6 @@
             margin-bottom: 0.15rem;
         }
 
-        /* Placeholder dla pól contenteditable */
         [contenteditable][data-placeholder]:empty:before {
             content: attr(data-placeholder);
             color: #9ca3af;
@@ -171,7 +197,6 @@
             display: block;
         }
 
-        /* Pasek przewijania */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -187,7 +212,6 @@
     <!-- Top Navigation Bar -->
     <header id="top-header" class="sticky top-0 z-30 backdrop-blur-md border-b border-forest-200 bg-[#f4f7f2]/90 transition-colors">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <!-- Brand & Back Action -->
             <div class="flex items-center gap-3 min-w-0">
                 <button onclick="app.navigate('home')" class="text-xl font-bold tracking-tight hover:opacity-80 transition-opacity cursor-pointer flex items-center">
                     <span>flashcards</span><span class="text-forest-600 dark:text-emerald-400">.</span>
@@ -195,28 +219,23 @@
                 <span id="header-context-badge" class="hidden sm:inline-block truncate max-w-[240px] text-xs font-medium px-2.5 py-1 rounded-full"></span>
             </div>
 
-            <!-- Global Controls -->
             <div class="flex items-center gap-1.5 sm:gap-2">
-                <!-- Export JSON -->
                 <button onclick="app.exportAllJSON()" id="btn-export-all" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer flex items-center gap-1.5 border-forest-200 bg-white/80 text-forest-800 hover:bg-forest-100">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                     <span class="hidden md:inline" id="lbl-export">Eksportuj</span>
                 </button>
 
-                <!-- Import JSON -->
                 <label id="btn-import-all" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer flex items-center gap-1.5 border-forest-200 bg-white/80 text-forest-800 hover:bg-forest-100">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
                     <span class="hidden md:inline" id="lbl-import">Importuj</span>
                     <input type="file" accept=".json" onchange="app.importJSON(event)" class="hidden">
                 </label>
 
-                <!-- Theme Switcher -->
                 <button onclick="app.cycleTheme()" id="btn-theme" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer flex items-center gap-1.5 border-forest-200 bg-white/80 text-forest-800 hover:bg-forest-100">
                     <span id="theme-icon">🌿</span>
                     <span id="theme-label" class="hidden sm:inline">Las</span>
                 </button>
 
-                <!-- Language Switcher -->
                 <button onclick="app.toggleLanguage()" id="btn-lang" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer flex items-center gap-1.5 border-forest-200 bg-white/80 text-forest-800 hover:bg-forest-100">PL</button>
             </div>
         </div>
@@ -225,10 +244,10 @@
     <!-- Main Application Root -->
     <main id="app-root" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10"></main>
 
-    <!-- Single Auto-Dismissing Toast Container -->
+    <!-- Toast -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none"></div>
 
-    <!-- Folder Create / Rename Modal -->
+    <!-- Folder Modal -->
     <div id="folder-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4">
         <div class="bg-white dark:bg-[#1e2227] text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
             <h3 id="folder-modal-title" class="text-lg font-semibold">Nowy folder</h3>
@@ -242,7 +261,7 @@
         </div>
     </div>
 
-    <!-- Confirmation Modal -->
+    <!-- Confirm Modal -->
     <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4">
         <div class="bg-white dark:bg-[#1e2227] text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
             <h3 id="confirm-modal-title" class="text-lg font-semibold">Potwierdź</h3>
@@ -254,7 +273,7 @@
         </div>
     </div>
 
-    <!-- Fullscreen Image Lightbox -->
+    <!-- Lightbox -->
     <div id="lightbox-modal" onclick="app.closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-xs p-4 cursor-zoom-out">
         <img id="lightbox-img" src="" alt="Podgląd" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain">
     </div>
@@ -290,7 +309,6 @@
                 deleteBtn: 'Usuń',
                 saveBtn: 'Zapisz',
 
-                // Sekcje główne: niezkategoryzowane vs foldery
                 uncategorizedSectionTitle: 'Zestawy bez folderu',
                 foldersSectionTitle: 'Foldery',
                 emptyUncategorizedMsg: 'Brak zestawów bez folderu.',
@@ -311,7 +329,6 @@
                 toastDeckMovedToFolder: (name) => name ? `Przeniesiono do: ${name}` : 'Przeniesiono do zestawów bez folderu',
                 toastFolderNameRequired: 'Podaj nazwę folderu',
 
-                // Edytor
                 backToDecks: 'Wróć do zestawów',
                 saveDeckBtn: 'Zapisz zestaw',
                 deckTitleLabel: 'Tytuł zestawu',
@@ -337,39 +354,32 @@
                 removeCardTitle: 'Usuń fiszkę',
                 addCardBtn: 'Dodaj kolejną fiszkę',
 
-                // Przeglądanie vs Sortowanie (Study)
-                browseModeBtn: 'Przeglądanie',
-                sortStudyBtn: 'Ucz się (Sortuj)',
-                sortingActiveBadge: 'Tryb sortowania',
-                browsingActiveBadge: 'Zwykłe przeglądanie',
+                studyBtn: 'Study',
                 swipeHintSort: 'Przesuń w prawo = Umiem • w lewo = Powtórz',
                 shuffleBtn: 'Tasuj',
                 startWithBack: 'Zacznij od definicji',
-                cardProgress: (curr, total) => `Karta ${curr} z ${total}`,
+                cardProgress: (curr, total) => `${curr} / ${total}`,
                 clickToFlip: 'Kliknij kartę lub naciśnij Spację, aby obrócić',
                 stillLearningBtn: 'Powtórz',
                 knowItBtn: 'Umiem',
                 prevCardBtn: 'Poprzednia',
                 nextCardBtn: 'Następna',
-                summaryHeading: 'Podsumowanie sortowania',
+                summaryHeading: 'Podsumowanie Study',
                 summaryMastered: 'Opanowane (Umiem)',
                 summaryToReview: 'Do powtórki',
                 summaryPerfectMsg: 'Świetna robota! Opanowałeś wszystkie fiszki w tym zestawie.',
                 summaryKeepGoingMsg: (n) => `Masz jeszcze ${n} ${n === 1 ? 'fiszkę' : (n < 5 ? 'fiszki' : 'fiszek')} do powtórzenia.`,
-                continueLearningBtn: 'Sortuj ponownie trudne',
-                restartFlashcardsBtn: 'Zacznij od nowa',
-                backToHomeBtn: 'Wróć do listy',
+                continueLearningBtn: 'Powtórz trudne',
+                restartFlashcardsBtn: 'Resetuj postęp',
+                backToHomeBtn: 'Wróć do zestawów',
 
-                // Powiadomienia Toast
                 toastDeckSaved: 'Zestaw zapisany',
                 toastTitleRequired: 'Podaj tytuł zestawu przed zapisaniem',
                 toastContentRequired: 'Dodaj treść przynajmniej jednej fiszki',
                 toastMinOneCard: 'Zestaw musi zawierać przynajmniej jedną fiszkę',
                 toastReversed: 'Odwrócono kolejność fiszek',
                 toastShuffled: 'Potasowano fiszki',
-                toastResetCards: 'Zresetowano postęp fiszek',
-                toastSortStarted: 'Rozpoczęto sortowanie fiszek',
-                toastBrowseStarted: 'Tryb zwykłego przeglądania',
+                toastResetCards: 'Zresetowano fiszki do powtórki',
                 toastUndo: 'Cofnięto zmianę (Ctrl+Z)',
                 toastRedo: 'Ponowiono zmianę (Ctrl+Y)',
                 toastImageAdded: 'Dodano i skompresowano zdjęcie',
@@ -412,7 +422,6 @@
                 deleteBtn: 'Delete',
                 saveBtn: 'Save',
 
-                // Home sections: uncategorized vs folders
                 uncategorizedSectionTitle: 'Uncategorized decks',
                 foldersSectionTitle: 'Folders',
                 emptyUncategorizedMsg: 'No uncategorized decks.',
@@ -433,7 +442,6 @@
                 toastDeckMovedToFolder: (name) => name ? `Moved to: ${name}` : 'Moved to uncategorized decks',
                 toastFolderNameRequired: 'Please enter a folder name',
 
-                // Editor
                 backToDecks: 'Back to decks',
                 saveDeckBtn: 'Save deck',
                 deckTitleLabel: 'Deck title',
@@ -459,39 +467,32 @@
                 removeCardTitle: 'Delete card',
                 addCardBtn: 'Add another card',
 
-                // Browsing vs Sorting (Study)
-                browseModeBtn: 'Browse',
-                sortStudyBtn: 'Study (Sort)',
-                sortingActiveBadge: 'Sorting mode',
-                browsingActiveBadge: 'Browse mode',
+                studyBtn: 'Study',
                 swipeHintSort: 'Swipe right = Know it • left = Still learning',
                 shuffleBtn: 'Shuffle',
                 startWithBack: 'Start with definition',
-                cardProgress: (curr, total) => `Card ${curr} of ${total}`,
+                cardProgress: (curr, total) => `${curr} / ${total}`,
                 clickToFlip: 'Click card or press Space to flip',
                 stillLearningBtn: 'Still learning',
                 knowItBtn: 'Know it',
                 prevCardBtn: 'Previous',
                 nextCardBtn: 'Next',
-                summaryHeading: 'Sorting summary',
+                summaryHeading: 'Study summary',
                 summaryMastered: 'Know it',
                 summaryToReview: 'Still learning',
                 summaryPerfectMsg: 'Awesome! You have mastered 100% of the flashcards in this deck.',
                 summaryKeepGoingMsg: (n) => `You still have ${n} ${n === 1 ? 'card' : 'cards'} to review.`,
-                continueLearningBtn: 'Sort remaining cards',
-                restartFlashcardsBtn: 'Restart flashcards',
+                continueLearningBtn: 'Study remaining cards',
+                restartFlashcardsBtn: 'Reset progress',
                 backToHomeBtn: 'Back to decks',
 
-                // Toast notifications
                 toastDeckSaved: 'Deck saved',
                 toastTitleRequired: 'Please enter a deck title before saving',
                 toastContentRequired: 'Add content to at least one card',
                 toastMinOneCard: 'A deck must have at least one card',
                 toastReversed: 'Card order reversed',
                 toastShuffled: 'Deck shuffled',
-                toastResetCards: 'Card progress reset',
-                toastSortStarted: 'Sorting mode started',
-                toastBrowseStarted: 'Browse mode',
+                toastResetCards: 'Card review progress reset',
                 toastUndo: 'Undone (Ctrl+Z)',
                 toastRedo: 'Redone (Ctrl+Y)',
                 toastImageAdded: 'Image added and compressed',
@@ -728,17 +729,15 @@
                 this.decks = [];
                 this.folders = [];
                 this.openFolderMenuDeckId = null;
-                this.currentView = 'home'; // 'home' | 'study' | 'edit'
+                // 'home' | 'browse' (zwykłe przeglądanie) | 'study' (sfokusowany ekran nauki) | 'edit'
+                this.currentView = 'home';
                 this.activeDeck = null;
                 this.toastTimeout = null;
 
                 this.lang = localStorage.getItem('flashcards_lang') || 'pl';
-                this.theme = localStorage.getItem('flashcards_theme') || 'forest'; // 'forest' | 'light' | 'dark'
+                this.theme = localStorage.getItem('flashcards_theme') || 'forest';
 
-                // 'browse' = zwykłe przeglądanie bez sortowania i bez podsumowania na końcu
-                // 'sort' = sortowanie (Ucz się) z licznikami, swipe i podsumowaniem z wykresem na końcu
                 this.studyState = {
-                    sessionMode: 'browse', // 'browse' | 'sort'
                     roundCards: [],
                     sessionResults: {}, // { [card.id]: 'known' | 'learning' }
                     currentIndex: 0,
@@ -749,6 +748,7 @@
 
                 this.swipeState = {
                     active: false,
+                    pointerId: null,
                     startX: 0,
                     startY: 0,
                     deltaX: 0,
@@ -830,15 +830,7 @@
                                 },
                                 {
                                     id: Utils.uid(),
-                                    front: 'Which shortcuts work while studying?',
-                                    frontImage: null,
-                                    back: '<b>Space</b> — flip card<br><b>1</b> — Still learning<br><b>2</b> — Know it<br><b>← / →</b> — navigate',
-                                    backImage: null,
-                                    hard: false
-                                },
-                                {
-                                    id: Utils.uid(),
-                                    front: 'How do you swipe cards on mobile in sorting mode?',
+                                    front: 'How do you swipe cards in Study mode?',
                                     frontImage: null,
                                     back: 'Swipe <b>right</b> = Know it<br>Swipe <b>left</b> = Still learning',
                                     backImage: null,
@@ -855,15 +847,7 @@
                                 },
                                 {
                                     id: Utils.uid(),
-                                    front: 'Jakie skróty działają podczas nauki?',
-                                    frontImage: null,
-                                    back: '<b>Spacja</b> — obrót karty<br><b>1</b> — Powtórz (Still learning)<br><b>2</b> — Umiem (Know it)<br><b>← / →</b> — nawigacja',
-                                    backImage: null,
-                                    hard: false
-                                },
-                                {
-                                    id: Utils.uid(),
-                                    front: 'Jak sortować fiszki gestem na telefonie?',
+                                    front: 'Jak sortować fiszki gestem w trybie Study?',
                                     frontImage: null,
                                     back: 'Przesuń w <b>prawo</b> = Umiem<br>Przesuń w <b>lewo</b> = Powtórz',
                                     backImage: null,
@@ -1155,20 +1139,33 @@
             }
 
             // --- Nawigacja ---
-            async navigate(view, deckId = null, initialSessionMode = 'browse') {
+            async navigate(view, deckId = null) {
                 this.currentView = view;
                 this.openFolderMenuDeckId = null;
                 this.decks = await this.db.getAllDecks();
                 this.folders = await this.db.getAllFolders();
 
+                const header = document.getElementById('top-header');
+                const root = document.getElementById('app-root');
                 const badge = document.getElementById('header-context-badge');
+
+                if (view === 'study') {
+                    document.documentElement.classList.add('study-locked');
+                    if (header) header.classList.add('hidden');
+                    if (root) root.className = 'h-[100dvh] w-full max-w-2xl mx-auto px-4 py-4 flex flex-col justify-between overflow-hidden';
+                } else {
+                    document.documentElement.classList.remove('study-locked');
+                    if (header) header.classList.remove('hidden');
+                    if (root) root.className = 'max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10';
+                }
+
                 if (badge) {
                     badge.classList.add('hidden');
                 }
 
                 if (view === 'home') {
                     this.activeDeck = null;
-                } else if (view === 'study' && deckId) {
+                } else if ((view === 'browse' || view === 'study') && deckId) {
                     const deck = await this.db.getDeck(deckId);
                     if (!deck) return this.navigate('home');
                     let needsSave = false;
@@ -1182,7 +1179,7 @@
                     if (needsSave) await this.db.saveDeck(deck);
 
                     this.activeDeck = deck;
-                    if (badge) {
+                    if (badge && view === 'browse') {
                         badge.textContent = deck.title;
                         badge.className = `hidden sm:inline-block truncate max-w-[260px] text-xs font-medium px-2.5 py-1 rounded-full ${
                             this.theme === 'forest'
@@ -1190,7 +1187,7 @@
                                 : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
                         }`;
                     }
-                    this.startStudySession(deck.cards, initialSessionMode);
+                    this.startSession(deck.cards);
                 } else if (view === 'edit') {
                     if (deckId) {
                         const existing = await this.db.getDeck(deckId);
@@ -1218,7 +1215,9 @@
                 }
 
                 this.render();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (view !== 'study') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
             }
 
             deleteDeckPrompt(deckId, title, event) {
@@ -1326,27 +1325,22 @@
             }
 
             // ====================================================================
-            // PRZEGLĄDANIE VS SORTOWANIE (STUDY) + SWIPE NA TELEFONIE
+            // PRZEGLĄDANIE (BROWSE) I SFOKUSOWANY EKRAN STUDY
             // ====================================================================
-            startStudySession(cardsList, mode = 'browse') {
+            startSession(cardsList) {
                 const clonedCards = (cardsList || []).map(c => ({
                     ...c,
                     id: c.id || Utils.uid(),
                     hard: Boolean(c.hard)
                 }));
-                this.studyState.sessionMode = mode;
                 this.studyState.roundCards = clonedCards;
                 this.studyState.sessionResults = {};
                 this.studyState.currentIndex = 0;
                 this.studyState.isFlipped = false;
                 this.studyState.isCompleted = false;
-            }
-
-            setSessionMode(mode) {
-                if (!this.activeDeck) return;
-                this.startStudySession(this.activeDeck.cards, mode);
-                this.showToast(mode === 'sort' ? this.t('toastSortStarted') : this.t('toastBrowseStarted'));
-                this.render();
+                this.swipeState.active = false;
+                this.swipeState.deltaX = 0;
+                this.swipeState.moved = false;
             }
 
             toggleStartWithBack() {
@@ -1355,18 +1349,18 @@
                 this.render();
             }
 
-            shuffleStudyCards() {
+            shuffleBrowseCards() {
                 const arr = [...this.studyState.roundCards];
                 for (let i = arr.length - 1; i > 0; i--) {
                     const j = Math.floor(Math.random() * (i + 1));
                     [arr[i], arr[j]] = [arr[j], arr[i]];
                 }
-                this.startStudySession(arr, this.studyState.sessionMode);
+                this.startSession(arr);
                 this.showToast(this.t('toastShuffled'));
                 this.render();
             }
 
-            async resetDeckProgressInStudy() {
+            async resetDeckProgress() {
                 if (!this.activeDeck) return;
                 this.activeDeck.cards = (this.activeDeck.cards || []).map(c => ({
                     ...c,
@@ -1374,7 +1368,7 @@
                 }));
                 await this.db.saveDeck(this.activeDeck);
                 this.decks = await this.db.getAllDecks();
-                this.startStudySession(this.activeDeck.cards, this.studyState.sessionMode);
+                this.startSession(this.activeDeck.cards);
                 this.showToast(this.t('toastResetCards'));
                 this.render();
             }
@@ -1399,20 +1393,19 @@
                 inner.style.transform = `translate3d(${dx}px, 0, 0) rotate(${tilt}deg) rotateY(${flipDeg}deg)`;
 
                 if (leftBadge) {
-                    const opacity = dx < -24 ? Math.min(1, (-dx - 24) / 70) : 0;
-                    leftBadge.style.opacity = String(opacity);
+                    leftBadge.style.opacity = dx < -20 ? String(Math.min(1, (-dx - 20) / 65)) : '0';
                 }
                 if (rightBadge) {
-                    const opacity = dx > 24 ? Math.min(1, (dx - 24) / 70) : 0;
-                    rightBadge.style.opacity = String(opacity);
+                    rightBadge.style.opacity = dx > 20 ? String(Math.min(1, (dx - 20) / 65)) : '0';
                 }
             }
 
             handleCardPointerDown(e) {
-                if (this.studyState.sessionMode !== 'sort' || this.studyState.isCompleted) return;
+                if (this.currentView !== 'study' || this.studyState.isCompleted) return;
                 if (e.target.closest('img')) return;
 
                 this.swipeState.active = true;
+                this.swipeState.pointerId = e.pointerId;
                 this.swipeState.startX = e.clientX;
                 this.swipeState.startY = e.clientY;
                 this.swipeState.deltaX = 0;
@@ -1421,10 +1414,10 @@
 
             handleCardPointerMove(e) {
                 if (!this.swipeState.active) return;
-                const dx = e.clientX - this.swipeState.startX;
-                const dy = e.clientY - this.swipeState.startY;
+                if (this.swipeState.pointerId !== null && e.pointerId !== this.swipeState.pointerId) return;
 
-                if (!this.swipeState.moved && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+                const dx = e.clientX - this.swipeState.startX;
+                if (!this.swipeState.moved && Math.abs(dx) > 8) {
                     this.swipeState.moved = true;
                 }
 
@@ -1435,17 +1428,19 @@
                 }
             }
 
-            async handleCardPointerUp() {
+            async handleCardPointerUp(e) {
                 if (!this.swipeState.active) return;
+                if (e && this.swipeState.pointerId !== null && e.pointerId !== this.swipeState.pointerId) return;
+
                 const dx = this.swipeState.deltaX;
                 const wasMoved = this.swipeState.moved;
 
                 this.swipeState.active = false;
+                this.swipeState.pointerId = null;
                 this.swipeState.deltaX = 0;
                 this.swipeState.moved = false;
 
-                if (wasMoved && Math.abs(dx) > 75) {
-                    // Prawo = Umiem ('known'), Lewo = Powtórz ('learning')
+                if (wasMoved && Math.abs(dx) > 70) {
                     const status = dx > 0 ? 'known' : 'learning';
                     await this.rateCurrentCard(status);
                 } else {
@@ -1457,7 +1452,7 @@
             }
 
             async rateCurrentCard(status) {
-                if (this.studyState.sessionMode !== 'sort') return;
+                if (this.currentView !== 'study') return;
                 const cards = this.studyState.roundCards;
                 const currentCard = cards[this.studyState.currentIndex];
                 if (!currentCard) return;
@@ -1482,24 +1477,12 @@
                 this.render();
             }
 
-            stepStudyCard(delta) {
-                if (this.studyState.isCompleted) return;
+            stepBrowseCard(delta) {
+                if (this.currentView !== 'browse') return;
                 const total = this.studyState.roundCards.length;
                 if (total === 0) return;
 
-                if (this.studyState.sessionMode === 'browse') {
-                    // W zwykłym przeglądaniu płynnie przechodzimy po kartach bez podsumowania
-                    const nextIdx = (this.studyState.currentIndex + delta + total) % total;
-                    this.studyState.currentIndex = nextIdx;
-                    this.studyState.isFlipped = false;
-                    this.render();
-                    return;
-                }
-
-                // W trybie sortowania strzałki nawigują po kartach
-                const nextIdx = this.studyState.currentIndex + delta;
-                if (nextIdx < 0 || nextIdx >= total) return;
-                this.studyState.currentIndex = nextIdx;
+                this.studyState.currentIndex = (this.studyState.currentIndex + delta + total) % total;
                 this.studyState.isFlipped = false;
                 this.render();
             }
@@ -1537,9 +1520,9 @@
             async handleSummaryPrimaryAction() {
                 const stats = this.computeRoundStats();
                 if (stats.learningCount === 0) {
-                    await this.resetDeckProgressInStudy();
+                    await this.resetDeckProgress();
                 } else {
-                    this.startStudySession(stats.learningCards, 'sort');
+                    this.startSession(stats.learningCards);
                     this.render();
                 }
             }
@@ -1655,7 +1638,7 @@
                 this.updateToolbarState();
             }
 
-            handleEditableClick(event) {
+            handleEditableClick() {
                 this.updateToolbarState();
             }
 
@@ -1873,11 +1856,21 @@
                 });
 
                 document.addEventListener('pointermove', (e) => {
-                    this.handleCardPointerMove(e);
+                    if (this.currentView === 'study') {
+                        this.handleCardPointerMove(e);
+                    }
                 }, { passive: false });
 
-                document.addEventListener('pointerup', () => {
-                    this.handleCardPointerUp();
+                document.addEventListener('pointerup', (e) => {
+                    if (this.currentView === 'study') {
+                        this.handleCardPointerUp(e);
+                    }
+                });
+
+                document.addEventListener('pointercancel', (e) => {
+                    if (this.currentView === 'study') {
+                        this.handleCardPointerUp(e);
+                    }
                 });
 
                 document.addEventListener('keydown', (e) => {
@@ -1911,22 +1904,29 @@
                         }
                     }
 
-                    if (this.currentView === 'study' && !this.studyState.isCompleted) {
+                    if (this.currentView === 'browse') {
                         if (tag === 'INPUT' || tag === 'TEXTAREA' || isEditable) return;
-
                         if (e.code === 'Space') {
                             e.preventDefault();
                             this.flipCard();
                         } else if (e.key === 'ArrowRight') {
                             e.preventDefault();
-                            this.stepStudyCard(1);
+                            this.stepBrowseCard(1);
                         } else if (e.key === 'ArrowLeft') {
                             e.preventDefault();
-                            this.stepStudyCard(-1);
-                        } else if (this.studyState.sessionMode === 'sort' && e.key === '1') {
+                            this.stepBrowseCard(-1);
+                        }
+                    }
+
+                    if (this.currentView === 'study' && !this.studyState.isCompleted) {
+                        if (tag === 'INPUT' || tag === 'TEXTAREA' || isEditable) return;
+                        if (e.code === 'Space') {
+                            e.preventDefault();
+                            this.flipCard();
+                        } else if (e.key === '1' || e.key === 'ArrowLeft') {
                             e.preventDefault();
                             this.rateCurrentCard('learning');
-                        } else if (this.studyState.sessionMode === 'sort' && e.key === '2') {
+                        } else if (e.key === '2' || e.key === 'ArrowRight') {
                             e.preventDefault();
                             this.rateCurrentCard('known');
                         }
@@ -1943,8 +1943,11 @@
 
                 if (this.currentView === 'home') {
                     root.innerHTML = this.renderHomeView();
+                } else if (this.currentView === 'browse') {
+                    root.innerHTML = this.renderBrowseView();
+                    this.applyCardTransform();
                 } else if (this.currentView === 'study') {
-                    root.innerHTML = this.renderStudyView();
+                    root.innerHTML = this.renderFocusedStudyView();
                     this.applyCardTransform();
                 } else if (this.currentView === 'edit') {
                     root.innerHTML = this.renderEditView();
@@ -1968,7 +1971,7 @@
                     : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300';
 
                 return `
-                    <div onclick="app.navigate('study', '${deck.id}', 'browse')" class="group relative ${cardClass} border rounded-2xl p-6 transition-all cursor-pointer flex flex-col justify-between shadow-2xs hover:shadow-md">
+                    <div onclick="app.navigate('browse', '${deck.id}')" class="group relative ${cardClass} border rounded-2xl p-6 transition-all cursor-pointer flex flex-col justify-between shadow-2xs hover:shadow-md">
                         <div>
                             <div class="flex items-start justify-between gap-3 mb-2">
                                 <h3 class="font-semibold text-lg leading-snug group-hover:opacity-80 transition-opacity">
@@ -1992,8 +1995,8 @@
                             </div>
 
                             <div class="relative flex items-center gap-1" onclick="event.stopPropagation()">
-                                <button onclick="app.navigate('study', '${deck.id}', 'sort')" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${isForest ? 'bg-forest-100 text-forest-800 hover:bg-forest-200' : 'bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700'} transition-colors cursor-pointer mr-1">
-                                    ${this.t('sortStudyBtn')}
+                                <button onclick="app.navigate('study', '${deck.id}')" class="px-3 py-1 rounded-lg text-xs font-semibold ${this.getPrimaryButtonClass()} transition-colors cursor-pointer mr-1">
+                                    ${this.t('studyBtn')}
                                 </button>
 
                                 <div class="relative">
@@ -2038,7 +2041,7 @@
                 `;
             }
 
-            // --- WIDOK 1: EKRAN GŁÓWNY (OSOBNO ZESTAWY BEZ FOLDERU ORAZ FOLDERY) ---
+            // --- WIDOK 1: EKRAN GŁÓWNY ---
             renderHomeView() {
                 const isForest = this.theme === 'forest';
                 const primaryBtn = this.getPrimaryButtonClass();
@@ -2054,7 +2057,6 @@
 
                 return `
                     <div class="space-y-8">
-                        <!-- Header -->
                         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b ${isForest ? 'border-forest-200' : 'border-zinc-200 dark:border-zinc-800'}">
                             <div>
                                 <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">${this.t('yourFlashcardDecks')}</h1>
@@ -2074,7 +2076,6 @@
                             </div>
                         </div>
 
-                        <!-- 1. SEKCJA: ZESTAWY BEZ FOLDERU -->
                         <section class="space-y-4">
                             <div class="flex items-center justify-between">
                                 <h2 class="text-sm font-bold uppercase tracking-wider ${isForest ? 'text-forest-800' : 'text-zinc-600 dark:text-zinc-300'} flex items-center gap-2">
@@ -2094,7 +2095,6 @@
                             `}
                         </section>
 
-                        <!-- 2. SEKCJA: FOLDERY -->
                         <section class="space-y-5">
                             <div class="flex items-center justify-between">
                                 <h2 class="text-sm font-bold uppercase tracking-wider ${isForest ? 'text-forest-800' : 'text-zinc-600 dark:text-zinc-300'} flex items-center gap-2">
@@ -2147,16 +2147,10 @@
                 `;
             }
 
-            // --- WIDOK 2: PRZEGLĄDANIE VS SORTOWANIE (STUDY) ---
-            renderStudyView() {
+            // --- WIDOK 2: ZWYKŁE PRZEGLĄDANIE ZESTAWU (BROWSE) ---
+            renderBrowseView() {
                 const isForest = this.theme === 'forest';
                 const primaryBtn = this.getPrimaryButtonClass();
-                const isSorting = this.studyState.sessionMode === 'sort';
-
-                if (isSorting && this.studyState.isCompleted) {
-                    return this.renderSummaryView();
-                }
-
                 const cards = this.studyState.roundCards;
                 const currentCard = cards[this.studyState.currentIndex];
                 if (!currentCard) return '';
@@ -2172,24 +2166,12 @@
                 const backHtml = Utils.renderLatexInHtml(rawBackHtml);
                 const backImg = this.studyState.startWithBack ? currentCard.frontImage : currentCard.backImage;
 
-                const currentStatus = isSorting ? (this.studyState.sessionResults[currentCard.id] || null) : null;
-                let learningCount = 0;
-                let knownCount = 0;
-                if (isSorting) {
-                    for (const c of cards) {
-                        const st = this.studyState.sessionResults[c.id];
-                        if (st === 'learning') learningCount++;
-                        else if (st === 'known') knownCount++;
-                    }
-                }
-
                 const subBtnClass = isForest
                     ? 'bg-white border-forest-200 text-forest-800 hover:bg-forest-100'
                     : 'bg-white dark:bg-[#1e2227] border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800';
 
                 return `
                     <div class="max-w-3xl mx-auto space-y-6">
-                        <!-- Top Controls Bar -->
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <button onclick="app.navigate('home')" class="inline-flex items-center gap-1.5 text-sm font-medium opacity-75 hover:opacity-100 transition-opacity cursor-pointer">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
@@ -2197,34 +2179,27 @@
                             </button>
 
                             <div class="flex flex-wrap items-center gap-2">
-                                <!-- Przełącznik: Przeglądanie vs Ucz się (Sortuj) -->
-                                <div class="inline-flex rounded-xl p-0.5 border ${isForest ? 'bg-forest-100/70 border-forest-200' : 'bg-zinc-100 dark:bg-zinc-800/80 border-zinc-200 dark:border-zinc-700'}">
-                                    <button onclick="app.setSessionMode('browse')" class="px-3 py-1 rounded-[10px] text-xs font-medium transition-colors cursor-pointer ${!isSorting ? primaryBtn : 'opacity-75 hover:opacity-100'}">
-                                        ${this.t('browseModeBtn')}
-                                    </button>
-                                    <button onclick="app.setSessionMode('sort')" class="px-3 py-1 rounded-[10px] text-xs font-semibold transition-colors cursor-pointer ${isSorting ? primaryBtn : 'opacity-75 hover:opacity-100'}">
-                                        ${this.t('sortStudyBtn')}
-                                    </button>
-                                </div>
+                                <button onclick="app.navigate('edit', '${this.activeDeck.id}')" class="px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${subBtnClass}">
+                                    ${this.t('editDeckTitle')}
+                                </button>
 
                                 <button onclick="app.toggleStartWithBack()" class="px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${this.studyState.startWithBack ? primaryBtn : subBtnClass}">
                                     ${this.t('startWithBack')}
                                 </button>
 
-                                <button onclick="app.shuffleStudyCards()" class="px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${subBtnClass}">
+                                <button onclick="app.shuffleBrowseCards()" class="px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${subBtnClass}">
                                     ${this.t('shuffleBtn')}
                                 </button>
 
-                                <button onclick="app.resetDeckProgressInStudy()" class="px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${subBtnClass}">
+                                <button onclick="app.resetDeckProgress()" class="px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${subBtnClass}">
                                     ${this.t('restartFlashcardsBtn')}
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Progress Bar -->
                         <div class="space-y-2">
                             <div class="flex items-center justify-between text-xs font-medium opacity-75">
-                                <span>${this.t('cardProgress', currentNum, total)} • ${isSorting ? this.t('sortingActiveBadge') : this.t('browsingActiveBadge')}</span>
+                                <span>${this.t('cardProgress', currentNum, total)}</span>
                                 <span>${progressPct}%</span>
                             </div>
                             <div class="w-full h-2 rounded-full overflow-hidden ${isForest ? 'bg-forest-200' : 'bg-zinc-200 dark:bg-zinc-800'}">
@@ -2232,29 +2207,11 @@
                             </div>
                         </div>
 
-                        <!-- 3D Flashcard + Swipe Indicators -->
-                        <div class="relative flashcard-perspective">
-                            ${isSorting ? `
-                                <div id="swipe-badge-left" style="opacity:0" class="pointer-events-none absolute top-5 left-5 z-20 px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-amber-950 shadow-md transition-opacity">
-                                    ← ${this.t('stillLearningBtn')}
-                                </div>
-                                <div id="swipe-badge-right" style="opacity:0" class="pointer-events-none absolute top-5 right-5 z-20 px-3 py-1 rounded-full text-xs font-bold bg-emerald-400 text-emerald-950 shadow-md transition-opacity">
-                                    ${this.t('knowItBtn')} →
-                                </div>
-                            ` : ''}
-
-                            <div id="flashcard-inner"
-                                 onpointerdown="app.handleCardPointerDown(event)"
-                                 class="flashcard-inner cursor-pointer select-none ${this.studyState.isFlipped ? 'is-flipped' : ''}">
-                                <!-- FRONT FACE -->
+                        <div class="flashcard-perspective">
+                            <div id="flashcard-inner" onclick="app.flipCard()" class="flashcard-inner cursor-pointer select-none ${this.studyState.isFlipped ? 'is-flipped' : ''}">
                                 <div class="flashcard-face">
                                     <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider opacity-60">
                                         <span>${this.studyState.startWithBack ? this.t('backLabel') : this.t('frontLabel')}</span>
-                                        ${currentStatus ? `
-                                            <span class="px-2 py-0.5 rounded-full text-[10px] ${currentStatus === 'known' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">
-                                                ${currentStatus === 'known' ? this.t('knowItBtn') : this.t('stillLearningBtn')}
-                                            </span>
-                                        ` : ''}
                                     </div>
 
                                     <div class="my-auto py-4 flex flex-col items-center justify-center text-center gap-4 overflow-y-auto max-h-[240px]">
@@ -2267,19 +2224,13 @@
                                     </div>
 
                                     <div class="text-center text-xs opacity-55">
-                                        ${isSorting ? this.t('swipeHintSort') : this.t('clickToFlip')}
+                                        ${this.t('clickToFlip')}
                                     </div>
                                 </div>
 
-                                <!-- BACK FACE -->
                                 <div class="flashcard-face flashcard-back">
                                     <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider opacity-60">
                                         <span>${this.studyState.startWithBack ? this.t('frontLabel') : this.t('backLabel')}</span>
-                                        ${currentStatus ? `
-                                            <span class="px-2 py-0.5 rounded-full text-[10px] ${currentStatus === 'known' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">
-                                                ${currentStatus === 'known' ? this.t('knowItBtn') : this.t('stillLearningBtn')}
-                                            </span>
-                                        ` : ''}
                                     </div>
 
                                     <div class="my-auto py-4 flex flex-col items-center justify-center text-center gap-4 overflow-y-auto max-h-[240px]">
@@ -2292,54 +2243,132 @@
                                     </div>
 
                                     <div class="text-center text-xs opacity-55">
-                                        ${isSorting ? this.t('swipeHintSort') : this.t('clickToFlip')}
+                                        ${this.t('clickToFlip')}
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Navigation & Sorting Controls -->
-                        ${isSorting ? `
-                            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-                                <button onclick="app.stepStudyCard(-1)" ${this.studyState.currentIndex === 0 ? 'disabled' : ''} class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors cursor-pointer disabled:opacity-35 ${subBtnClass}">
-                                    ← ${this.t('prevCardBtn')}
-                                </button>
+                        <div class="flex items-center justify-between gap-3 pt-2">
+                            <button onclick="app.stepBrowseCard(-1)" class="px-5 py-2.5 rounded-xl text-sm font-medium border transition-colors cursor-pointer ${subBtnClass}">
+                                ← ${this.t('prevCardBtn')}
+                            </button>
 
-                                <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
-                                    <button onclick="app.rateCurrentCard('learning')" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-sm font-semibold border border-amber-400/60 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 transition-colors cursor-pointer inline-flex items-center justify-center gap-2">
-                                        <span>← ${this.t('stillLearningBtn')}</span>
-                                        <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-200/80 text-amber-950 dark:bg-amber-900 dark:text-amber-100">${learningCount}</span>
-                                    </button>
-                                    <button onclick="app.rateCurrentCard('known')" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-sm font-semibold border border-emerald-500/60 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-200 dark:border-emerald-700 transition-colors cursor-pointer inline-flex items-center justify-center gap-2">
-                                        <span>${this.t('knowItBtn')} →</span>
-                                        <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-200/80 text-emerald-950 dark:bg-emerald-900 dark:text-emerald-100">${knownCount}</span>
-                                    </button>
-                                </div>
+                            <button onclick="app.navigate('study', '${this.activeDeck.id}')" class="px-7 py-2.5 rounded-xl text-sm font-semibold ${primaryBtn} transition-colors shadow-xs cursor-pointer">
+                                ${this.t('studyBtn')}
+                            </button>
 
-                                <button onclick="app.stepStudyCard(1)" ${this.studyState.currentIndex >= total - 1 ? 'disabled' : ''} class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors cursor-pointer disabled:opacity-35 ${subBtnClass}">
-                                    ${this.t('nextCardBtn')} →
-                                </button>
-                            </div>
-                        ` : `
-                            <div class="flex items-center justify-between gap-3 pt-2">
-                                <button onclick="app.stepStudyCard(-1)" class="px-5 py-2.5 rounded-xl text-sm font-medium border transition-colors cursor-pointer ${subBtnClass}">
-                                    ← ${this.t('prevCardBtn')}
-                                </button>
-
-                                <button onclick="app.setSessionMode('sort')" class="px-5 py-2.5 rounded-xl text-sm font-semibold ${primaryBtn} transition-colors cursor-pointer">
-                                    ${this.t('sortStudyBtn')}
-                                </button>
-
-                                <button onclick="app.stepStudyCard(1)" class="px-5 py-2.5 rounded-xl text-sm font-medium border transition-colors cursor-pointer ${subBtnClass}">
-                                    ${this.t('nextCardBtn')} →
-                                </button>
-                            </div>
-                        `}
+                            <button onclick="app.stepBrowseCard(1)" class="px-5 py-2.5 rounded-xl text-sm font-medium border transition-colors cursor-pointer ${subBtnClass}">
+                                ${this.t('nextCardBtn')} →
+                            </button>
+                        </div>
                     </div>
                 `;
             }
 
-            // --- EKRAN PODSUMOWANIA SORTOWANIA Z WYKRESEM KOŁOWYM ---
+            // --- WIDOK 3: SFOKUSOWANY EKRAN STUDY ---
+            renderFocusedStudyView() {
+                if (this.studyState.isCompleted) {
+                    return this.renderSummaryView();
+                }
+
+                const cards = this.studyState.roundCards;
+                const currentCard = cards[this.studyState.currentIndex];
+                if (!currentCard) return '';
+
+                const total = cards.length;
+                const currentNum = this.studyState.currentIndex + 1;
+
+                const frontHtml = Utils.renderLatexInHtml(currentCard.front);
+                const frontImg = currentCard.frontImage;
+                const backHtml = Utils.renderLatexInHtml(currentCard.back);
+                const backImg = currentCard.backImage;
+
+                let learningCount = 0;
+                let knownCount = 0;
+                for (const c of cards) {
+                    const st = this.studyState.sessionResults[c.id];
+                    if (st === 'learning') learningCount++;
+                    else if (st === 'known') knownCount++;
+                }
+
+                return `
+                    <div class="flex items-center justify-between gap-3 pt-1 shrink-0">
+                        <button onclick="app.navigate('home')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium opacity-80 hover:opacity-100 transition-opacity cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            ${this.t('backToDecks')}
+                        </button>
+
+                        <span class="text-xs font-semibold opacity-70 tabular-nums">
+                            ${this.t('cardProgress', currentNum, total)}
+                        </span>
+                    </div>
+
+                    <div class="relative flex-1 flex items-center justify-center my-3 flashcard-perspective">
+                        <div id="swipe-badge-left" style="opacity:0" class="pointer-events-none absolute top-4 left-4 z-20 px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-amber-950 shadow-md">
+                            ← ${this.t('stillLearningBtn')}
+                        </div>
+                        <div id="swipe-badge-right" style="opacity:0" class="pointer-events-none absolute top-4 right-4 z-20 px-3 py-1 rounded-full text-xs font-bold bg-emerald-400 text-emerald-950 shadow-md">
+                            ${this.t('knowItBtn')} →
+                        </div>
+
+                        <div id="flashcard-inner"
+                             onpointerdown="app.handleCardPointerDown(event)"
+                             class="flashcard-inner w-full cursor-pointer select-none ${this.studyState.isFlipped ? 'is-flipped' : ''}">
+                            <div class="flashcard-face">
+                                <div class="text-[11px] font-semibold uppercase tracking-wider opacity-55">
+                                    ${this.t('frontLabel')}
+                                </div>
+
+                                <div class="my-auto py-4 flex flex-col items-center justify-center text-center gap-4 overflow-hidden">
+                                    ${frontImg ? `
+                                        <img src="${frontImg}" onclick="event.stopPropagation(); app.openLightbox('${frontImg}')" alt="" class="max-h-40 rounded-xl object-contain shadow-md cursor-zoom-in">
+                                    ` : ''}
+                                    <div class="text-xl sm:text-2xl font-medium leading-relaxed break-words max-w-full">
+                                        ${frontHtml || '—'}
+                                    </div>
+                                </div>
+
+                                <div class="text-center text-xs opacity-50">
+                                    ${this.t('swipeHintSort')}
+                                </div>
+                            </div>
+
+                            <div class="flashcard-face flashcard-back">
+                                <div class="text-[11px] font-semibold uppercase tracking-wider opacity-55">
+                                    ${this.t('backLabel')}
+                                </div>
+
+                                <div class="my-auto py-4 flex flex-col items-center justify-center text-center gap-4 overflow-hidden">
+                                    ${backImg ? `
+                                        <img src="${backImg}" onclick="event.stopPropagation(); app.openLightbox('${backImg}')" alt="" class="max-h-40 rounded-xl object-contain shadow-md cursor-zoom-in">
+                                    ` : ''}
+                                    <div class="text-lg sm:text-xl font-normal leading-relaxed break-words max-w-full">
+                                        ${backHtml || '—'}
+                                    </div>
+                                </div>
+
+                                <div class="text-center text-xs opacity-50">
+                                    ${this.t('swipeHintSort')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-3 pb-2 shrink-0">
+                        <button onclick="app.rateCurrentCard('learning')" class="flex-1 py-3.5 px-4 rounded-2xl text-sm font-semibold border border-amber-400/60 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 transition-colors cursor-pointer inline-flex items-center justify-center gap-2">
+                            <span>← ${this.t('stillLearningBtn')}</span>
+                            <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-200/80 text-amber-950 dark:bg-amber-900 dark:text-amber-100">${learningCount}</span>
+                        </button>
+                        <button onclick="app.rateCurrentCard('known')" class="flex-1 py-3.5 px-4 rounded-2xl text-sm font-semibold border border-emerald-500/60 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-200 dark:border-emerald-700 transition-colors cursor-pointer inline-flex items-center justify-center gap-2">
+                            <span>${this.t('knowItBtn')} →</span>
+                            <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-200/80 text-emerald-950 dark:bg-emerald-900 dark:text-emerald-100">${knownCount}</span>
+                        </button>
+                    </div>
+                `;
+            }
+
+            // --- EKRAN PODSUMOWANIA STUDY ---
             renderSummaryView() {
                 const isForest = this.theme === 'forest';
                 const primaryBtn = this.getPrimaryButtonClass();
@@ -2365,18 +2394,18 @@
                     : 'bg-white dark:bg-[#1e2227] border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800';
 
                 return `
-                    <div class="max-w-xl mx-auto">
-                        <div class="${cardSurface} border rounded-3xl p-8 sm:p-10 shadow-sm text-center space-y-8">
-                            <div class="space-y-2">
+                    <div class="my-auto w-full max-w-lg mx-auto">
+                        <div class="${cardSurface} border rounded-3xl p-6 sm:p-8 shadow-sm text-center space-y-6">
+                            <div class="space-y-1.5">
                                 <h2 class="text-2xl font-bold tracking-tight">${this.t('summaryHeading')}</h2>
                                 <p class="text-sm opacity-75">
                                     ${isPerfect ? this.t('summaryPerfectMsg') : this.t('summaryKeepGoingMsg', stats.learningCount)}
                                 </p>
                             </div>
 
-                            <div class="flex flex-col sm:flex-row items-center justify-center gap-8">
-                                <div class="relative w-40 h-40 flex items-center justify-center">
-                                    <svg class="w-40 h-40 -rotate-90" viewBox="0 0 140 140">
+                            <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                                <div class="relative w-36 h-36 flex items-center justify-center">
+                                    <svg class="w-36 h-36 -rotate-90" viewBox="0 0 140 140">
                                         <circle
                                             cx="70" cy="70" r="${radius}"
                                             fill="transparent"
@@ -2394,22 +2423,22 @@
                                         />
                                     </svg>
                                     <div class="absolute inset-0 flex flex-col items-center justify-center">
-                                        <span class="text-3xl font-bold">${stats.percent}%</span>
+                                        <span class="text-2xl font-bold">${stats.percent}%</span>
                                         <span class="text-[11px] opacity-60">${stats.knownCount} / ${stats.total}</span>
                                     </div>
                                 </div>
 
-                                <div class="space-y-3 text-left min-w-[190px]">
-                                    <div class="flex items-center justify-between gap-4 p-3 rounded-2xl ${isForest ? 'bg-forest-50' : 'bg-zinc-50 dark:bg-zinc-900/60'}">
-                                        <div class="flex items-center gap-2.5">
+                                <div class="space-y-2.5 text-left min-w-[180px]">
+                                    <div class="flex items-center justify-between gap-4 p-2.5 rounded-2xl ${isForest ? 'bg-forest-50' : 'bg-zinc-50 dark:bg-zinc-900/60'}">
+                                        <div class="flex items-center gap-2">
                                             <span class="w-3 h-3 rounded-full ${isForest ? 'bg-forest-700' : 'bg-emerald-500'}"></span>
                                             <span class="text-sm font-medium">${this.t('summaryMastered')}</span>
                                         </div>
                                         <span class="text-base font-bold">${stats.knownCount}</span>
                                     </div>
 
-                                    <div class="flex items-center justify-between gap-4 p-3 rounded-2xl ${isForest ? 'bg-forest-50' : 'bg-zinc-50 dark:bg-zinc-900/60'}">
-                                        <div class="flex items-center gap-2.5">
+                                    <div class="flex items-center justify-between gap-4 p-2.5 rounded-2xl ${isForest ? 'bg-forest-50' : 'bg-zinc-50 dark:bg-zinc-900/60'}">
+                                        <div class="flex items-center gap-2">
                                             <span class="w-3 h-3 rounded-full bg-amber-400"></span>
                                             <span class="text-sm font-medium">${this.t('summaryToReview')}</span>
                                         </div>
@@ -2418,7 +2447,7 @@
                                 </div>
                             </div>
 
-                            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
                                 <button onclick="app.handleSummaryPrimaryAction()" class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold ${primaryBtn} transition-all shadow-xs cursor-pointer">
                                     ${actionBtnLabel}
                                 </button>
@@ -2431,7 +2460,7 @@
                 `;
             }
 
-            // --- WIDOK 3: EDYTOR ZESTAWU ---
+            // --- WIDOK 4: EDYTOR ZESTAWU ---
             renderEditView() {
                 const deck = this.editorState.deck;
                 if (!deck) return '';
