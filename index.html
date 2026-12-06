@@ -67,6 +67,7 @@
         /* Karty fiszek w trybie nauki */
         .flashcard-perspective {
             perspective: 1400px;
+            touch-action: pan-y;
         }
         .flashcard-inner {
             position: relative;
@@ -74,6 +75,9 @@
             min-height: 340px;
             transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
             transform-style: preserve-3d;
+        }
+        .flashcard-inner.is-dragging {
+            transition: none;
         }
         .flashcard-inner.is-flipped {
             transform: rotateY(180deg);
@@ -113,7 +117,7 @@
             border: 1px solid #2e343d;
         }
 
-        /* Wyróżnienie markerem (Highlight) - wysoki kontrast na wszystkich motywach */
+        /* Wyróżnienie markerem (Highlight) */
         mark.hl,
         mark {
             background-color: #fef08a;
@@ -177,7 +181,7 @@
             border-radius: 9999px;
         }
     </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, -apple-system, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.top-16{top:4rem}.z-30{z-index:30}.z-50{z-index:50}.z-20{z-index:20}.mx-auto{margin-left:auto;margin-right:auto}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mt-1{margin-top:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.ml-1{margin-left:0.25rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-3\.5{height:0.875rem}.h-3{height:0.75rem}.h-4{height:1rem}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.min-h-\[88px\]{min-height:88px}.w-3\.5{width:0.875rem}.w-full{width:100%}.w-3{width:0.75rem}.w-4{width:1rem}.w-px{width:1px}.min-w-0{min-width:0px}.max-w-5xl{max-width:64rem}.max-w-\[240px\]{max-width:240px}.max-w-full{max-width:100%}.max-w-sm{max-width:24rem}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.cursor-zoom-out{cursor:zoom-out}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-1{gap:0.25rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded{border-radius:0.25rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-zinc-200{--tw-border-opacity:1;border-color:rgb(228 228 231 / var(--tw-border-opacity, 1))}.border-zinc-300{--tw-border-opacity:1;border-color:rgb(212 212 216 / var(--tw-border-opacity, 1))}.border-forest-200{--tw-border-opacity:1;border-color:rgb(205 219 199 / var(--tw-border-opacity, 1))}.border-forest-100{--tw-border-opacity:1;border-color:rgb(230 237 226 / var(--tw-border-opacity, 1))}.border-forest-300{--tw-border-opacity:1;border-color:rgb(166 192 157 / var(--tw-border-opacity, 1))}.border-forest-700{--tw-border-opacity:1;border-color:rgb(37 70 46 / var(--tw-border-opacity, 1))}.bg-black\/45{background-color:rgb(0 0 0 / 0.45)}.bg-black\/85{background-color:rgb(0 0 0 / 0.85)}.bg-forest-700{--tw-bg-opacity:1;background-color:rgb(37 70 46 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-zinc-50{--tw-bg-opacity:1;background-color:rgb(250 250 250 / var(--tw-bg-opacity, 1))}.bg-\[\#f4f7f2\]\/90{background-color:rgb(244 247 242 / 0.9)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-forest-100{--tw-bg-opacity:1;background-color:rgb(230 237 226 / var(--tw-bg-opacity, 1))}.bg-white\/85{background-color:rgb(255 255 255 / 0.85)}.bg-forest-50\/70{background-color:rgb(244 247 242 / 0.7)}.bg-transparent{background-color:transparent}.bg-yellow-200{--tw-bg-opacity:1;background-color:rgb(254 240 138 / var(--tw-bg-opacity, 1))}.bg-zinc-200{--tw-bg-opacity:1;background-color:rgb(228 228 231 / var(--tw-bg-opacity, 1))}.object-contain{object-fit:contain}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-2{padding:0.5rem}.p-1\.5{padding:0.375rem}.p-3\.5{padding:0.875rem}.p-5{padding:1.25rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-8{padding-top:2rem;padding-bottom:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pt-1{padding-top:0.25rem}.pb-6{padding-bottom:1.5rem}.pt-4{padding-top:1rem}.pb-16{padding-bottom:4rem}.pb-2{padding-bottom:0.5rem}.pb-2\.5{padding-bottom:0.625rem}.pb-3{padding-bottom:0.75rem}.pt-2{padding-top:0.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-forest-600{--tw-text-opacity:1;color:rgb(63 107 75 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-zinc-600{--tw-text-opacity:1;color:rgb(82 82 91 / var(--tw-text-opacity, 1))}.text-zinc-900{--tw-text-opacity:1;color:rgb(24 24 27 / var(--tw-text-opacity, 1))}.text-forest-800{--tw-text-opacity:1;color:rgb(29 56 36 / var(--tw-text-opacity, 1))}.text-forest-700{--tw-text-opacity:1;color:rgb(37 70 46 / var(--tw-text-opacity, 1))}.text-zinc-400{--tw-text-opacity:1;color:rgb(161 161 170 / var(--tw-text-opacity, 1))}.text-zinc-500{--tw-text-opacity:1;color:rgb(113 113 122 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-70{opacity:0.7}.opacity-75{opacity:0.75}.opacity-80{opacity:0.8}.opacity-50{opacity:0.5}.opacity-60{opacity:0.6}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-forest-300 *::selection{--tw-bg-opacity:1;background-color:rgb(166 192 157 / var(--tw-bg-opacity, 1))}.selection\:text-forest-900 *::selection{--tw-text-opacity:1;color:rgb(23 48 30 / var(--tw-text-opacity, 1))}.selection\:bg-forest-300::selection{--tw-bg-opacity:1;background-color:rgb(166 192 157 / var(--tw-bg-opacity, 1))}.selection\:text-forest-900::selection{--tw-text-opacity:1;color:rgb(23 48 30 / var(--tw-text-opacity, 1))}.hover\:border-forest-700:hover{--tw-border-opacity:1;border-color:rgb(37 70 46 / var(--tw-border-opacity, 1))}.hover\:bg-forest-800:hover{--tw-bg-opacity:1;background-color:rgb(29 56 36 / var(--tw-bg-opacity, 1))}.hover\:bg-red-700:hover{--tw-bg-opacity:1;background-color:rgb(185 28 28 / var(--tw-bg-opacity, 1))}.hover\:bg-zinc-100:hover{--tw-bg-opacity:1;background-color:rgb(244 244 245 / var(--tw-bg-opacity, 1))}.hover\:bg-forest-100:hover{--tw-bg-opacity:1;background-color:rgb(230 237 226 / var(--tw-bg-opacity, 1))}.hover\:bg-forest-100\/60:hover{background-color:rgb(230 237 226 / 0.6)}.hover\:bg-red-50:hover{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.hover\:bg-forest-100\/50:hover{background-color:rgb(230 237 226 / 0.5)}.hover\:bg-zinc-200\/70:hover{background-color:rgb(228 228 231 / 0.7)}.hover\:text-red-600:hover{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.hover\:text-zinc-900:hover{--tw-text-opacity:1;color:rgb(24 24 27 / var(--tw-text-opacity, 1))}.hover\:opacity-80:hover{opacity:0.8}.hover\:opacity-100:hover{opacity:1}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:border-forest-700:focus{--tw-border-opacity:1;border-color:rgb(37 70 46 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:opacity-25:disabled{opacity:0.25}.group:hover .group-hover\:opacity-80{opacity:0.8}.dark\:border-zinc-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(63 63 70 / var(--tw-border-opacity, 1))}.dark\:bg-\[\#121417\]:is(.dark *){--tw-bg-opacity:1;background-color:rgb(18 20 23 / var(--tw-bg-opacity, 1))}.dark\:bg-\[\#1e2227\]:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 34 39 / var(--tw-bg-opacity, 1))}.dark\:bg-zinc-700:is(.dark *){--tw-bg-opacity:1;background-color:rgb(63 63 70 / var(--tw-bg-opacity, 1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.dark\:text-zinc-100:is(.dark *){--tw-text-opacity:1;color:rgb(244 244 245 / var(--tw-text-opacity, 1))}.dark\:text-zinc-300:is(.dark *){--tw-text-opacity:1;color:rgb(212 212 216 / var(--tw-text-opacity, 1))}.dark\:text-zinc-400:is(.dark *){--tw-text-opacity:1;color:rgb(161 161 170 / var(--tw-text-opacity, 1))}.dark\:text-zinc-500:is(.dark *){--tw-text-opacity:1;color:rgb(113 113 122 / var(--tw-text-opacity, 1))}.dark\:hover\:bg-zinc-800:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(39 39 42 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-red-950\/40:hover:is(.dark *){background-color:rgb(69 10 10 / 0.4)}.dark\:hover\:text-red-400:hover:is(.dark *){--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.dark\:hover\:text-zinc-100:hover:is(.dark *){--tw-text-opacity:1;color:rgb(244 244 245 / var(--tw-text-opacity, 1))}.dark\:focus\:border-zinc-300:focus:is(.dark *){--tw-border-opacity:1;border-color:rgb(212 212 216 / var(--tw-border-opacity, 1))}@media (min-width: 640px){.sm\:inline-block{display:inline-block}.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:gap-2{gap:0.5rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}}@media (min-width: 768px){.md\:col-span-2{grid-column:span 2 / span 2}.md\:inline{display:inline}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}</style></head>
+</head>
 <body class="min-h-screen antialiased selection:bg-forest-300 selection:text-forest-900">
 
     <!-- Top Navigation Bar -->
@@ -219,193 +223,7 @@
     </header>
 
     <!-- Main Application Root -->
-    <main id="app-root" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-                    <div class="space-y-6 pb-16">
-                        <!-- Top Editor Bar -->
-                        <div class="flex flex-wrap items-center justify-between gap-4">
-                            <button onclick="app.navigate('home')" class="inline-flex items-center gap-1.5 text-sm font-medium opacity-75 hover:opacity-100 transition-opacity cursor-pointer">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
-                                Wróć do zestawów
-                            </button>
-
-                            <button onclick="app.saveEditorDeck()" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-forest-700 hover:bg-forest-800 text-white transition-all shadow-xs cursor-pointer">
-                                Zapisz zestaw
-                            </button>
-                        </div>
-
-                        <!-- Deck Metadata (Title, Folder, Description) -->
-                        <div class="bg-white border-forest-200 border rounded-2xl p-6 space-y-4">
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                <div class="md:col-span-2">
-                                    <label class="block text-xs font-medium opacity-60 uppercase tracking-wider mb-1.5">Tytuł zestawu</label>
-                                    <input type="text" id="editor-deck-title" value="" oninput="app.editorState.deck.title = this.value" placeholder="np. Słówka B2 — Biznes" class="w-full text-lg font-semibold bg-transparent border-b border-forest-200 focus:border-forest-700 pb-2 focus:outline-none transition-colors">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-medium opacity-60 uppercase tracking-wider mb-1.5">Folder</label>
-                                    <select id="editor-deck-folder" onchange="app.editorState.deck.folderId = this.value || null" class="w-full text-sm font-medium bg-transparent border-b border-forest-200 focus:border-forest-700 pb-2.5 pt-1 focus:outline-none transition-colors cursor-pointer">
-                                        <option value="" class="text-zinc-900">— Bez folderu —</option>
-                                        
-                                            <option value="id-mx0if0ke-zskr5jt" class="text-zinc-900">Start</option>
-                                        
-                                    </select>
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium opacity-60 uppercase tracking-wider mb-1.5">Opis (opcjonalnie)</label>
-                                <input type="text" id="editor-deck-desc" value="" oninput="app.editorState.deck.description = this.value" placeholder="Krótki opis czego dotyczy zestaw..." class="w-full text-sm bg-transparent border-b border-forest-200 focus:border-forest-700 pb-2 focus:outline-none transition-colors">
-                            </div>
-                        </div>
-
-                        <!-- Sticky Formatting & Order Toolbar -->
-                        <div class="sticky top-16 z-20 bg-white border-forest-200 border rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-xs">
-                            <div class="flex items-center gap-1">
-                                <button type="button" id="tb-bold" onmousedown="event.preventDefault(); app.execFormat('bold')" title="Pogrubienie (Ctrl+B)" class="p-2 rounded-lg text-xs font-medium transition-colors cursor-pointer hover:bg-zinc-200/70 dark:hover:bg-zinc-800">
-                                    B
-                                </button>
-                                <button type="button" id="tb-italic" onmousedown="event.preventDefault(); app.execFormat('italic')" title="Kursywa (Ctrl+I)" class="p-2 rounded-lg text-xs font-medium transition-colors cursor-pointer hover:bg-zinc-200/70 dark:hover:bg-zinc-800">
-                                    I
-                                </button>
-                                <button type="button" id="tb-underline" onmousedown="event.preventDefault(); app.execFormat('underline')" title="Podkreślenie (Ctrl+U)" class="p-2 rounded-lg text-xs font-medium transition-colors cursor-pointer hover:bg-zinc-200/70 dark:hover:bg-zinc-800">
-                                    U
-                                </button>
-                                <button type="button" id="tb-highlight" onmousedown="event.preventDefault(); app.toggleHighlight()" title="Wyróżnij markerem" class="p-2 rounded-lg text-xs font-medium transition-colors cursor-pointer hover:bg-zinc-200/70 dark:hover:bg-zinc-800">
-                                    <span class="px-1.5 py-0.5 rounded bg-yellow-200 text-zinc-900 font-semibold text-[11px]">H</span>
-                                </button>
-
-                                <div class="h-4 w-px bg-zinc-200 dark:bg-zinc-700 mx-1"></div>
-
-                                <button type="button" onmousedown="event.preventDefault(); app.undoEditor()" title="Cofnij (Ctrl+Z)" class="p-2 rounded-lg text-xs hover:bg-zinc-200/70 dark:hover:bg-zinc-800 cursor-pointer">
-                                    ↶
-                                </button>
-                                <button type="button" onmousedown="event.preventDefault(); app.redoEditor()" title="Ponów (Ctrl+Y)" class="p-2 rounded-lg text-xs hover:bg-zinc-200/70 dark:hover:bg-zinc-800 cursor-pointer">
-                                    ↷
-                                </button>
-                            </div>
-
-                            <button type="button" onclick="app.reverseEditorCards()" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-forest-200 hover:bg-forest-100 text-forest-800 transition-colors cursor-pointer">
-                                ⇅ Odwróć kolejność
-                            </button>
-                        </div>
-
-                        <!-- Flashcards List -->
-                        <div class="space-y-4">
-                            
-                                <div class="editor-card-item bg-white border-forest-200 border rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xs">
-                                    <div class="flex items-center justify-between pb-3 border-b border-forest-100">
-                                        <span class="text-xs font-bold opacity-50">#1</span>
-                                        <div class="flex items-center gap-1">
-                                            <button type="button" onclick="app.moveEditorCard(0, -1)" disabled="" title="Przesuń w górę" class="p-1.5 rounded-lg opacity-70 hover:opacity-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-25 cursor-pointer">
-                                                ↑
-                                            </button>
-                                            <button type="button" onclick="app.moveEditorCard(0, 1)" title="Przesuń w dół" class="p-1.5 rounded-lg opacity-70 hover:opacity-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-25 cursor-pointer">
-                                                ↓
-                                            </button>
-                                            <button type="button" onclick="app.removeEditorCard(0)" title="Usuń fiszkę" class="p-1.5 rounded-lg text-zinc-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer ml-1">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                                            </button>
-                                        </div>
-                                    </div>
-
-                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                        <!-- FRONT SIDE -->
-                                        <div class="space-y-2.5">
-                                            <div class="flex items-center justify-between">
-                                                <span class="text-[11px] font-semibold uppercase tracking-wider opacity-60">POJĘCIE (PRZÓD)</span>
-                                                <label class="inline-flex items-center gap-1 text-xs font-medium opacity-75 hover:opacity-100 cursor-pointer">
-                                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                                                    <span>Dodaj zdjęcie</span>
-                                                    <input type="file" accept="image/*" onchange="app.handleImageUpload(0, 'front', event)" class="hidden">
-                                                </label>
-                                            </div>
-
-                                            
-
-                                            <div contenteditable="true" data-card-index="0" data-side="front" data-placeholder="Wpisz pojęcie lub wklej zdjęcie (Ctrl+V)..." oninput="app.scheduleTypingSnapshot(); app.editorState.deck.cards[0].front = this.innerHTML" onkeyup="app.updateToolbarState()" onmouseup="app.updateToolbarState()" onclick="app.handleEditableClick(event)" onfocus="app.updateToolbarState()" onpaste="app.handleEditorPaste(0, 'front', event)" class="min-h-[88px] p-3.5 rounded-xl bg-forest-50/70 border-forest-200 focus:border-forest-700 border focus:outline-none text-sm leading-relaxed transition-colors"></div>
-                                        </div>
-
-                                        <!-- BACK SIDE -->
-                                        <div class="space-y-2.5">
-                                            <div class="flex items-center justify-between">
-                                                <span class="text-[11px] font-semibold uppercase tracking-wider opacity-60">DEFINICJA (TYŁ)</span>
-                                                <label class="inline-flex items-center gap-1 text-xs font-medium opacity-75 hover:opacity-100 cursor-pointer">
-                                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                                                    <span>Dodaj zdjęcie</span>
-                                                    <input type="file" accept="image/*" onchange="app.handleImageUpload(0, 'back', event)" class="hidden">
-                                                </label>
-                                            </div>
-
-                                            
-
-                                            <div contenteditable="true" data-card-index="0" data-side="back" data-placeholder="Wpisz definicję lub wklej zdjęcie (Ctrl+V)..." oninput="app.scheduleTypingSnapshot(); app.editorState.deck.cards[0].back = this.innerHTML" onkeyup="app.updateToolbarState()" onmouseup="app.updateToolbarState()" onclick="app.handleEditableClick(event)" onfocus="app.updateToolbarState()" onpaste="app.handleEditorPaste(0, 'back', event)" class="min-h-[88px] p-3.5 rounded-xl bg-forest-50/70 border-forest-200 focus:border-forest-700 border focus:outline-none text-sm leading-relaxed transition-colors">kj</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            
-                                <div class="editor-card-item bg-white border-forest-200 border rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xs">
-                                    <div class="flex items-center justify-between pb-3 border-b border-forest-100">
-                                        <span class="text-xs font-bold opacity-50">#2</span>
-                                        <div class="flex items-center gap-1">
-                                            <button type="button" onclick="app.moveEditorCard(1, -1)" title="Przesuń w górę" class="p-1.5 rounded-lg opacity-70 hover:opacity-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-25 cursor-pointer">
-                                                ↑
-                                            </button>
-                                            <button type="button" onclick="app.moveEditorCard(1, 1)" disabled="" title="Przesuń w dół" class="p-1.5 rounded-lg opacity-70 hover:opacity-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-25 cursor-pointer">
-                                                ↓
-                                            </button>
-                                            <button type="button" onclick="app.removeEditorCard(1)" title="Usuń fiszkę" class="p-1.5 rounded-lg text-zinc-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer ml-1">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                                            </button>
-                                        </div>
-                                    </div>
-
-                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                        <!-- FRONT SIDE -->
-                                        <div class="space-y-2.5">
-                                            <div class="flex items-center justify-between">
-                                                <span class="text-[11px] font-semibold uppercase tracking-wider opacity-60">POJĘCIE (PRZÓD)</span>
-                                                <label class="inline-flex items-center gap-1 text-xs font-medium opacity-75 hover:opacity-100 cursor-pointer">
-                                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                                                    <span>Dodaj zdjęcie</span>
-                                                    <input type="file" accept="image/*" onchange="app.handleImageUpload(1, 'front', event)" class="hidden">
-                                                </label>
-                                            </div>
-
-                                            
-
-                                            <div contenteditable="true" data-card-index="1" data-side="front" data-placeholder="Wpisz pojęcie lub wklej zdjęcie (Ctrl+V)..." oninput="app.scheduleTypingSnapshot(); app.editorState.deck.cards[1].front = this.innerHTML" onkeyup="app.updateToolbarState()" onmouseup="app.updateToolbarState()" onclick="app.handleEditableClick(event)" onfocus="app.updateToolbarState()" onpaste="app.handleEditorPaste(1, 'front', event)" class="min-h-[88px] p-3.5 rounded-xl bg-forest-50/70 border-forest-200 focus:border-forest-700 border focus:outline-none text-sm leading-relaxed transition-colors"></div>
-                                        </div>
-
-                                        <!-- BACK SIDE -->
-                                        <div class="space-y-2.5">
-                                            <div class="flex items-center justify-between">
-                                                <span class="text-[11px] font-semibold uppercase tracking-wider opacity-60">DEFINICJA (TYŁ)</span>
-                                                <label class="inline-flex items-center gap-1 text-xs font-medium opacity-75 hover:opacity-100 cursor-pointer">
-                                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                                                    <span>Dodaj zdjęcie</span>
-                                                    <input type="file" accept="image/*" onchange="app.handleImageUpload(1, 'back', event)" class="hidden">
-                                                </label>
-                                            </div>
-
-                                            
-
-                                            <div contenteditable="true" data-card-index="1" data-side="back" data-placeholder="Wpisz definicję lub wklej zdjęcie (Ctrl+V)..." oninput="app.scheduleTypingSnapshot(); app.editorState.deck.cards[1].back = this.innerHTML" onkeyup="app.updateToolbarState()" onmouseup="app.updateToolbarState()" onclick="app.handleEditableClick(event)" onfocus="app.updateToolbarState()" onpaste="app.handleEditorPaste(1, 'back', event)" class="min-h-[88px] p-3.5 rounded-xl bg-forest-50/70 border-forest-200 focus:border-forest-700 border focus:outline-none text-sm leading-relaxed transition-colors"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            
-                        </div>
-
-                        <!-- Add Card & Bottom Save -->
-                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-                            <button type="button" onclick="app.addEditorCard()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium border-2 border-dashed border-forest-300 text-forest-800 hover:border-forest-700 hover:bg-forest-100/50 transition-colors cursor-pointer">
-                                + Dodaj kolejną fiszkę
-                            </button>
-
-                            <button type="button" onclick="app.saveEditorDeck()" class="w-full sm:w-auto px-8 py-3 rounded-xl text-sm font-semibold bg-forest-700 hover:bg-forest-800 text-white transition-all shadow-xs cursor-pointer">
-                                Zapisz zestaw
-                            </button>
-                        </div>
-                    </div>
-                </main>
+    <main id="app-root" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10"></main>
 
     <!-- Single Auto-Dismissing Toast Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none"></div>
@@ -442,11 +260,6 @@
     </div>
 
     <script>
-        /**
-         * ============================================================================
-         * 1. TŁUMACZENIA (PL / EN) & NARZĘDZIA POMOCNICZE
-         * ============================================================================
-         */
         const I18N = {
             pl: {
                 exportAll: 'Eksportuj',
@@ -477,29 +290,29 @@
                 deleteBtn: 'Usuń',
                 saveBtn: 'Zapisz',
 
-                // Foldery
-                folderAll: 'Wszystkie',
-                folderUncategorized: 'Bez folderu',
+                // Sekcje główne: niezkategoryzowane vs foldery
+                uncategorizedSectionTitle: 'Zestawy bez folderu',
+                foldersSectionTitle: 'Foldery',
+                emptyUncategorizedMsg: 'Brak zestawów bez folderu.',
+                emptyFoldersMsg: 'Nie masz jeszcze żadnych folderów.',
+                emptyFolderDecksMsg: 'Ten folder jest pusty.',
                 newFolderBtn: 'Nowy folder',
                 newFolderTitle: 'Nowy folder',
                 renameFolderTitle: 'Zmień nazwę folderu',
                 folderNamePlaceholder: 'np. Angielski, Studia, Anatomia...',
                 deleteFolderTitle: 'Usunąć folder?',
-                deleteFolderMsg: (name) => `Folder „${name}” zostanie usunięty. Zestawy w środku pozostaną bezpieczne i trafią do „Bez folderu”.`,
+                deleteFolderMsg: (name) => `Folder „${name}” zostanie usunięty. Zestawy w środku pozostaną bezpieczne i trafią do zestawów bez folderu.`,
                 assignFolderTitle: 'Przypisz do folderu',
                 deckFolderLabel: 'Folder',
                 noFolderOption: '— Bez folderu —',
-                emptyFolderMsg: 'Brak zestawów w tym folderze.',
                 toastFolderCreated: 'Utworzono nowy folder',
                 toastFolderRenamed: 'Zmieniono nazwę folderu',
                 toastFolderDeleted: 'Folder usunięty (zestawy zachowane)',
-                toastDeckMovedToFolder: (name) => name ? `Przeniesiono do: ${name}` : 'Usunięto z folderu',
+                toastDeckMovedToFolder: (name) => name ? `Przeniesiono do: ${name}` : 'Przeniesiono do zestawów bez folderu',
                 toastFolderNameRequired: 'Podaj nazwę folderu',
 
                 // Edytor
                 backToDecks: 'Wróć do zestawów',
-                editDeckHeading: 'Edycja zestawu',
-                createDeckHeading: 'Nowy zestaw fiszek',
                 saveDeckBtn: 'Zapisz zestaw',
                 deckTitleLabel: 'Tytuł zestawu',
                 deckTitlePlaceholder: 'np. Słówka B2 — Biznes',
@@ -510,12 +323,9 @@
                 toolbarUnderline: 'Podkreślenie (Ctrl+U)',
                 toolbarHighlight: 'Wyróżnij markerem',
                 toolbarBulletList: 'Lista punktowana',
-                toolbarLatex: 'Wstaw wzór LaTeX',
-                latexPrompt: 'Wpisz wzór LaTeX (np. \\frac{a}{b} lub x^2 + y^2 = r^2):',
                 toolbarUndo: 'Cofnij (Ctrl+Z)',
                 toolbarRedo: 'Ponów (Ctrl+Y)',
                 reverseOrderBtn: 'Odwróć kolejność',
-                cardsListHeading: 'Fiszki w zestawie',
                 frontLabel: 'POJĘCIE (PRZÓD)',
                 backLabel: 'DEFINICJA (TYŁ)',
                 frontPlaceholder: 'Wpisz pojęcie lub wklej zdjęcie (Ctrl+V)...',
@@ -527,28 +337,26 @@
                 removeCardTitle: 'Usuń fiszkę',
                 addCardBtn: 'Dodaj kolejną fiszkę',
 
-                // Tryb nauki & podsumowanie
-                studyModeFlashcards: 'Fiszki',
-                studyModeWrite: 'Pisanie',
-                startWithBack: 'Zacznij od definicji',
+                // Przeglądanie vs Sortowanie (Study)
+                browseModeBtn: 'Przeglądanie',
+                sortStudyBtn: 'Ucz się (Sortuj)',
+                sortingActiveBadge: 'Tryb sortowania',
+                browsingActiveBadge: 'Zwykłe przeglądanie',
+                swipeHintSort: 'Przesuń w prawo = Umiem • w lewo = Powtórz',
                 shuffleBtn: 'Tasuj',
+                startWithBack: 'Zacznij od definicji',
                 cardProgress: (curr, total) => `Karta ${curr} z ${total}`,
                 clickToFlip: 'Kliknij kartę lub naciśnij Spację, aby obrócić',
                 stillLearningBtn: 'Powtórz',
                 knowItBtn: 'Umiem',
                 prevCardBtn: 'Poprzednia',
                 nextCardBtn: 'Następna',
-                shortcutsHint: 'Skróty: Spacja = obróć • 1 = Powtórz • 2 = Umiem • ← / → = nawigacja',
-                writePromptLabel: 'Wpisz definicję (lub pojęcie):',
-                writePlaceholder: 'Wpisz odpowiedź i naciśnij Enter...',
-                checkAnswerBtn: 'Sprawdź',
-                correctAnswerLabel: 'Poprawna odpowiedź:',
-                summaryHeading: 'Podsumowanie rundy',
+                summaryHeading: 'Podsumowanie sortowania',
                 summaryMastered: 'Opanowane (Umiem)',
                 summaryToReview: 'Do powtórki',
                 summaryPerfectMsg: 'Świetna robota! Opanowałeś wszystkie fiszki w tym zestawie.',
                 summaryKeepGoingMsg: (n) => `Masz jeszcze ${n} ${n === 1 ? 'fiszkę' : (n < 5 ? 'fiszki' : 'fiszek')} do powtórzenia.`,
-                continueLearningBtn: 'Kontynuuj naukę',
+                continueLearningBtn: 'Sortuj ponownie trudne',
                 restartFlashcardsBtn: 'Zacznij od nowa',
                 backToHomeBtn: 'Wróć do listy',
 
@@ -559,6 +367,9 @@
                 toastMinOneCard: 'Zestaw musi zawierać przynajmniej jedną fiszkę',
                 toastReversed: 'Odwrócono kolejność fiszek',
                 toastShuffled: 'Potasowano fiszki',
+                toastResetCards: 'Zresetowano postęp fiszek',
+                toastSortStarted: 'Rozpoczęto sortowanie fiszek',
+                toastBrowseStarted: 'Tryb zwykłego przeglądania',
                 toastUndo: 'Cofnięto zmianę (Ctrl+Z)',
                 toastRedo: 'Ponowiono zmianę (Ctrl+Y)',
                 toastImageAdded: 'Dodano i skompresowano zdjęcie',
@@ -601,29 +412,29 @@
                 deleteBtn: 'Delete',
                 saveBtn: 'Save',
 
-                // Folders
-                folderAll: 'All',
-                folderUncategorized: 'Uncategorized',
+                // Home sections: uncategorized vs folders
+                uncategorizedSectionTitle: 'Uncategorized decks',
+                foldersSectionTitle: 'Folders',
+                emptyUncategorizedMsg: 'No uncategorized decks.',
+                emptyFoldersMsg: 'You do not have any folders yet.',
+                emptyFolderDecksMsg: 'This folder is empty.',
                 newFolderBtn: 'New folder',
                 newFolderTitle: 'New folder',
                 renameFolderTitle: 'Rename folder',
                 folderNamePlaceholder: 'e.g. Biology, Spanish, Law...',
                 deleteFolderTitle: 'Delete folder?',
-                deleteFolderMsg: (name) => `Folder “${name}” will be deleted. Decks inside will remain safe in “Uncategorized”.`,
+                deleteFolderMsg: (name) => `Folder “${name}” will be deleted. Decks inside will remain safe in uncategorized decks.`,
                 assignFolderTitle: 'Move to folder',
                 deckFolderLabel: 'Folder',
                 noFolderOption: '— No folder —',
-                emptyFolderMsg: 'No decks in this folder yet.',
                 toastFolderCreated: 'Folder created',
                 toastFolderRenamed: 'Folder renamed',
                 toastFolderDeleted: 'Folder deleted (decks kept)',
-                toastDeckMovedToFolder: (name) => name ? `Moved to: ${name}` : 'Removed from folder',
+                toastDeckMovedToFolder: (name) => name ? `Moved to: ${name}` : 'Moved to uncategorized decks',
                 toastFolderNameRequired: 'Please enter a folder name',
 
                 // Editor
                 backToDecks: 'Back to decks',
-                editDeckHeading: 'Edit deck',
-                createDeckHeading: 'Create new deck',
                 saveDeckBtn: 'Save deck',
                 deckTitleLabel: 'Deck title',
                 deckTitlePlaceholder: 'e.g. Spanish Vocabulary — Unit 4',
@@ -634,12 +445,9 @@
                 toolbarUnderline: 'Underline (Ctrl+U)',
                 toolbarHighlight: 'Highlight text',
                 toolbarBulletList: 'Bulleted list',
-                toolbarLatex: 'Insert LaTeX formula',
-                latexPrompt: 'Enter LaTeX formula (e.g. \\frac{a}{b} or x^2 + y^2 = r^2):',
                 toolbarUndo: 'Undo (Ctrl+Z)',
                 toolbarRedo: 'Redo (Ctrl+Y)',
                 reverseOrderBtn: 'Reverse order',
-                cardsListHeading: 'Flashcards',
                 frontLabel: 'TERM (FRONT)',
                 backLabel: 'DEFINITION (BACK)',
                 frontPlaceholder: 'Enter term or paste an image (Ctrl+V)...',
@@ -651,28 +459,26 @@
                 removeCardTitle: 'Delete card',
                 addCardBtn: 'Add another card',
 
-                // Study Mode & Summary
-                studyModeFlashcards: 'Flashcards',
-                studyModeWrite: 'Write',
-                startWithBack: 'Start with definition',
+                // Browsing vs Sorting (Study)
+                browseModeBtn: 'Browse',
+                sortStudyBtn: 'Study (Sort)',
+                sortingActiveBadge: 'Sorting mode',
+                browsingActiveBadge: 'Browse mode',
+                swipeHintSort: 'Swipe right = Know it • left = Still learning',
                 shuffleBtn: 'Shuffle',
+                startWithBack: 'Start with definition',
                 cardProgress: (curr, total) => `Card ${curr} of ${total}`,
                 clickToFlip: 'Click card or press Space to flip',
                 stillLearningBtn: 'Still learning',
                 knowItBtn: 'Know it',
                 prevCardBtn: 'Previous',
                 nextCardBtn: 'Next',
-                shortcutsHint: 'Shortcuts: Space = flip • 1 = Still learning • 2 = Know it • ← / → = navigate',
-                writePromptLabel: 'Type the definition (or term):',
-                writePlaceholder: 'Type your answer and press Enter...',
-                checkAnswerBtn: 'Check',
-                correctAnswerLabel: 'Correct answer:',
-                summaryHeading: 'Round summary',
+                summaryHeading: 'Sorting summary',
                 summaryMastered: 'Know it',
                 summaryToReview: 'Still learning',
                 summaryPerfectMsg: 'Awesome! You have mastered 100% of the flashcards in this deck.',
                 summaryKeepGoingMsg: (n) => `You still have ${n} ${n === 1 ? 'card' : 'cards'} to review.`,
-                continueLearningBtn: 'Continue learning',
+                continueLearningBtn: 'Sort remaining cards',
                 restartFlashcardsBtn: 'Restart flashcards',
                 backToHomeBtn: 'Back to decks',
 
@@ -683,6 +489,9 @@
                 toastMinOneCard: 'A deck must have at least one card',
                 toastReversed: 'Card order reversed',
                 toastShuffled: 'Deck shuffled',
+                toastResetCards: 'Card progress reset',
+                toastSortStarted: 'Sorting mode started',
+                toastBrowseStarted: 'Browse mode',
                 toastUndo: 'Undone (Ctrl+Z)',
                 toastRedo: 'Redone (Ctrl+Y)',
                 toastImageAdded: 'Image added and compressed',
@@ -712,7 +521,6 @@
                 const temp = document.createElement('div');
                 temp.innerHTML = html;
 
-                // Render .latex-chip elements
                 temp.querySelectorAll('.latex-chip').forEach(chip => {
                     const tex = chip.getAttribute('data-latex') || chip.textContent;
                     if (window.katex) {
@@ -724,7 +532,6 @@
                     }
                 });
 
-                // Render $$...$$ and $...$ in text nodes
                 const walker = document.createTreeWalker(temp, NodeFilter.SHOW_TEXT, null);
                 const textNodes = [];
                 let node;
@@ -803,11 +610,6 @@
             }
         };
 
-        /**
-         * ============================================================================
-         * 2. INDEXEDDB (Zestawy + Foldery w jednej bazie lokalnej)
-         * ============================================================================
-         */
         class FlashcardDB {
             constructor(dbName = 'FlashcardsMinimalDB', version = 2) {
                 this.dbName = dbName;
@@ -863,11 +665,11 @@
             async saveDeck(deck) {
                 deck.updatedAt = Date.now();
                 if (deck.folderId === undefined) deck.folderId = null;
-                // Zapewnij unikalne ID każdej fiszce
                 if (Array.isArray(deck.cards)) {
                     deck.cards = deck.cards.map(c => ({
                         ...c,
-                        id: c.id || Utils.uid()
+                        id: c.id || Utils.uid(),
+                        hard: Boolean(c.hard)
                     }));
                 }
                 return new Promise((resolve, reject) => {
@@ -920,17 +722,11 @@
             }
         }
 
-        /**
-         * ============================================================================
-         * 3. GŁÓWNY KONTROLER APLIKACJI 'flashcards.'
-         * ============================================================================
-         */
         class FlashcardApp {
             constructor() {
                 this.db = new FlashcardDB();
                 this.decks = [];
                 this.folders = [];
-                this.selectedFolderFilter = 'all'; // 'all' | 'uncategorized' | folderId
                 this.openFolderMenuDeckId = null;
                 this.currentView = 'home'; // 'home' | 'study' | 'edit'
                 this.activeDeck = null;
@@ -939,20 +735,26 @@
                 this.lang = localStorage.getItem('flashcards_lang') || 'pl';
                 this.theme = localStorage.getItem('flashcards_theme') || 'forest'; // 'forest' | 'light' | 'dark'
 
-                // Stan trybu nauki z precyzyjną mapą wyników po ID fiszki
+                // 'browse' = zwykłe przeglądanie bez sortowania i bez podsumowania na końcu
+                // 'sort' = sortowanie (Ucz się) z licznikami, swipe i podsumowaniem z wykresem na końcu
                 this.studyState = {
-                    mode: 'flashcards', // 'flashcards' | 'write'
-                    roundCards: [],     // Fiszki biorące udział w bieżącej rundzie
+                    sessionMode: 'browse', // 'browse' | 'sort'
+                    roundCards: [],
                     sessionResults: {}, // { [card.id]: 'known' | 'learning' }
                     currentIndex: 0,
                     isFlipped: false,
                     startWithBack: false,
-                    isCompleted: false,
-                    writeInput: '',
-                    writeFeedback: null // null | { isCorrect: boolean, expected: string }
+                    isCompleted: false
                 };
 
-                // Stan edytora + stos Undo/Redo (Ctrl+Z / Ctrl+Y)
+                this.swipeState = {
+                    active: false,
+                    startX: 0,
+                    startY: 0,
+                    deltaX: 0,
+                    moved: false
+                };
+
                 this.editorState = {
                     deck: null,
                     undoStack: [],
@@ -999,7 +801,6 @@
                     this.decks = await this.db.getAllDecks();
                     this.folders = await this.db.getAllFolders();
 
-                    // Przykładowy zestaw startowy przy pierwszym uruchomieniu
                     if (this.decks.length === 0 && !localStorage.getItem('flashcards_seeded_v1')) {
                         const starterFolder = {
                             id: Utils.uid(),
@@ -1037,9 +838,9 @@
                                 },
                                 {
                                     id: Utils.uid(),
-                                    front: 'How do you paste a screenshot into a card?',
+                                    front: 'How do you swipe cards on mobile in sorting mode?',
                                     frontImage: null,
-                                    back: 'Just press <b>Ctrl+V</b> (or <b>Cmd+V</b>) directly inside the term or definition box!',
+                                    back: 'Swipe <b>right</b> = Know it<br>Swipe <b>left</b> = Still learning',
                                     backImage: null,
                                     hard: false
                                 }
@@ -1062,9 +863,9 @@
                                 },
                                 {
                                     id: Utils.uid(),
-                                    front: 'Jak wkleić zrzut ekranu do fiszki?',
+                                    front: 'Jak sortować fiszki gestem na telefonie?',
                                     frontImage: null,
-                                    back: 'Wystarczy nacisnąć <b>Ctrl+V</b> (lub <b>Cmd+V</b>) bezpośrednio w polu pojęcia lub definicji!',
+                                    back: 'Przesuń w <b>prawo</b> = Umiem<br>Przesuń w <b>lewo</b> = Powtórz',
                                     backImage: null,
                                     hard: false
                                 }
@@ -1083,7 +884,6 @@
                 }
             }
 
-            // --- Motywy i Język ---
             applyTheme() {
                 const html = document.documentElement;
                 html.classList.remove('forest', 'light', 'dark');
@@ -1183,7 +983,6 @@
                 return 'bg-zinc-900 hover:bg-zinc-800 text-white';
             }
 
-            // --- Powiadomienia Toast & Modale ---
             showToast(message, type = 'neutral') {
                 const container = document.getElementById('toast-container');
                 if (!container) return;
@@ -1298,7 +1097,6 @@
                         const created = { id: Utils.uid(), name, createdAt: Date.now() };
                         await this.db.saveFolder(created);
                         this.folders = await this.db.getAllFolders();
-                        this.selectedFolderFilter = created.id;
                         this.showToast(this.t('toastFolderCreated'));
                     }
                     close();
@@ -1331,19 +1129,10 @@
                         await this.db.deleteFolder(folderId);
                         this.folders = await this.db.getAllFolders();
                         this.decks = await this.db.getAllDecks();
-                        if (this.selectedFolderFilter === folderId) {
-                            this.selectedFolderFilter = 'all';
-                        }
                         this.showToast(this.t('toastFolderDeleted'));
                         this.render();
                     }
                 );
-            }
-
-            selectFolderFilter(filterId) {
-                this.selectedFolderFilter = filterId;
-                this.openFolderMenuDeckId = null;
-                this.render();
             }
 
             toggleDeckFolderMenu(deckId, event) {
@@ -1366,7 +1155,7 @@
             }
 
             // --- Nawigacja ---
-            async navigate(view, deckId = null) {
+            async navigate(view, deckId = null, initialSessionMode = 'browse') {
                 this.currentView = view;
                 this.openFolderMenuDeckId = null;
                 this.decks = await this.db.getAllDecks();
@@ -1379,24 +1168,16 @@
 
                 if (view === 'home') {
                     this.activeDeck = null;
-                    if (
-                        this.selectedFolderFilter !== 'all' &&
-                        this.selectedFolderFilter !== 'uncategorized' &&
-                        !this.folders.some(f => f.id === this.selectedFolderFilter)
-                    ) {
-                        this.selectedFolderFilter = 'all';
-                    }
                 } else if (view === 'study' && deckId) {
                     const deck = await this.db.getDeck(deckId);
                     if (!deck) return this.navigate('home');
-                    // Upewnij się, że każda fiszka w zestawie ma swoje unikalne ID
                     let needsSave = false;
                     deck.cards = (deck.cards || []).map(c => {
                         if (!c.id) {
                             needsSave = true;
-                            return { ...c, id: Utils.uid() };
+                            return { ...c, id: Utils.uid(), hard: Boolean(c.hard) };
                         }
-                        return c;
+                        return { ...c, hard: Boolean(c.hard) };
                     });
                     if (needsSave) await this.db.saveDeck(deck);
 
@@ -1409,13 +1190,8 @@
                                 : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
                         }`;
                     }
-                    this.startStudyRound(deck.cards);
+                    this.startStudySession(deck.cards, initialSessionMode);
                 } else if (view === 'edit') {
-                    const defaultFolder = (
-                        this.selectedFolderFilter !== 'all' &&
-                        this.selectedFolderFilter !== 'uncategorized'
-                    ) ? this.selectedFolderFilter : null;
-
                     if (deckId) {
                         const existing = await this.db.getDeck(deckId);
                         if (!existing) return this.navigate('home');
@@ -1426,7 +1202,7 @@
                     } else {
                         this.editorState.deck = {
                             id: Utils.uid(),
-                            folderId: defaultFolder,
+                            folderId: null,
                             title: '',
                             description: '',
                             createdAt: Date.now(),
@@ -1458,7 +1234,6 @@
                 );
             }
 
-            // --- Eksport i Import JSON ---
             async exportDeckJSON(deckId, event) {
                 if (event) event.stopPropagation();
                 const deck = await this.db.getDeck(deckId);
@@ -1526,7 +1301,7 @@
                             if (d.title && Array.isArray(d.cards)) {
                                 d.id = Utils.uid();
                                 d.folderId = d.folderId && folderIdMap[d.folderId] ? folderIdMap[d.folderId] : null;
-                                d.cards = d.cards.map(c => ({ ...c, id: c.id || Utils.uid() }));
+                                d.cards = d.cards.map(c => ({ ...c, id: c.id || Utils.uid(), hard: Boolean(c.hard) }));
                                 await this.db.saveDeck(d);
                                 importedCount++;
                             }
@@ -1534,7 +1309,7 @@
                     } else if (parsed.title && Array.isArray(parsed.cards)) {
                         parsed.id = Utils.uid();
                         parsed.folderId = null;
-                        parsed.cards = parsed.cards.map(c => ({ ...c, id: c.id || Utils.uid() }));
+                        parsed.cards = parsed.cards.map(c => ({ ...c, id: c.id || Utils.uid(), hard: Boolean(c.hard) }));
                         await this.db.saveDeck(parsed);
                         importedCount = 1;
                     } else {
@@ -1550,30 +1325,27 @@
                 }
             }
 
-            /**
-             * ====================================================================
-             * 4. TRYB NAUKI & DOKŁADNE ZLICZANIE WYNIKÓW (KNOW IT VS STILL LEARNING)
-             * ====================================================================
-             */
-            startStudyRound(cardsList) {
+            // ====================================================================
+            // PRZEGLĄDANIE VS SORTOWANIE (STUDY) + SWIPE NA TELEFONIE
+            // ====================================================================
+            startStudySession(cardsList, mode = 'browse') {
                 const clonedCards = (cardsList || []).map(c => ({
                     ...c,
-                    id: c.id || Utils.uid()
+                    id: c.id || Utils.uid(),
+                    hard: Boolean(c.hard)
                 }));
+                this.studyState.sessionMode = mode;
                 this.studyState.roundCards = clonedCards;
-                this.studyState.sessionResults = {}; // Czysta mapa wyników dla tej rundy
+                this.studyState.sessionResults = {};
                 this.studyState.currentIndex = 0;
                 this.studyState.isFlipped = false;
                 this.studyState.isCompleted = false;
-                this.studyState.writeInput = '';
-                this.studyState.writeFeedback = null;
             }
 
-            setStudyMode(mode) {
-                this.studyState.mode = mode;
-                this.studyState.isFlipped = false;
-                this.studyState.writeInput = '';
-                this.studyState.writeFeedback = null;
+            setSessionMode(mode) {
+                if (!this.activeDeck) return;
+                this.startStudySession(this.activeDeck.cards, mode);
+                this.showToast(mode === 'sort' ? this.t('toastSortStarted') : this.t('toastBrowseStarted'));
                 this.render();
             }
 
@@ -1589,52 +1361,121 @@
                     const j = Math.floor(Math.random() * (i + 1));
                     [arr[i], arr[j]] = [arr[j], arr[i]];
                 }
-                this.startStudyRound(arr);
+                this.startStudySession(arr, this.studyState.sessionMode);
                 this.showToast(this.t('toastShuffled'));
                 this.render();
             }
 
-            restartCurrentStudy() {
+            async resetDeckProgressInStudy() {
                 if (!this.activeDeck) return;
-                this.startStudyRound(this.activeDeck.cards);
+                this.activeDeck.cards = (this.activeDeck.cards || []).map(c => ({
+                    ...c,
+                    hard: false
+                }));
+                await this.db.saveDeck(this.activeDeck);
+                this.decks = await this.db.getAllDecks();
+                this.startStudySession(this.activeDeck.cards, this.studyState.sessionMode);
+                this.showToast(this.t('toastResetCards'));
                 this.render();
             }
 
             flipCard() {
-                if (this.studyState.isCompleted || this.studyState.mode !== 'flashcards') return;
+                if (this.studyState.isCompleted) return;
                 this.studyState.isFlipped = !this.studyState.isFlipped;
+                this.applyCardTransform();
+            }
+
+            applyCardTransform() {
                 const inner = document.getElementById('flashcard-inner');
-                if (inner) {
-                    inner.classList.toggle('is-flipped', this.studyState.isFlipped);
+                const leftBadge = document.getElementById('swipe-badge-left');
+                const rightBadge = document.getElementById('swipe-badge-right');
+                if (!inner) return;
+
+                const dx = this.swipeState.deltaX || 0;
+                const flipDeg = this.studyState.isFlipped ? 180 : 0;
+                const tilt = Math.max(-14, Math.min(14, dx * 0.06));
+
+                inner.classList.toggle('is-dragging', Boolean(this.swipeState.active));
+                inner.style.transform = `translate3d(${dx}px, 0, 0) rotate(${tilt}deg) rotateY(${flipDeg}deg)`;
+
+                if (leftBadge) {
+                    const opacity = dx < -24 ? Math.min(1, (-dx - 24) / 70) : 0;
+                    leftBadge.style.opacity = String(opacity);
+                }
+                if (rightBadge) {
+                    const opacity = dx > 24 ? Math.min(1, (dx - 24) / 70) : 0;
+                    rightBadge.style.opacity = String(opacity);
+                }
+            }
+
+            handleCardPointerDown(e) {
+                if (this.studyState.sessionMode !== 'sort' || this.studyState.isCompleted) return;
+                if (e.target.closest('img')) return;
+
+                this.swipeState.active = true;
+                this.swipeState.startX = e.clientX;
+                this.swipeState.startY = e.clientY;
+                this.swipeState.deltaX = 0;
+                this.swipeState.moved = false;
+            }
+
+            handleCardPointerMove(e) {
+                if (!this.swipeState.active) return;
+                const dx = e.clientX - this.swipeState.startX;
+                const dy = e.clientY - this.swipeState.startY;
+
+                if (!this.swipeState.moved && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+                    this.swipeState.moved = true;
+                }
+
+                if (this.swipeState.moved) {
+                    if (e.cancelable) e.preventDefault();
+                    this.swipeState.deltaX = dx;
+                    this.applyCardTransform();
+                }
+            }
+
+            async handleCardPointerUp() {
+                if (!this.swipeState.active) return;
+                const dx = this.swipeState.deltaX;
+                const wasMoved = this.swipeState.moved;
+
+                this.swipeState.active = false;
+                this.swipeState.deltaX = 0;
+                this.swipeState.moved = false;
+
+                if (wasMoved && Math.abs(dx) > 75) {
+                    // Prawo = Umiem ('known'), Lewo = Powtórz ('learning')
+                    const status = dx > 0 ? 'known' : 'learning';
+                    await this.rateCurrentCard(status);
                 } else {
-                    this.render();
+                    this.applyCardTransform();
+                    if (!wasMoved) {
+                        this.flipCard();
+                    }
                 }
             }
 
             async rateCurrentCard(status) {
-                // status: 'known' | 'learning'
+                if (this.studyState.sessionMode !== 'sort') return;
                 const cards = this.studyState.roundCards;
                 const currentCard = cards[this.studyState.currentIndex];
                 if (!currentCard) return;
 
-                // Zapisz wynik dokładnie pod kluczem ID bieżącej karty
                 this.studyState.sessionResults[currentCard.id] = status;
 
-                // Zaktualizuj flagę 'hard' w bazie zestawu
                 if (this.activeDeck) {
                     const deckCard = this.activeDeck.cards.find(c => c.id === currentCard.id);
                     if (deckCard) {
                         deckCard.hard = (status === 'learning');
                         await this.db.saveDeck(this.activeDeck);
+                        this.decks = await this.db.getAllDecks();
                     }
                 }
 
-                // Przejdź do następnej karty lub ekranu podsumowania
                 if (this.studyState.currentIndex < cards.length - 1) {
                     this.studyState.currentIndex++;
                     this.studyState.isFlipped = false;
-                    this.studyState.writeInput = '';
-                    this.studyState.writeFeedback = null;
                 } else {
                     this.studyState.isCompleted = true;
                 }
@@ -1643,19 +1484,23 @@
 
             stepStudyCard(delta) {
                 if (this.studyState.isCompleted) return;
-                const nextIdx = this.studyState.currentIndex + delta;
-                if (nextIdx < 0) return;
+                const total = this.studyState.roundCards.length;
+                if (total === 0) return;
 
-                if (nextIdx >= this.studyState.roundCards.length) {
-                    // Jeśli użytkownik przeszedł strzałką poza ostatnią kartę bez klikania oceny,
-                    // karty bez statusu 'known' automatycznie liczą się jako 'learning' w podsumowaniu
-                    this.studyState.isCompleted = true;
-                } else {
+                if (this.studyState.sessionMode === 'browse') {
+                    // W zwykłym przeglądaniu płynnie przechodzimy po kartach bez podsumowania
+                    const nextIdx = (this.studyState.currentIndex + delta + total) % total;
                     this.studyState.currentIndex = nextIdx;
                     this.studyState.isFlipped = false;
-                    this.studyState.writeInput = '';
-                    this.studyState.writeFeedback = null;
+                    this.render();
+                    return;
                 }
+
+                // W trybie sortowania strzałki nawigują po kartach
+                const nextIdx = this.studyState.currentIndex + delta;
+                if (nextIdx < 0 || nextIdx >= total) return;
+                this.studyState.currentIndex = nextIdx;
+                this.studyState.isFlipped = false;
                 this.render();
             }
 
@@ -1670,7 +1515,6 @@
                     if (results[card.id] === 'known') {
                         knownCards.push(card);
                     } else {
-                        // Zarówno karty kliknięte jako 'learning', jak i pominięte strzałką liczą się jako do powtórki
                         learningCards.push(card);
                     }
                 }
@@ -1690,56 +1534,19 @@
                 };
             }
 
-            handleSummaryPrimaryAction() {
+            async handleSummaryPrimaryAction() {
                 const stats = this.computeRoundStats();
                 if (stats.learningCount === 0) {
-                    // 100% opanowane -> Restart flashcards (cała talia od nowa)
-                    this.startStudyRound(this.activeDeck.cards);
+                    await this.resetDeckProgressInStudy();
                 } else {
-                    // Kontynuuj naukę -> wyłącznie fiszki ze statusem 'learning'
-                    this.startStudyRound(stats.learningCards);
+                    this.startStudySession(stats.learningCards, 'sort');
+                    this.render();
                 }
-                this.render();
             }
 
-            async checkWriteAnswer(e) {
-                if (e) e.preventDefault();
-                const currentCard = this.studyState.roundCards[this.studyState.currentIndex];
-                if (!currentCard) return;
-
-                const inputEl = document.getElementById('write-mode-input');
-                const userAnswer = (inputEl ? inputEl.value : this.studyState.writeInput).trim();
-                const targetHtml = this.studyState.startWithBack ? currentCard.front : currentCard.back;
-                const expectedText = Utils.stripHtml(targetHtml);
-
-                const normUser = userAnswer.toLowerCase().replace(/\s+/g, ' ');
-                const normExpected = expectedText.toLowerCase().replace(/\s+/g, ' ');
-                const isCorrect = normUser.length > 0 && normUser === normExpected;
-
-                this.studyState.writeInput = userAnswer;
-                this.studyState.writeFeedback = {
-                    isCorrect,
-                    expected: expectedText
-                };
-
-                // Zapisz wynik tej karty
-                this.studyState.sessionResults[currentCard.id] = isCorrect ? 'known' : 'learning';
-                if (this.activeDeck) {
-                    const deckCard = this.activeDeck.cards.find(c => c.id === currentCard.id);
-                    if (deckCard) {
-                        deckCard.hard = !isCorrect;
-                        await this.db.saveDeck(this.activeDeck);
-                    }
-                }
-
-                this.render();
-            }
-
-            /**
-             * ====================================================================
-             * 5. EDYTOR ZESTAWU (Undo/Redo Ctrl+Z, Highlight, Kolejność, Zdjęcia)
-             * ====================================================================
-             */
+            // ====================================================================
+            // EDYTOR ZESTAWU
+            // ====================================================================
             pushUndoSnapshot() {
                 if (!this.editorState.deck) return;
                 const snap = JSON.stringify(this.editorState.deck);
@@ -1848,93 +1655,7 @@
                 this.updateToolbarState();
             }
 
-            insertLatex() {
-                const activeEl = document.activeElement;
-                if (!activeEl || !activeEl.isContentEditable) return;
-
-                const selection = window.getSelection();
-                let selectedText = '';
-                let savedRange = null;
-
-                if (selection && selection.rangeCount > 0) {
-                    savedRange = selection.getRangeAt(0).cloneRange();
-                    if (!selection.isCollapsed) {
-                        selectedText = selection.toString().trim();
-                    }
-                }
-
-                const tex = prompt(this.t('latexPrompt'), selectedText || 'x^2 + y^2 = r^2');
-                if (!tex || !tex.trim()) return;
-
-                activeEl.focus();
-                this.pushUndoSnapshot();
-
-                const chip = document.createElement('span');
-                chip.className = 'latex-chip';
-                chip.contentEditable = 'false';
-                chip.setAttribute('data-latex', tex.trim());
-                if (window.katex) {
-                    try {
-                        chip.innerHTML = katex.renderToString(tex.trim(), { throwOnError: false });
-                    } catch (e) {
-                        chip.textContent = `$${tex.trim()}$`;
-                    }
-                } else {
-                    chip.textContent = `$${tex.trim()}$`;
-                }
-
-                const sel = window.getSelection();
-                if (savedRange) {
-                    sel.removeAllRanges();
-                    sel.addRange(savedRange);
-                }
-
-                if (sel && sel.rangeCount > 0) {
-                    const range = sel.getRangeAt(0);
-                    range.deleteContents();
-                    range.insertNode(chip);
-                    const space = document.createTextNode('\u00A0');
-                    chip.after(space);
-                    const newRange = document.createRange();
-                    newRange.setStartAfter(space);
-                    newRange.collapse(true);
-                    sel.removeAllRanges();
-                    sel.addRange(newRange);
-                } else {
-                    activeEl.appendChild(chip);
-                }
-
-                this.syncActiveEditableField();
-            }
-
             handleEditableClick(event) {
-                const chip = event.target.closest('.latex-chip');
-                if (chip) {
-                    const activeEl = chip.closest('[contenteditable]');
-                    const currentTex = chip.getAttribute('data-latex') || '';
-                    const nextTex = prompt(this.t('latexPrompt'), currentTex);
-                    if (nextTex !== null && nextTex.trim() !== '') {
-                        this.pushUndoSnapshot();
-                        chip.setAttribute('data-latex', nextTex.trim());
-                        if (window.katex) {
-                            try {
-                                chip.innerHTML = katex.renderToString(nextTex.trim(), { throwOnError: false });
-                            } catch (e) {
-                                chip.textContent = `$${nextTex.trim()}$`;
-                            }
-                        } else {
-                            chip.textContent = `$${nextTex.trim()}$`;
-                        }
-                        if (activeEl && activeEl.dataset.cardIndex !== undefined) {
-                            const idx = parseInt(activeEl.dataset.cardIndex, 10);
-                            const side = activeEl.dataset.side;
-                            if (this.editorState.deck.cards[idx]) {
-                                this.editorState.deck.cards[idx][side] = activeEl.innerHTML;
-                            }
-                        }
-                    }
-                    return;
-                }
                 this.updateToolbarState();
             }
 
@@ -1945,7 +1666,6 @@
                 const selection = window.getSelection();
                 if (!selection || selection.rangeCount === 0) return;
 
-                // Sprawdź czy kursor / zaznaczenie znajduje się już w znaczniku <mark>
                 let node = selection.anchorNode;
                 let existingMark = null;
                 while (node && node !== activeEl && node.nodeType !== 9) {
@@ -1959,7 +1679,6 @@
                 this.pushUndoSnapshot();
 
                 if (existingMark) {
-                    // Usuń wyróżnienie markerem
                     const parent = existingMark.parentNode;
                     const afterText = document.createTextNode('\u200B');
                     while (existingMark.firstChild) {
@@ -1978,7 +1697,6 @@
                     }
                     parent.normalize();
                 } else if (!selection.isCollapsed) {
-                    // Owiń zaznaczony fragment znacznikiem <mark class="hl">
                     const range = selection.getRangeAt(0);
                     const mark = document.createElement('mark');
                     mark.className = 'hl';
@@ -1994,7 +1712,6 @@
                     newRange.selectNodeContents(mark);
                     selection.addRange(newRange);
                 } else {
-                    // Brak zaznaczenia -> wstaw pusty marker w miejscu kursora do pisania
                     const range = selection.getRangeAt(0);
                     const mark = document.createElement('mark');
                     mark.className = 'hl';
@@ -2020,6 +1737,7 @@
                 const btnItalic = document.getElementById('tb-italic');
                 const btnUnderline = document.getElementById('tb-underline');
                 const btnHighlight = document.getElementById('tb-highlight');
+                const btnBullet = document.getElementById('tb-bullet');
 
                 const activeClass = this.theme === 'forest'
                     ? 'bg-forest-700 text-white'
@@ -2037,11 +1755,10 @@
                     setBtn(btnItalic, false);
                     setBtn(btnUnderline, false);
                     setBtn(btnHighlight, false);
-                    setBtn(document.getElementById('tb-bullet'), false);
+                    setBtn(btnBullet, false);
                     return;
                 }
 
-                const btnBullet = document.getElementById('tb-bullet');
                 setBtn(btnBold, document.queryCommandState('bold'));
                 setBtn(btnItalic, document.queryCommandState('italic'));
                 setBtn(btnUnderline, document.queryCommandState('underline'));
@@ -2128,7 +1845,8 @@
                         ...c,
                         id: c.id || Utils.uid(),
                         front: (c.front || '').replace(/\u200B/g, '').trim(),
-                        back: (c.back || '').replace(/\u200B/g, '').trim()
+                        back: (c.back || '').replace(/\u200B/g, '').trim(),
+                        hard: Boolean(c.hard)
                     }))
                     .filter(c => Utils.stripHtml(c.front).length > 0 || c.frontImage || Utils.stripHtml(c.back).length > 0 || c.backImage);
 
@@ -2143,17 +1861,23 @@
                 this.navigate('home');
             }
 
-            /**
-             * ====================================================================
-             * 6. ZDARZENIA GLOBALNE & SKRÓTY KLAWISZOWE
-             * ====================================================================
-             */
+            // ====================================================================
+            // ZDARZENIA GLOBALNE & SKRÓTY KLAWISZOWE
+            // ====================================================================
             bindGlobalEvents() {
                 document.addEventListener('click', () => {
                     if (this.openFolderMenuDeckId !== null) {
                         this.openFolderMenuDeckId = null;
                         if (this.currentView === 'home') this.render();
                     }
+                });
+
+                document.addEventListener('pointermove', (e) => {
+                    this.handleCardPointerMove(e);
+                }, { passive: false });
+
+                document.addEventListener('pointerup', () => {
+                    this.handleCardPointerUp();
                 });
 
                 document.addEventListener('keydown', (e) => {
@@ -2173,7 +1897,6 @@
                         return;
                     }
 
-                    // Ctrl+Z / Ctrl+Y w edytorze
                     if (this.currentView === 'edit' && (e.ctrlKey || e.metaKey)) {
                         const key = e.key.toLowerCase();
                         if (key === 'z' && !e.shiftKey) {
@@ -2188,11 +1911,10 @@
                         }
                     }
 
-                    // Skróty w trybie nauki
                     if (this.currentView === 'study' && !this.studyState.isCompleted) {
                         if (tag === 'INPUT' || tag === 'TEXTAREA' || isEditable) return;
 
-                        if (e.code === 'Space' && this.studyState.mode === 'flashcards') {
+                        if (e.code === 'Space') {
                             e.preventDefault();
                             this.flipCard();
                         } else if (e.key === 'ArrowRight') {
@@ -2201,10 +1923,10 @@
                         } else if (e.key === 'ArrowLeft') {
                             e.preventDefault();
                             this.stepStudyCard(-1);
-                        } else if (e.key === '1') {
+                        } else if (this.studyState.sessionMode === 'sort' && e.key === '1') {
                             e.preventDefault();
                             this.rateCurrentCard('learning');
-                        } else if (e.key === '2') {
+                        } else if (this.studyState.sessionMode === 'sort' && e.key === '2') {
                             e.preventDefault();
                             this.rateCurrentCard('known');
                         }
@@ -2212,11 +1934,9 @@
                 });
             }
 
-            /**
-             * ====================================================================
-             * 7. RENDEROWANIE WIDOKÓW
-             * ====================================================================
-             */
+            // ====================================================================
+            // RENDEROWANIE WIDOKÓW
+            // ====================================================================
             render() {
                 const root = document.getElementById('app-root');
                 if (!root) return;
@@ -2225,13 +1945,100 @@
                     root.innerHTML = this.renderHomeView();
                 } else if (this.currentView === 'study') {
                     root.innerHTML = this.renderStudyView();
+                    this.applyCardTransform();
                 } else if (this.currentView === 'edit') {
                     root.innerHTML = this.renderEditView();
                     this.updateToolbarState();
                 }
             }
 
-            // --- WIDOK 1: EKRAN GŁÓWNY (ZESTAWY + FOLDERY) ---
+            renderDeckCardItem(deck, isForest) {
+                const count = deck.cards?.length || 0;
+                const cardLabel = this.pluralize(count, 'cardSingular', 'cardPluralFew', 'cardPluralMany');
+                const hardCount = (deck.cards || []).filter(c => Boolean(c.hard)).length;
+                const hasImages = (deck.cards || []).some(c => c.frontImage || c.backImage);
+                const deckFolder = deck.folderId ? this.folders.find(f => f.id === deck.folderId) : null;
+                const isMenuOpen = this.openFolderMenuDeckId === deck.id;
+
+                const cardClass = isForest
+                    ? 'bg-white border-forest-200 hover:border-forest-700'
+                    : 'bg-white dark:bg-[#1e2227] border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600';
+                const badgeClass = isForest
+                    ? 'bg-forest-100 text-forest-700'
+                    : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300';
+
+                return `
+                    <div onclick="app.navigate('study', '${deck.id}', 'browse')" class="group relative ${cardClass} border rounded-2xl p-6 transition-all cursor-pointer flex flex-col justify-between shadow-2xs hover:shadow-md">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <h3 class="font-semibold text-lg leading-snug group-hover:opacity-80 transition-opacity">
+                                    ${this.escapeHtml(deck.title)}
+                                </h3>
+                                <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${badgeClass}">
+                                    ${count} ${cardLabel}
+                                </span>
+                            </div>
+                            ${deck.description ? `
+                                <p class="text-sm text-zinc-500 dark:text-zinc-400 line-clamp-2 mb-4">
+                                    ${this.escapeHtml(deck.description)}
+                                </p>
+                            ` : '<div class="mb-4"></div>'}
+                        </div>
+
+                        <div class="flex items-center justify-between pt-4 border-t ${isForest ? 'border-forest-100' : 'border-zinc-100 dark:border-zinc-800'}">
+                            <div class="flex items-center gap-3 text-xs text-zinc-400 dark:text-zinc-500">
+                                ${hardCount > 0 ? `<span class="text-amber-600 dark:text-amber-400 font-medium">${hardCount} ${this.t('toReview')}</span>` : `<span class="${isForest ? 'text-forest-600' : ''}">${this.t('readyToStudy')}</span>`}
+                                ${hasImages ? `<span title="${this.t('containsImages')}" class="inline-flex items-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span>` : ''}
+                            </div>
+
+                            <div class="relative flex items-center gap-1" onclick="event.stopPropagation()">
+                                <button onclick="app.navigate('study', '${deck.id}', 'sort')" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${isForest ? 'bg-forest-100 text-forest-800 hover:bg-forest-200' : 'bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700'} transition-colors cursor-pointer mr-1">
+                                    ${this.t('sortStudyBtn')}
+                                </button>
+
+                                <div class="relative">
+                                    <button onclick="app.toggleDeckFolderMenu('${deck.id}', event)" title="${this.t('assignFolderTitle')}" class="p-2 rounded-lg text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer ${deckFolder ? (isForest ? 'text-forest-700' : 'text-zinc-700 dark:text-zinc-200') : ''}">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
+                                    </button>
+                                    ${isMenuOpen ? `
+                                        <div onclick="event.stopPropagation()" class="absolute right-0 bottom-10 z-30 w-52 rounded-xl border ${isForest ? 'bg-white border-forest-200 text-forest-900' : 'bg-white dark:bg-[#1e2227] border-zinc-200 dark:border-zinc-700'} shadow-xl py-1.5 text-xs">
+                                            <div class="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+                                                ${this.t('assignFolderTitle')}
+                                            </div>
+                                            <button onclick="app.assignDeckToFolder('${deck.id}', null, event)" class="w-full text-left px-3 py-2 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer ${!deck.folderId ? 'font-semibold text-forest-700 dark:text-emerald-400' : ''}">
+                                                <span>${this.t('noFolderOption')}</span>
+                                                ${!deck.folderId ? '<span>✓</span>' : ''}
+                                            </button>
+                                            ${this.folders.map(f => `
+                                                <button onclick="app.assignDeckToFolder('${deck.id}', '${f.id}', event)" class="w-full text-left px-3 py-2 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer ${deck.folderId === f.id ? 'font-semibold text-forest-700 dark:text-emerald-400' : ''}">
+                                                    <span class="truncate pr-2">${this.escapeHtml(f.name)}</span>
+                                                    ${deck.folderId === f.id ? '<span>✓</span>' : ''}
+                                                </button>
+                                            `).join('')}
+                                            <div class="my-1 border-t ${isForest ? 'border-forest-100' : 'border-zinc-100 dark:border-zinc-800'}"></div>
+                                            <button onclick="app.openFolderMenuDeckId = null; app.showFolderModal('create')" class="w-full text-left px-3 py-2 font-medium text-forest-700 dark:text-emerald-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer">
+                                                + ${this.t('newFolderBtn')}
+                                            </button>
+                                        </div>
+                                    ` : ''}
+                                </div>
+
+                                <button onclick="app.navigate('edit', '${deck.id}')" title="${this.t('editDeckTitle')}" class="p-2 rounded-lg text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                </button>
+                                <button onclick="app.exportDeckJSON('${deck.id}', event)" title="${this.t('exportDeckTitle')}" class="p-2 rounded-lg text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                </button>
+                                <button onclick="app.deleteDeckPrompt('${deck.id}', '${this.escapeHtml(deck.title).replace(/'/g, "\\'")}', event)" title="${this.t('deleteDeckTitle')}" class="p-2 rounded-lg text-zinc-400 hover:text-red-600 hover:bg-red-50 dark:hover:text-red-400 dark:hover:bg-red-950/40 transition-colors cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // --- WIDOK 1: EKRAN GŁÓWNY (OSOBNO ZESTAWY BEZ FOLDERU ORAZ FOLDERY) ---
             renderHomeView() {
                 const isForest = this.theme === 'forest';
                 const primaryBtn = this.getPrimaryButtonClass();
@@ -2240,27 +2047,13 @@
                 const deckWord = this.pluralize(this.decks.length, 'deckSingular', 'deckPluralFew', 'deckPluralMany');
                 const cardWord = this.pluralize(totalCards, 'cardSingular', 'cardPluralFew', 'cardPluralMany');
 
-                const uncategorizedCount = this.decks.filter(d => !d.folderId).length;
-                const filteredDecks = this.decks.filter(d => {
-                    if (this.selectedFolderFilter === 'all') return true;
-                    if (this.selectedFolderFilter === 'uncategorized') return !d.folderId;
-                    return d.folderId === this.selectedFolderFilter;
-                });
-
-                const activeFolder = (this.selectedFolderFilter !== 'all' && this.selectedFolderFilter !== 'uncategorized')
-                    ? this.folders.find(f => f.id === this.selectedFolderFilter)
-                    : null;
-
-                const pillBase = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer select-none';
-                const pillInactive = isForest
-                    ? 'bg-white/85 border-forest-200 text-forest-800 hover:bg-forest-100'
-                    : 'bg-white dark:bg-[#1e2227] border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800';
-                const pillActive = isForest
-                    ? 'bg-forest-700 border-forest-700 text-white shadow-2xs'
-                    : 'bg-zinc-900 border-zinc-900 text-white dark:bg-zinc-100 dark:border-zinc-100 dark:text-zinc-900 shadow-2xs';
+                const uncategorizedDecks = this.decks.filter(d => !d.folderId);
+                const folderBlockClass = isForest
+                    ? 'bg-white/60 border-forest-200'
+                    : 'bg-white/60 dark:bg-[#171a1f] border-zinc-200 dark:border-zinc-800';
 
                 return `
-                    <div class="space-y-6">
+                    <div class="space-y-8">
                         <!-- Header -->
                         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b ${isForest ? 'border-forest-200' : 'border-zinc-200 dark:border-zinc-800'}">
                             <div>
@@ -2269,174 +2062,98 @@
                                     ${this.decks.length} ${deckWord} • ${totalCards} ${cardWord} (${this.t('storedLocally')})
                                 </p>
                             </div>
-                            <button onclick="app.navigate('edit')" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl ${primaryBtn} font-medium text-sm transition-all shadow-xs cursor-pointer">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                                ${this.t('newDeckBtn')}
-                            </button>
-                        </div>
-
-                        <!-- Folder Filter Pills -->
-                        <div class="flex flex-wrap items-center justify-between gap-3">
                             <div class="flex flex-wrap items-center gap-2">
-                                <button onclick="app.selectFolderFilter('all')" class="${pillBase} ${this.selectedFolderFilter === 'all' ? pillActive : pillInactive}">
-                                    <span>${this.t('folderAll')}</span>
-                                    <span class="opacity-70 text-[11px]">${this.decks.length}</span>
-                                </button>
-
-                                <button onclick="app.selectFolderFilter('uncategorized')" class="${pillBase} ${this.selectedFolderFilter === 'uncategorized' ? pillActive : pillInactive}">
-                                    <span>${this.t('folderUncategorized')}</span>
-                                    <span class="opacity-70 text-[11px]">${uncategorizedCount}</span>
-                                </button>
-
-                                ${this.folders.map(folder => {
-                                    const cnt = this.decks.filter(d => d.folderId === folder.id).length;
-                                    const isActive = this.selectedFolderFilter === folder.id;
-                                    return `
-                                        <button onclick="app.selectFolderFilter('${folder.id}')" class="${pillBase} ${isActive ? pillActive : pillInactive}">
-                                            <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
-                                            <span>${this.escapeHtml(folder.name)}</span>
-                                            <span class="opacity-70 text-[11px]">${cnt}</span>
-                                        </button>
-                                    `;
-                                }).join('')}
-
-                                <button onclick="app.showFolderModal('create')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium border border-dashed ${isForest ? 'border-forest-300 text-forest-700 hover:border-forest-700 hover:bg-forest-100/60' : 'border-zinc-300 dark:border-zinc-700 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-500'} transition-colors cursor-pointer">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                                <button onclick="app.showFolderModal('create')" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border ${isForest ? 'border-forest-200 bg-white text-forest-800 hover:bg-forest-100' : 'border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#1e2227] hover:bg-zinc-100 dark:hover:bg-zinc-800'} font-medium text-sm transition-colors cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
                                     ${this.t('newFolderBtn')}
                                 </button>
-                            </div>
-
-                            ${activeFolder ? `
-                                <div class="flex items-center gap-1">
-                                    <button onclick="app.showFolderModal('rename', app.folders.find(f => f.id === '${activeFolder.id}'))" title="${this.t('renameFolderTitle')}" class="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-200/70 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                                    </button>
-                                    <button onclick="app.deleteFolderPrompt('${activeFolder.id}', event)" title="${this.t('deleteFolderTitle')}" class="p-1.5 rounded-lg text-zinc-500 hover:text-red-600 hover:bg-red-50 dark:text-zinc-400 dark:hover:text-red-400 dark:hover:bg-red-950/40 transition-colors cursor-pointer">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                                    </button>
-                                </div>
-                            ` : ''}
-                        </div>
-
-                        <!-- Decks List -->
-                        ${this.decks.length === 0 ? `
-                            <div class="text-center py-20 px-4 border-2 border-dashed ${isForest ? 'border-forest-200' : 'border-zinc-200 dark:border-zinc-800'} rounded-2xl">
-                                <p class="text-zinc-500 dark:text-zinc-400 mb-4">${this.t('emptyDecks')}</p>
-                                <button onclick="app.navigate('edit')" class="px-5 py-2.5 rounded-xl ${primaryBtn} text-sm font-medium cursor-pointer">
-                                    ${this.t('createFirstDeck')}
-                                </button>
-                            </div>
-                        ` : (filteredDecks.length === 0 ? `
-                            <div class="text-center py-16 px-4 border-2 border-dashed ${isForest ? 'border-forest-200' : 'border-zinc-200 dark:border-zinc-800'} rounded-2xl">
-                                <p class="text-zinc-500 dark:text-zinc-400 mb-4">${this.t('emptyFolderMsg')}</p>
-                                <button onclick="app.navigate('edit')" class="px-5 py-2.5 rounded-xl ${primaryBtn} text-sm font-medium cursor-pointer">
+                                <button onclick="app.navigate('edit')" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl ${primaryBtn} font-medium text-sm transition-all shadow-xs cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
                                     ${this.t('newDeckBtn')}
                                 </button>
                             </div>
-                        ` : `
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                ${filteredDecks.map(deck => {
-                                    const count = deck.cards?.length || 0;
-                                    const cardLabel = this.pluralize(count, 'cardSingular', 'cardPluralFew', 'cardPluralMany');
-                                    const hardCount = (deck.cards || []).filter(c => c.hard).length;
-                                    const hasImages = (deck.cards || []).some(c => c.frontImage || c.backImage);
-                                    const deckFolder = deck.folderId ? this.folders.find(f => f.id === deck.folderId) : null;
-                                    const isMenuOpen = this.openFolderMenuDeckId === deck.id;
+                        </div>
 
-                                    const cardClass = isForest
-                                        ? 'bg-white border-forest-200 hover:border-forest-700'
-                                        : 'bg-white dark:bg-[#1e2227] border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600';
-                                    const badgeClass = isForest
-                                        ? 'bg-forest-100 text-forest-700'
-                                        : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300';
-
-                                    return `
-                                        <div onclick="app.navigate('study', '${deck.id}')" class="group relative ${cardClass} border rounded-2xl p-6 transition-all cursor-pointer flex flex-col justify-between shadow-2xs hover:shadow-md">
-                                            <div>
-                                                ${deckFolder ? `
-                                                    <div class="mb-2">
-                                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium ${isForest ? 'bg-forest-100 text-forest-700' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300'}">
-                                                            <svg class="w-3 h-3 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
-                                                            ${this.escapeHtml(deckFolder.name)}
-                                                        </span>
-                                                    </div>
-                                                ` : ''}
-                                                <div class="flex items-start justify-between gap-3 mb-2">
-                                                    <h2 class="font-semibold text-lg leading-snug group-hover:opacity-80 transition-opacity">
-                                                        ${this.escapeHtml(deck.title)}
-                                                    </h2>
-                                                    <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${badgeClass}">
-                                                        ${count} ${cardLabel}
-                                                    </span>
-                                                </div>
-                                                ${deck.description ? `
-                                                    <p class="text-sm text-zinc-500 dark:text-zinc-400 line-clamp-2 mb-4">
-                                                        ${this.escapeHtml(deck.description)}
-                                                    </p>
-                                                ` : '<div class="mb-4"></div>'}
-                                            </div>
-
-                                            <div class="flex items-center justify-between pt-4 border-t ${isForest ? 'border-forest-100' : 'border-zinc-100 dark:border-zinc-800'}">
-                                                <div class="flex items-center gap-3 text-xs text-zinc-400 dark:text-zinc-500">
-                                                    ${hardCount > 0 ? `<span class="text-amber-600 dark:text-amber-400 font-medium">${hardCount} ${this.t('toReview')}</span>` : `<span class="${isForest ? 'text-forest-600' : ''}">${this.t('readyToStudy')}</span>`}
-                                                    ${hasImages ? `<span title="${this.t('containsImages')}" class="inline-flex items-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span>` : ''}
-                                                </div>
-
-                                                <div class="relative flex items-center gap-1" onclick="event.stopPropagation()">
-                                                    <!-- Assign Folder Quick Menu -->
-                                                    <div class="relative">
-                                                        <button onclick="app.toggleDeckFolderMenu('${deck.id}', event)" title="${this.t('assignFolderTitle')}" class="p-2 rounded-lg text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer ${deckFolder ? (isForest ? 'text-forest-700' : 'text-zinc-700 dark:text-zinc-200') : ''}">
-                                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
-                                                        </button>
-                                                        ${isMenuOpen ? `
-                                                            <div onclick="event.stopPropagation()" class="absolute right-0 bottom-10 z-30 w-48 rounded-xl border ${isForest ? 'bg-white border-forest-200 text-forest-900' : 'bg-white dark:bg-[#1e2227] border-zinc-200 dark:border-zinc-700'} shadow-xl py-1.5 text-xs">
-                                                                <div class="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
-                                                                    ${this.t('assignFolderTitle')}
-                                                                </div>
-                                                                <button onclick="app.assignDeckToFolder('${deck.id}', null, event)" class="w-full text-left px-3 py-2 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer ${!deck.folderId ? 'font-semibold text-forest-700 dark:text-emerald-400' : ''}">
-                                                                    <span>${this.t('folderUncategorized')}</span>
-                                                                    ${!deck.folderId ? '<span>✓</span>' : ''}
-                                                                </button>
-                                                                ${this.folders.map(f => `
-                                                                    <button onclick="app.assignDeckToFolder('${deck.id}', '${f.id}', event)" class="w-full text-left px-3 py-2 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer ${deck.folderId === f.id ? 'font-semibold text-forest-700 dark:text-emerald-400' : ''}">
-                                                                        <span class="truncate pr-2">${this.escapeHtml(f.name)}</span>
-                                                                        ${deck.folderId === f.id ? '<span>✓</span>' : ''}
-                                                                    </button>
-                                                                `).join('')}
-                                                                <div class="my-1 border-t ${isForest ? 'border-forest-100' : 'border-zinc-100 dark:border-zinc-800'}"></div>
-                                                                <button onclick="app.openFolderMenuDeckId = null; app.showFolderModal('create')" class="w-full text-left px-3 py-2 font-medium text-forest-700 dark:text-emerald-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer">
-                                                                    + ${this.t('newFolderBtn')}
-                                                                </button>
-                                                            </div>
-                                                        ` : ''}
-                                                    </div>
-
-                                                    <button onclick="app.navigate('edit', '${deck.id}')" title="${this.t('editDeckTitle')}" class="p-2 rounded-lg text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer">
-                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                                                    </button>
-                                                    <button onclick="app.exportDeckJSON('${deck.id}', event)" title="${this.t('exportDeckTitle')}" class="p-2 rounded-lg text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer">
-                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                                                    </button>
-                                                    <button onclick="app.deleteDeckPrompt('${deck.id}', '${this.escapeHtml(deck.title).replace(/'/g, "\\'")}', event)" title="${this.t('deleteDeckTitle')}" class="p-2 rounded-lg text-zinc-400 hover:text-red-600 hover:bg-red-50 dark:hover:text-red-400 dark:hover:bg-red-950/40 transition-colors cursor-pointer">
-                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    `;
-                                }).join('')}
+                        <!-- 1. SEKCJA: ZESTAWY BEZ FOLDERU -->
+                        <section class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h2 class="text-sm font-bold uppercase tracking-wider ${isForest ? 'text-forest-800' : 'text-zinc-600 dark:text-zinc-300'} flex items-center gap-2">
+                                    <span>${this.t('uncategorizedSectionTitle')}</span>
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${isForest ? 'bg-forest-100 text-forest-700' : 'bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'}">${uncategorizedDecks.length}</span>
+                                </h2>
                             </div>
-                        `)}
+
+                            ${uncategorizedDecks.length === 0 ? `
+                                <div class="text-center py-8 px-4 border-2 border-dashed ${isForest ? 'border-forest-200' : 'border-zinc-200 dark:border-zinc-800'} rounded-2xl text-sm text-zinc-500 dark:text-zinc-400">
+                                    ${this.t('emptyUncategorizedMsg')}
+                                </div>
+                            ` : `
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    ${uncategorizedDecks.map(deck => this.renderDeckCardItem(deck, isForest)).join('')}
+                                </div>
+                            `}
+                        </section>
+
+                        <!-- 2. SEKCJA: FOLDERY -->
+                        <section class="space-y-5">
+                            <div class="flex items-center justify-between">
+                                <h2 class="text-sm font-bold uppercase tracking-wider ${isForest ? 'text-forest-800' : 'text-zinc-600 dark:text-zinc-300'} flex items-center gap-2">
+                                    <span>${this.t('foldersSectionTitle')}</span>
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${isForest ? 'bg-forest-100 text-forest-700' : 'bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'}">${this.folders.length}</span>
+                                </h2>
+                            </div>
+
+                            ${this.folders.length === 0 ? `
+                                <div class="text-center py-8 px-4 border-2 border-dashed ${isForest ? 'border-forest-200' : 'border-zinc-200 dark:border-zinc-800'} rounded-2xl text-sm text-zinc-500 dark:text-zinc-400">
+                                    ${this.t('emptyFoldersMsg')}
+                                </div>
+                            ` : `
+                                <div class="space-y-5">
+                                    ${this.folders.map(folder => {
+                                        const folderDecks = this.decks.filter(d => d.folderId === folder.id);
+                                        const fDeckWord = this.pluralize(folderDecks.length, 'deckSingular', 'deckPluralFew', 'deckPluralMany');
+                                        return `
+                                            <div class="${folderBlockClass} border rounded-2xl p-5 sm:p-6 space-y-4">
+                                                <div class="flex items-center justify-between gap-3 pb-3 border-b ${isForest ? 'border-forest-100' : 'border-zinc-200/80 dark:border-zinc-800'}">
+                                                    <div class="flex items-center gap-2.5 min-w-0">
+                                                        <svg class="w-5 h-5 shrink-0 ${isForest ? 'text-forest-700' : 'text-zinc-600 dark:text-zinc-300'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
+                                                        <h3 class="text-base sm:text-lg font-semibold truncate">${this.escapeHtml(folder.name)}</h3>
+                                                        <span class="text-xs opacity-60 shrink-0">(${folderDecks.length} ${fDeckWord})</span>
+                                                    </div>
+                                                    <div class="flex items-center gap-1 shrink-0">
+                                                        <button onclick="app.showFolderModal('rename', app.folders.find(f => f.id === '${folder.id}'))" title="${this.t('renameFolderTitle')}" class="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-200/70 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer">
+                                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                                        </button>
+                                                        <button onclick="app.deleteFolderPrompt('${folder.id}', event)" title="${this.t('deleteFolderTitle')}" class="p-1.5 rounded-lg text-zinc-500 hover:text-red-600 hover:bg-red-50 dark:text-zinc-400 dark:hover:text-red-400 dark:hover:bg-red-950/40 transition-colors cursor-pointer">
+                                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                                        </button>
+                                                    </div>
+                                                </div>
+
+                                                ${folderDecks.length === 0 ? `
+                                                    <p class="text-sm opacity-60 py-2">${this.t('emptyFolderDecksMsg')}</p>
+                                                ` : `
+                                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                        ${folderDecks.map(deck => this.renderDeckCardItem(deck, isForest)).join('')}
+                                                    </div>
+                                                `}
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            `}
+                        </section>
                     </div>
                 `;
             }
 
-            // --- WIDOK 2: TRYB NAUKI + PODSUMOWANIE Z WYKRESEM KOŁOWYM ---
+            // --- WIDOK 2: PRZEGLĄDANIE VS SORTOWANIE (STUDY) ---
             renderStudyView() {
                 const isForest = this.theme === 'forest';
                 const primaryBtn = this.getPrimaryButtonClass();
+                const isSorting = this.studyState.sessionMode === 'sort';
 
-                if (this.studyState.isCompleted) {
+                if (isSorting && this.studyState.isCompleted) {
                     return this.renderSummaryView();
                 }
 
@@ -2455,13 +2172,15 @@
                 const backHtml = Utils.renderLatexInHtml(rawBackHtml);
                 const backImg = this.studyState.startWithBack ? currentCard.frontImage : currentCard.backImage;
 
-                const currentStatus = this.studyState.sessionResults[currentCard.id] || null;
+                const currentStatus = isSorting ? (this.studyState.sessionResults[currentCard.id] || null) : null;
                 let learningCount = 0;
                 let knownCount = 0;
-                for (const c of cards) {
-                    const st = this.studyState.sessionResults[c.id];
-                    if (st === 'learning') learningCount++;
-                    else if (st === 'known') knownCount++;
+                if (isSorting) {
+                    for (const c of cards) {
+                        const st = this.studyState.sessionResults[c.id];
+                        if (st === 'learning') learningCount++;
+                        else if (st === 'known') knownCount++;
+                    }
                 }
 
                 const subBtnClass = isForest
@@ -2478,6 +2197,16 @@
                             </button>
 
                             <div class="flex flex-wrap items-center gap-2">
+                                <!-- Przełącznik: Przeglądanie vs Ucz się (Sortuj) -->
+                                <div class="inline-flex rounded-xl p-0.5 border ${isForest ? 'bg-forest-100/70 border-forest-200' : 'bg-zinc-100 dark:bg-zinc-800/80 border-zinc-200 dark:border-zinc-700'}">
+                                    <button onclick="app.setSessionMode('browse')" class="px-3 py-1 rounded-[10px] text-xs font-medium transition-colors cursor-pointer ${!isSorting ? primaryBtn : 'opacity-75 hover:opacity-100'}">
+                                        ${this.t('browseModeBtn')}
+                                    </button>
+                                    <button onclick="app.setSessionMode('sort')" class="px-3 py-1 rounded-[10px] text-xs font-semibold transition-colors cursor-pointer ${isSorting ? primaryBtn : 'opacity-75 hover:opacity-100'}">
+                                        ${this.t('sortStudyBtn')}
+                                    </button>
+                                </div>
+
                                 <button onclick="app.toggleStartWithBack()" class="px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${this.studyState.startWithBack ? primaryBtn : subBtnClass}">
                                     ${this.t('startWithBack')}
                                 </button>
@@ -2486,12 +2215,8 @@
                                     ${this.t('shuffleBtn')}
                                 </button>
 
-                                <button onclick="app.restartCurrentStudy()" class="px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${subBtnClass}">
+                                <button onclick="app.resetDeckProgressInStudy()" class="px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${subBtnClass}">
                                     ${this.t('restartFlashcardsBtn')}
-                                </button>
-
-                                <button onclick="app.navigate('edit', '${this.activeDeck.id}')" class="px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${subBtnClass}">
-                                    ${this.t('editDeckTitle')}
                                 </button>
                             </div>
                         </div>
@@ -2499,7 +2224,7 @@
                         <!-- Progress Bar -->
                         <div class="space-y-2">
                             <div class="flex items-center justify-between text-xs font-medium opacity-75">
-                                <span>${this.t('cardProgress', currentNum, total)}</span>
+                                <span>${this.t('cardProgress', currentNum, total)} • ${isSorting ? this.t('sortingActiveBadge') : this.t('browsingActiveBadge')}</span>
                                 <span>${progressPct}%</span>
                             </div>
                             <div class="w-full h-2 rounded-full overflow-hidden ${isForest ? 'bg-forest-200' : 'bg-zinc-200 dark:bg-zinc-800'}">
@@ -2507,62 +2232,74 @@
                             </div>
                         </div>
 
-                            <!-- 3D Flashcard -->
-                            <div class="flashcard-perspective">
-                                <div id="flashcard-inner" onclick="app.flipCard()" class="flashcard-inner cursor-pointer select-none ${this.studyState.isFlipped ? 'is-flipped' : ''}">
-                                    <!-- FRONT FACE -->
-                                    <div class="flashcard-face">
-                                        <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider opacity-60">
-                                            <span>${this.studyState.startWithBack ? this.t('backLabel') : this.t('frontLabel')}</span>
-                                            ${currentStatus ? `
-                                                <span class="px-2 py-0.5 rounded-full text-[10px] ${currentStatus === 'known' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">
-                                                    ${currentStatus === 'known' ? this.t('knowItBtn') : this.t('stillLearningBtn')}
-                                                </span>
-                                            ` : ''}
-                                        </div>
+                        <!-- 3D Flashcard + Swipe Indicators -->
+                        <div class="relative flashcard-perspective">
+                            ${isSorting ? `
+                                <div id="swipe-badge-left" style="opacity:0" class="pointer-events-none absolute top-5 left-5 z-20 px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-amber-950 shadow-md transition-opacity">
+                                    ← ${this.t('stillLearningBtn')}
+                                </div>
+                                <div id="swipe-badge-right" style="opacity:0" class="pointer-events-none absolute top-5 right-5 z-20 px-3 py-1 rounded-full text-xs font-bold bg-emerald-400 text-emerald-950 shadow-md transition-opacity">
+                                    ${this.t('knowItBtn')} →
+                                </div>
+                            ` : ''}
 
-                                        <div class="my-auto py-4 flex flex-col items-center justify-center text-center gap-4 overflow-y-auto max-h-[240px]">
-                                            ${frontImg ? `
-                                                <img src="${frontImg}" onclick="event.stopPropagation(); app.openLightbox('${frontImg}')" alt="" class="max-h-40 rounded-xl object-contain shadow-md cursor-zoom-in">
-                                            ` : ''}
-                                            <div class="text-xl sm:text-2xl font-medium leading-relaxed break-words max-w-full">
-                                                ${frontHtml || '—'}
-                                            </div>
-                                        </div>
+                            <div id="flashcard-inner"
+                                 onpointerdown="app.handleCardPointerDown(event)"
+                                 class="flashcard-inner cursor-pointer select-none ${this.studyState.isFlipped ? 'is-flipped' : ''}">
+                                <!-- FRONT FACE -->
+                                <div class="flashcard-face">
+                                    <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider opacity-60">
+                                        <span>${this.studyState.startWithBack ? this.t('backLabel') : this.t('frontLabel')}</span>
+                                        ${currentStatus ? `
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] ${currentStatus === 'known' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">
+                                                ${currentStatus === 'known' ? this.t('knowItBtn') : this.t('stillLearningBtn')}
+                                            </span>
+                                        ` : ''}
+                                    </div>
 
-                                        <div class="text-center text-xs opacity-55">
-                                            ${this.t('clickToFlip')}
+                                    <div class="my-auto py-4 flex flex-col items-center justify-center text-center gap-4 overflow-y-auto max-h-[240px]">
+                                        ${frontImg ? `
+                                            <img src="${frontImg}" onclick="event.stopPropagation(); app.openLightbox('${frontImg}')" alt="" class="max-h-40 rounded-xl object-contain shadow-md cursor-zoom-in">
+                                        ` : ''}
+                                        <div class="text-xl sm:text-2xl font-medium leading-relaxed break-words max-w-full">
+                                            ${frontHtml || '—'}
                                         </div>
                                     </div>
 
-                                    <!-- BACK FACE -->
-                                    <div class="flashcard-face flashcard-back">
-                                        <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider opacity-60">
-                                            <span>${this.studyState.startWithBack ? this.t('frontLabel') : this.t('backLabel')}</span>
-                                            ${currentStatus ? `
-                                                <span class="px-2 py-0.5 rounded-full text-[10px] ${currentStatus === 'known' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">
-                                                    ${currentStatus === 'known' ? this.t('knowItBtn') : this.t('stillLearningBtn')}
-                                                </span>
-                                            ` : ''}
-                                        </div>
+                                    <div class="text-center text-xs opacity-55">
+                                        ${isSorting ? this.t('swipeHintSort') : this.t('clickToFlip')}
+                                    </div>
+                                </div>
 
-                                        <div class="my-auto py-4 flex flex-col items-center justify-center text-center gap-4 overflow-y-auto max-h-[240px]">
-                                            ${backImg ? `
-                                                <img src="${backImg}" onclick="event.stopPropagation(); app.openLightbox('${backImg}')" alt="" class="max-h-40 rounded-xl object-contain shadow-md cursor-zoom-in">
-                                            ` : ''}
-                                            <div class="text-lg sm:text-xl font-normal leading-relaxed break-words max-w-full">
-                                                ${backHtml || '—'}
-                                            </div>
-                                        </div>
+                                <!-- BACK FACE -->
+                                <div class="flashcard-face flashcard-back">
+                                    <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider opacity-60">
+                                        <span>${this.studyState.startWithBack ? this.t('frontLabel') : this.t('backLabel')}</span>
+                                        ${currentStatus ? `
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] ${currentStatus === 'known' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">
+                                                ${currentStatus === 'known' ? this.t('knowItBtn') : this.t('stillLearningBtn')}
+                                            </span>
+                                        ` : ''}
+                                    </div>
 
-                                        <div class="text-center text-xs opacity-55">
-                                            ${this.t('clickToFlip')}
+                                    <div class="my-auto py-4 flex flex-col items-center justify-center text-center gap-4 overflow-y-auto max-h-[240px]">
+                                        ${backImg ? `
+                                            <img src="${backImg}" onclick="event.stopPropagation(); app.openLightbox('${backImg}')" alt="" class="max-h-40 rounded-xl object-contain shadow-md cursor-zoom-in">
+                                        ` : ''}
+                                        <div class="text-lg sm:text-xl font-normal leading-relaxed break-words max-w-full">
+                                            ${backHtml || '—'}
                                         </div>
+                                    </div>
+
+                                    <div class="text-center text-xs opacity-55">
+                                        ${isSorting ? this.t('swipeHintSort') : this.t('clickToFlip')}
                                     </div>
                                 </div>
                             </div>
+                        </div>
 
-                            <!-- Rating & Navigation Controls -->
+                        <!-- Navigation & Sorting Controls -->
+                        ${isSorting ? `
                             <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
                                 <button onclick="app.stepStudyCard(-1)" ${this.studyState.currentIndex === 0 ? 'disabled' : ''} class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors cursor-pointer disabled:opacity-35 ${subBtnClass}">
                                     ← ${this.t('prevCardBtn')}
@@ -2570,30 +2307,44 @@
 
                                 <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
                                     <button onclick="app.rateCurrentCard('learning')" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-sm font-semibold border border-amber-400/60 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 transition-colors cursor-pointer inline-flex items-center justify-center gap-2">
-                                        <span>${this.t('stillLearningBtn')}</span>
+                                        <span>← ${this.t('stillLearningBtn')}</span>
                                         <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-200/80 text-amber-950 dark:bg-amber-900 dark:text-amber-100">${learningCount}</span>
                                     </button>
                                     <button onclick="app.rateCurrentCard('known')" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-sm font-semibold border border-emerald-500/60 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-200 dark:border-emerald-700 transition-colors cursor-pointer inline-flex items-center justify-center gap-2">
-                                        <span>${this.t('knowItBtn')}</span>
+                                        <span>${this.t('knowItBtn')} →</span>
                                         <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-200/80 text-emerald-950 dark:bg-emerald-900 dark:text-emerald-100">${knownCount}</span>
                                     </button>
                                 </div>
 
-                                <button onclick="app.stepStudyCard(1)" class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors cursor-pointer ${subBtnClass}">
+                                <button onclick="app.stepStudyCard(1)" ${this.studyState.currentIndex >= total - 1 ? 'disabled' : ''} class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors cursor-pointer disabled:opacity-35 ${subBtnClass}">
                                     ${this.t('nextCardBtn')} →
                                 </button>
                             </div>
+                        ` : `
+                            <div class="flex items-center justify-between gap-3 pt-2">
+                                <button onclick="app.stepStudyCard(-1)" class="px-5 py-2.5 rounded-xl text-sm font-medium border transition-colors cursor-pointer ${subBtnClass}">
+                                    ← ${this.t('prevCardBtn')}
+                                </button>
+
+                                <button onclick="app.setSessionMode('sort')" class="px-5 py-2.5 rounded-xl text-sm font-semibold ${primaryBtn} transition-colors cursor-pointer">
+                                    ${this.t('sortStudyBtn')}
+                                </button>
+
+                                <button onclick="app.stepStudyCard(1)" class="px-5 py-2.5 rounded-xl text-sm font-medium border transition-colors cursor-pointer ${subBtnClass}">
+                                    ${this.t('nextCardBtn')} →
+                                </button>
+                            </div>
+                        `}
                     </div>
                 `;
             }
 
-            // --- EKRAN PODSUMOWANIA Z WYKRESEM KOŁOWYM ---
+            // --- EKRAN PODSUMOWANIA SORTOWANIA Z WYKRESEM KOŁOWYM ---
             renderSummaryView() {
                 const isForest = this.theme === 'forest';
                 const primaryBtn = this.getPrimaryButtonClass();
                 const stats = this.computeRoundStats();
 
-                // Parametry okręgu SVG (r = 54 -> obwód = 2 * PI * 54 ≈ 339.292)
                 const radius = 54;
                 const circumference = 2 * Math.PI * radius;
                 const knownRatio = stats.total > 0 ? (stats.knownCount / stats.total) : 0;
@@ -2623,11 +2374,9 @@
                                 </p>
                             </div>
 
-                            <!-- SVG Donut Chart + Breakdown -->
                             <div class="flex flex-col sm:flex-row items-center justify-center gap-8">
                                 <div class="relative w-40 h-40 flex items-center justify-center">
                                     <svg class="w-40 h-40 -rotate-90" viewBox="0 0 140 140">
-                                        <!-- Background track (Still learning / amber) -->
                                         <circle
                                             cx="70" cy="70" r="${radius}"
                                             fill="transparent"
@@ -2635,7 +2384,6 @@
                                             stroke-width="16"
                                             stroke-opacity="0.28"
                                         />
-                                        <!-- Progress arc (Know it / green) -->
                                         <circle
                                             cx="70" cy="70" r="${radius}"
                                             fill="transparent"
@@ -2670,7 +2418,6 @@
                                 </div>
                             </div>
 
-                            <!-- Primary & Secondary Actions -->
                             <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
                                 <button onclick="app.handleSummaryPrimaryAction()" class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold ${primaryBtn} transition-all shadow-xs cursor-pointer">
                                     ${actionBtnLabel}
@@ -2700,7 +2447,6 @@
 
                 return `
                     <div class="space-y-6 pb-16">
-                        <!-- Top Editor Bar -->
                         <div class="flex flex-wrap items-center justify-between gap-4">
                             <button onclick="app.navigate('home')" class="inline-flex items-center gap-1.5 text-sm font-medium opacity-75 hover:opacity-100 transition-opacity cursor-pointer">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
@@ -2712,7 +2458,6 @@
                             </button>
                         </div>
 
-                        <!-- Deck Metadata (Title, Folder, Description) -->
                         <div class="${cardBoxClass} border rounded-2xl p-6 space-y-4">
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 <div class="md:col-span-2">
@@ -2735,7 +2480,6 @@
                             </div>
                         </div>
 
-                        <!-- Sticky Formatting & Order Toolbar -->
                         <div class="sticky top-16 z-20 ${cardBoxClass} border rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-xs">
                             <div class="flex items-center gap-1">
                                 <button type="button" id="tb-bold" onmousedown="event.preventDefault(); app.execFormat('bold')" title="${this.t('toolbarBold')}" class="p-2 rounded-lg text-xs font-bold hover:bg-zinc-200/70 dark:hover:bg-zinc-800 cursor-pointer">
@@ -2769,7 +2513,6 @@
                             </button>
                         </div>
 
-                        <!-- Flashcards List -->
                         <div class="space-y-4">
                             ${deck.cards.map((card, index) => `
                                 <div class="editor-card-item ${cardBoxClass} border rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xs">
@@ -2789,7 +2532,6 @@
                                     </div>
 
                                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                        <!-- FRONT SIDE -->
                                         <div class="space-y-2.5">
                                             <div class="flex items-center justify-between">
                                                 <span class="text-[11px] font-semibold uppercase tracking-wider opacity-60">${this.t('frontLabel')}</span>
@@ -2819,7 +2561,6 @@
                                                  class="min-h-[88px] p-3.5 rounded-xl ${inputBoxClass} border focus:outline-none text-sm leading-relaxed transition-colors">${card.front}</div>
                                         </div>
 
-                                        <!-- BACK SIDE -->
                                         <div class="space-y-2.5">
                                             <div class="flex items-center justify-between">
                                                 <span class="text-[11px] font-semibold uppercase tracking-wider opacity-60">${this.t('backLabel')}</span>
@@ -2853,7 +2594,6 @@
                             `).join('')}
                         </div>
 
-                        <!-- Add Card & Bottom Save -->
                         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
                             <button type="button" onclick="app.addEditorCard()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium border-2 border-dashed ${isForest ? 'border-forest-300 text-forest-800 hover:border-forest-700 hover:bg-forest-100/50' : 'border-zinc-300 dark:border-zinc-700 hover:border-zinc-500'} transition-colors cursor-pointer">
                                 + ${this.t('addCardBtn')}
