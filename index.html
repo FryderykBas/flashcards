@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" class="forest"><head>
+<html lang="en" class="forest"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>flashcards.</title>
@@ -9,7 +9,36 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="theme-color" content="#f4f7f2">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2325462e'/%3E%3Cg transform='rotate(-9 235 265)'%3E%3Crect x='118' y='136' width='230' height='270' rx='36' fill='%234f7a5b'/%3E%3C/g%3E%3Cg transform='rotate(6 275 260)'%3E%3Crect x='158' y='124' width='236' height='276' rx='38' fill='%23f4f7f2'/%3E%3Crect x='194' y='176' width='120' height='18' rx='9' fill='%2325462e' opacity='0.85'/%3E%3Crect x='194' y='214' width='164' height='14' rx='7' fill='%2325462e' opacity='0.35'/%3E%3Crect x='194' y='244' width='136' height='14' rx='7' fill='%2325462e' opacity='0.35'/%3E%3Ccircle cx='348' cy='352' r='14' fill='%233f6b4b'/%3E%3C/g%3E%3C/svg%3E">
-    <link rel="manifest" href='data:application/manifest+json,{"name":"flashcards.","short_name":"flashcards.","start_url":".","display":"standalone","background_color":"#f4f7f2","theme_color":"#25462e"}'>
+    <link id="apple-touch-icon" rel="apple-touch-icon" sizes="512x512" href="">
+    <link rel="manifest" href='data:application/manifest+json,{"name":"flashcards.","short_name":"flashcards.","start_url":".","display":"standalone","background_color":"#f4f7f2","theme_color":"#25462e","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 rx=%27112%27 fill=%27%2325462e%27/%3E%3Cg transform=%27rotate(-9 235 265)%27%3E%3Crect x=%27118%27 y=%27136%27 width=%27230%27 height=%27270%27 rx=%2736%27 fill=%27%234f7a5b%27/%3E%3C/g%3E%3Cg transform=%27rotate(6 275 260)%27%3E%3Crect x=%27158%27 y=%27124%27 width=%27236%27 height=%27276%27 rx=%2738%27 fill=%27%23f4f7f2%27/%3E%3Crect x=%27194%27 y=%27176%27 width=%27120%27 height=%2718%27 rx=%279%27 fill=%27%2325462e%27 opacity=%270.85%27/%3E%3Crect x=%27194%27 y=%27214%27 width=%27164%27 height=%2714%27 rx=%277%27 fill=%27%2325462e%27 opacity=%270.35%27/%3E%3Crect x=%27194%27 y=%27244%27 width=%27136%27 height=%2714%27 rx=%277%27 fill=%27%2325462e%27 opacity=%270.35%27/%3E%3Ccircle cx=%27348%27 cy=%27352%27 r=%2714%27 fill=%27%233f6b4b%27/%3E%3C/g%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}'>
+    <script>
+        (function() {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <rect width="512" height="512" fill="#25462e"/>
+                <g transform="rotate(-9 235 265)">
+                    <rect x="118" y="136" width="230" height="270" rx="36" fill="#4f7a5b"/>
+                </g>
+                <g transform="rotate(6 275 260)">
+                    <rect x="158" y="124" width="236" height="276" rx="38" fill="#f4f7f2"/>
+                    <rect x="194" y="176" width="120" height="18" rx="9" fill="#25462e" opacity="0.85"/>
+                    <rect x="194" y="214" width="164" height="14" rx="7" fill="#25462e" opacity="0.35"/>
+                    <rect x="194" y="244" width="136" height="14" rx="7" fill="#25462e" opacity="0.35"/>
+                    <circle cx="348" cy="352" r="14" fill="#3f6b4b"/>
+                </g>
+            </svg>`;
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                canvas.width = 512;
+                canvas.height = 512;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0);
+                const link = document.getElementById('apple-touch-icon');
+                if (link) link.href = canvas.toDataURL('image/png');
+            };
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        })();
+    </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -68,7 +97,6 @@
             flex-direction: column;
         }
 
-        /* Motywy kolorystyczne: Forest i Coffee */
         html.forest body {
             background-color: #f4f7f2;
             color: #16291c;
@@ -78,7 +106,6 @@
             color: #f5efe9;
         }
 
-        /* Karty fiszek */
         .flashcard-perspective {
             perspective: 1400px;
             user-select: none;
@@ -88,17 +115,20 @@
         .flashcard-inner {
             position: relative;
             width: 100%;
-            height: 340px;
-            transform-origin: 50% 240%;
+            height: 360px;
+            transform-origin: 50% 420%;
             transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
             transform-style: preserve-3d;
             will-change: transform;
             touch-action: none;
         }
+        html.browse-mode .flashcard-inner {
+            transform-origin: 50% 50%;
+        }
         html.study-locked .flashcard-inner {
-            height: 100%;
-            min-height: 290px;
-            max-height: 440px;
+            height: 54vh;
+            min-height: 380px;
+            max-height: 540px;
         }
         .flashcard-inner.is-dragging,
         .flashcard-inner.is-swiping-out {
@@ -123,7 +153,6 @@
             transform: rotateY(180deg);
         }
 
-        /* Delikatne gradientowe podświetlenie brzegów karty podczas sortowania */
         .edge-gradient-overlay {
             position: absolute;
             inset: 0;
@@ -133,7 +162,6 @@
             transition: opacity 0.08s linear;
         }
 
-        /* Wygląd kart w motywach */
         html.forest .flashcard-face {
             background: linear-gradient(145deg, #25462e 0%, #17301e 100%);
             color: #f4f7f2;
@@ -145,7 +173,6 @@
             border: 1px solid #473227;
         }
 
-        /* Marker */
         mark.hl,
         mark {
             background-color: #fef08a;
@@ -165,7 +192,6 @@
             color: #1c120d !important;
         }
 
-        /* Wzory LaTeX */
         .latex-chip {
             display: inline-flex;
             align-items: center;
@@ -186,7 +212,6 @@
             border-color: rgba(230, 184, 125, 0.28);
         }
 
-        /* Listy punktowane */
         [contenteditable] ul,
         .flashcard-face ul {
             list-style-type: disc;
@@ -227,7 +252,6 @@
 </head>
 <body class="antialiased selection:bg-forest-300 selection:text-forest-900">
 
-    <!-- Stały górny pasek -->
     <header id="top-header" class="shrink-0 z-30 backdrop-blur-md border-b border-forest-200 bg-[#f4f7f2]/90 transition-colors">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
@@ -239,280 +263,161 @@
             <div class="flex items-center gap-1.5 sm:gap-2">
                 <button onclick="app.exportAllJSON()" id="btn-export-all" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer flex items-center gap-1.5 border-forest-200 bg-white/80 text-forest-800 hover:bg-forest-100">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                    <span class="hidden md:inline" id="lbl-export">Eksportuj</span>
+                    <span class="hidden md:inline" id="lbl-export">Export</span>
                 </button>
 
                 <label id="btn-import-all" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer flex items-center gap-1.5 border-forest-200 bg-white/80 text-forest-800 hover:bg-forest-100">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
-                    <span class="hidden md:inline" id="lbl-import">Importuj</span>
+                    <span class="hidden md:inline" id="lbl-import">Import</span>
                     <input type="file" accept=".json" onchange="app.importJSON(event)" class="hidden">
                 </label>
 
                 <button onclick="app.cycleTheme()" id="btn-theme" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer flex items-center gap-1.5 border-forest-200 bg-white/80 text-forest-800 hover:bg-forest-100">
                     <span id="theme-icon">🌿</span>
-                    <span id="theme-label" class="hidden sm:inline">Las</span>
+                    <span id="theme-label" class="hidden sm:inline">Forest</span>
                 </button>
-
-                <button onclick="app.toggleLanguage()" id="btn-lang" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer flex items-center gap-1.5 border-forest-200 bg-white/80 text-forest-800 hover:bg-forest-100">PL</button>
             </div>
         </div>
     </header>
 
-    <!-- Main Application Root -->
     <main id="app-root" class="flex-1 min-h-0 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col overflow-hidden"></main>
 
-    <!-- Toast -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none"></div>
 
-    <!-- Folder Modal -->
     <div id="folder-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-xs p-4">
         <div id="folder-modal-card" class="bg-white text-zinc-900 border border-zinc-200 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
-            <h3 id="folder-modal-title" class="text-lg font-semibold">Nowy folder</h3>
+            <h3 id="folder-modal-title" class="text-lg font-semibold">New folder</h3>
             <form id="folder-modal-form" class="space-y-4">
-                <input type="text" id="folder-modal-input" maxlength="60" placeholder="Nazwa folderu..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 focus:border-forest-700 focus:outline-none text-sm">
+                <input type="text" id="folder-modal-input" maxlength="60" placeholder="e.g. Biology, Spanish, Law..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 focus:border-forest-700 focus:outline-none text-sm">
                 <div class="flex justify-end gap-2">
-                    <button type="button" id="folder-modal-cancel" class="px-4 py-2 rounded-xl text-sm font-medium opacity-75 hover:opacity-100 transition-colors cursor-pointer">Anuluj</button>
-                    <button type="submit" id="folder-modal-save" class="px-4 py-2 rounded-xl text-sm font-medium bg-forest-700 hover:bg-forest-800 text-white transition-colors cursor-pointer">Zapisz</button>
+                    <button type="button" id="folder-modal-cancel" class="px-4 py-2 rounded-xl text-sm font-medium opacity-75 hover:opacity-100 transition-colors cursor-pointer">Cancel</button>
+                    <button type="submit" id="folder-modal-save" class="px-4 py-2 rounded-xl text-sm font-medium bg-forest-700 hover:bg-forest-800 text-white transition-colors cursor-pointer">Save</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Confirm Modal -->
     <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-xs p-4">
         <div id="confirm-modal-card" class="bg-white text-zinc-900 border border-zinc-200 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
-            <h3 id="confirm-modal-title" class="text-lg font-semibold">Potwierdź</h3>
+            <h3 id="confirm-modal-title" class="text-lg font-semibold">Confirm</h3>
             <p id="confirm-modal-msg" class="text-sm opacity-80 leading-relaxed"></p>
             <div class="flex justify-end gap-2 pt-1">
-                <button type="button" id="confirm-modal-cancel" class="px-4 py-2 rounded-xl text-sm font-medium opacity-75 hover:opacity-100 transition-colors cursor-pointer">Anuluj</button>
-                <button type="button" id="confirm-modal-ok" class="px-4 py-2 rounded-xl text-sm font-medium bg-red-600 hover:bg-red-700 text-white transition-colors cursor-pointer">Usuń</button>
+                <button type="button" id="confirm-modal-cancel" class="px-4 py-2 rounded-xl text-sm font-medium opacity-75 hover:opacity-100 transition-colors cursor-pointer">Cancel</button>
+                <button type="button" id="confirm-modal-ok" class="px-4 py-2 rounded-xl text-sm font-medium bg-red-600 hover:bg-red-700 text-white transition-colors cursor-pointer">Delete</button>
             </div>
         </div>
     </div>
 
-    <!-- Lightbox -->
     <div id="lightbox-modal" onclick="app.closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-xs p-4 cursor-zoom-out">
-        <img id="lightbox-img" src="" alt="Podgląd" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain">
+        <img id="lightbox-img" src="" alt="Preview" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain">
     </div>
 
     <script>
         const I18N = {
-            pl: {
-                exportAll: 'Eksportuj',
-                importAll: 'Importuj',
-                themeForest: 'Las',
-                themeCoffee: 'Kawa',
-                yourFlashcardDecks: 'Twoje zestawy fiszek',
-                storedLocally: 'zapisane lokalnie',
-                newDeckBtn: 'Nowy zestaw',
-                deckSingular: 'zestaw',
-                deckPluralFew: 'zestawy',
-                deckPluralMany: 'zestawów',
-                cardSingular: 'fiszka',
-                cardPluralFew: 'fiszki',
-                cardPluralMany: 'fiszek',
-                readyToStudy: 'Gotowy do nauki',
-                toReview: 'do powtórki',
-                containsImages: 'Zawiera zdjęcia',
-                editDeckTitle: 'Edytuj zestaw',
-                exportDeckTitle: 'Eksportuj zestaw (JSON)',
-                deleteDeckTitle: 'Usuń zestaw',
-                deleteDeckConfirmTitle: 'Usunąć zestaw?',
-                deleteDeckConfirmMsg: (name) => `Czy na pewno chcesz trwale usunąć zestaw „${name}”?`,
-                cancel: 'Anuluj',
-                deleteBtn: 'Usuń',
-                saveBtn: 'Zapisz',
+            exportAll: 'Export',
+            importAll: 'Import',
+            themeForest: 'Forest',
+            themeCoffee: 'Coffee',
+            yourFlashcardDecks: 'Your flashcard decks',
+            storedLocally: 'stored locally',
+            newDeckBtn: 'New deck',
+            deckSingular: 'deck',
+            deckPluralMany: 'decks',
+            cardSingular: 'card',
+            cardPluralMany: 'cards',
+            readyToStudy: 'Ready to study',
+            toReview: 'to review',
+            containsImages: 'Contains images',
+            editDeckTitle: 'Edit deck',
+            exportDeckTitle: 'Export deck (JSON)',
+            deleteDeckTitle: 'Delete deck',
+            deleteDeckConfirmTitle: 'Delete deck?',
+            deleteDeckConfirmMsg: (name) => `Are you sure you want to permanently delete “${name}”?`,
+            cancel: 'Cancel',
+            deleteBtn: 'Delete',
+            saveBtn: 'Save',
 
-                uncategorizedSectionTitle: 'Zestawy bez folderu',
-                foldersSectionTitle: 'Foldery',
-                emptyUncategorizedMsg: 'Brak zestawów bez folderu.',
-                emptyFoldersMsg: 'Nie masz jeszcze żadnych folderów.',
-                emptyFolderDecksMsg: 'Ten folder jest pusty.',
-                newFolderBtn: 'Nowy folder',
-                newFolderTitle: 'Nowy folder',
-                renameFolderTitle: 'Zmień nazwę folderu',
-                folderNamePlaceholder: 'np. Angielski, Studia, Anatomia...',
-                deleteFolderTitle: 'Usunąć folder?',
-                deleteFolderMsg: (name) => `Folder „${name}” zostanie usunięty. Zestawy w środku pozostaną bezpieczne i trafią do zestawów bez folderu.`,
-                assignFolderTitle: 'Przypisz do folderu',
-                deckFolderLabel: 'Folder',
-                noFolderOption: '— Bez folderu —',
-                toastFolderCreated: 'Utworzono nowy folder',
-                toastFolderRenamed: 'Zmieniono nazwę folderu',
-                toastFolderDeleted: 'Folder usunięty (zestawy zachowane)',
-                toastDeckMovedToFolder: (name) => name ? `Przeniesiono do: ${name}` : 'Przeniesiono do zestawów bez folderu',
-                toastFolderNameRequired: 'Podaj nazwę folderu',
+            uncategorizedSectionTitle: 'Uncategorized decks',
+            foldersSectionTitle: 'Folders',
+            emptyUncategorizedMsg: 'No uncategorized decks.',
+            emptyFoldersMsg: 'You do not have any folders yet.',
+            emptyFolderDecksMsg: 'This folder is empty.',
+            newFolderBtn: 'New folder',
+            newFolderTitle: 'New folder',
+            renameFolderTitle: 'Rename folder',
+            folderNamePlaceholder: 'e.g. Biology, Spanish, Law...',
+            deleteFolderTitle: 'Delete folder?',
+            deleteFolderMsg: (name) => `Folder “${name}” will be deleted. Decks inside will remain safe in uncategorized decks.`,
+            assignFolderTitle: 'Move to folder',
+            deckFolderLabel: 'Folder',
+            noFolderOption: '— No folder —',
+            toastFolderCreated: 'Folder created',
+            toastFolderRenamed: 'Folder renamed',
+            toastFolderDeleted: 'Folder deleted (decks kept)',
+            toastDeckMovedToFolder: (name) => name ? `Moved to: ${name}` : 'Moved to uncategorized decks',
+            toastFolderNameRequired: 'Please enter a folder name',
 
-                backToDecks: 'Wróć do zestawów',
-                backToDeck: 'Wróć do zestawu',
-                saveDeckBtn: 'Zapisz zestaw',
-                deckTitleLabel: 'Tytuł zestawu',
-                deckTitlePlaceholder: 'np. Słówka B2 — Biznes',
-                deckDescLabel: 'Opis (opcjonalnie)',
-                deckDescPlaceholder: 'Krótki opis czego dotyczy zestaw...',
-                toolbarBold: 'Pogrubienie (Ctrl+B)',
-                toolbarItalic: 'Kursywa (Ctrl+I)',
-                toolbarUnderline: 'Podkreślenie (Ctrl+U)',
-                toolbarHighlight: 'Wyróżnij markerem',
-                toolbarBulletList: 'Lista punktowana',
-                toolbarUndo: 'Cofnij (Ctrl+Z)',
-                toolbarRedo: 'Ponów (Ctrl+Y)',
-                reverseOrderBtn: 'Odwróć kolejność',
-                frontLabel: 'POJĘCIE (PRZÓD)',
-                backLabel: 'DEFINICJA (TYŁ)',
-                frontPlaceholder: 'Wpisz pojęcie lub wklej zdjęcie (Ctrl+V)...',
-                backPlaceholder: 'Wpisz definicję lub wklej zdjęcie (Ctrl+V)...',
-                addImageBtn: 'Dodaj zdjęcie',
-                removeImageBtn: 'Usuń zdjęcie',
-                moveUpTitle: 'Przesuń w górę',
-                moveDownTitle: 'Przesuń w dół',
-                removeCardTitle: 'Usuń fiszkę',
-                addCardBtn: 'Dodaj kolejną fiszkę',
+            backToDecks: 'Back to decks',
+            backToDeck: 'Back to deck',
+            saveDeckBtn: 'Save deck',
+            deckTitleLabel: 'Deck title',
+            deckTitlePlaceholder: 'e.g. Spanish Vocabulary — Unit 4',
+            deckDescLabel: 'Description (optional)',
+            deckDescPlaceholder: 'Short note about this deck...',
+            toolbarBold: 'Bold (Ctrl+B)',
+            toolbarItalic: 'Italic (Ctrl+I)',
+            toolbarUnderline: 'Underline (Ctrl+U)',
+            toolbarHighlight: 'Highlight text',
+            toolbarBulletList: 'Bulleted list',
+            toolbarUndo: 'Undo (Ctrl+Z)',
+            toolbarRedo: 'Redo (Ctrl+Y)',
+            reverseOrderBtn: 'Reverse order',
+            frontLabel: 'TERM (FRONT)',
+            backLabel: 'DEFINITION (BACK)',
+            frontPlaceholder: 'Enter term or paste an image (Ctrl+V)...',
+            backPlaceholder: 'Enter definition or paste an image (Ctrl+V)...',
+            addImageBtn: 'Add image',
+            removeImageBtn: 'Remove image',
+            moveUpTitle: 'Move up',
+            moveDownTitle: 'Move down',
+            removeCardTitle: 'Delete card',
+            addCardBtn: 'Add another card',
 
-                studyBtn: 'Study',
-                swipeHintSort: 'Przesuń w prawo = Umiem • w lewo = Powtórz',
-                cardProgress: (curr, total) => `${curr} / ${total}`,
-                clickToFlip: 'Kliknij kartę lub naciśnij Spację, aby obrócić',
-                stillLearningBtn: 'Powtórz',
-                knowItBtn: 'Umiem',
-                prevCardBtn: 'Poprzednia',
-                nextCardBtn: 'Następna',
-                summaryHeading: 'Podsumowanie Study',
-                summaryMastered: 'Opanowane (Umiem)',
-                summaryToReview: 'Do powtórki',
-                summaryPerfectMsg: 'Świetna robota! Opanowałeś wszystkie fiszki w tym zestawie.',
-                summaryKeepGoingMsg: (n) => `Masz jeszcze ${n} ${n === 1 ? 'fiszkę' : (n < 5 ? 'fiszki' : 'fiszek')} do powtórzenia.`,
-                continueLearningBtn: 'Powtórz trudne',
-                restartFlashcardsBtn: 'Resetuj postęp',
-                backToHomeBtn: 'Wróć do zestawów',
+            studyBtn: 'Study',
+            swipeHintSort: 'Swipe right = Know it • left = Still learning',
+            cardProgress: (curr, total) => `${curr} / ${total}`,
+            clickToFlip: 'Click card or press Space to flip',
+            stillLearningBtn: 'Still learning',
+            knowItBtn: 'Know it',
+            prevCardBtn: 'Previous',
+            nextCardBtn: 'Next',
+            summaryHeading: 'Study summary',
+            summaryMastered: 'Know it',
+            summaryToReview: 'Still learning',
+            summaryPerfectMsg: 'Awesome! You have mastered 100% of the flashcards in this deck.',
+            summaryKeepGoingMsg: (n) => `You still have ${n} ${n === 1 ? 'card' : 'cards'} to review.`,
+            continueLearningBtn: 'Study remaining cards',
+            restartFlashcardsBtn: 'Reset progress',
+            backToHomeBtn: 'Back to decks',
 
-                toastDeckSaved: 'Zestaw zapisany',
-                toastTitleRequired: 'Podaj tytuł zestawu przed zapisaniem',
-                toastContentRequired: 'Dodaj treść przynajmniej jednej fiszki',
-                toastMinOneCard: 'Zestaw musi zawierać przynajmniej jedną fiszkę',
-                toastReversed: 'Odwrócono kolejność fiszek',
-                toastResetCards: 'Zresetowano fiszki do powtórki',
-                toastUndo: 'Cofnięto zmianę (Ctrl+Z)',
-                toastRedo: 'Ponowiono zmianę (Ctrl+Y)',
-                toastImageAdded: 'Dodano i skompresowano zdjęcie',
-                toastImagePasted: 'Wklejono zdjęcie ze schowka',
-                toastImageError: 'Nie udało się przetworzyć zdjęcia',
-                toastExported: 'Wyeksportowano zestaw do JSON',
-                toastExportedAll: (n) => `Wyeksportowano ${n} zestawów`,
-                toastNoDecksToExport: 'Brak zestawów do eksportu',
-                toastImported: (n) => `Zaimportowano ${n} zestawów`,
-                toastImportError: 'Nieprawidłowy plik JSON',
-                toastThemeChanged: (name) => `Motyw: ${name}`,
-                toastDbError: 'Błąd dostępu do lokalnej bazy danych'
-            },
-            en: {
-                exportAll: 'Export',
-                importAll: 'Import',
-                themeForest: 'Forest',
-                themeCoffee: 'Coffee',
-                yourFlashcardDecks: 'Your flashcard decks',
-                storedLocally: 'stored locally',
-                newDeckBtn: 'New deck',
-                deckSingular: 'deck',
-                deckPluralFew: 'decks',
-                deckPluralMany: 'decks',
-                cardSingular: 'card',
-                cardPluralFew: 'cards',
-                cardPluralMany: 'cards',
-                readyToStudy: 'Ready to study',
-                toReview: 'to review',
-                containsImages: 'Contains images',
-                editDeckTitle: 'Edit deck',
-                exportDeckTitle: 'Export deck (JSON)',
-                deleteDeckTitle: 'Delete deck',
-                deleteDeckConfirmTitle: 'Delete deck?',
-                deleteDeckConfirmMsg: (name) => `Are you sure you want to permanently delete “${name}”?`,
-                cancel: 'Cancel',
-                deleteBtn: 'Delete',
-                saveBtn: 'Save',
-
-                uncategorizedSectionTitle: 'Uncategorized decks',
-                foldersSectionTitle: 'Folders',
-                emptyUncategorizedMsg: 'No uncategorized decks.',
-                emptyFoldersMsg: 'You do not have any folders yet.',
-                emptyFolderDecksMsg: 'This folder is empty.',
-                newFolderBtn: 'New folder',
-                newFolderTitle: 'New folder',
-                renameFolderTitle: 'Rename folder',
-                folderNamePlaceholder: 'e.g. Biology, Spanish, Law...',
-                deleteFolderTitle: 'Delete folder?',
-                deleteFolderMsg: (name) => `Folder “${name}” will be deleted. Decks inside will remain safe in uncategorized decks.`,
-                assignFolderTitle: 'Move to folder',
-                deckFolderLabel: 'Folder',
-                noFolderOption: '— No folder —',
-                toastFolderCreated: 'Folder created',
-                toastFolderRenamed: 'Folder renamed',
-                toastFolderDeleted: 'Folder deleted (decks kept)',
-                toastDeckMovedToFolder: (name) => name ? `Moved to: ${name}` : 'Moved to uncategorized decks',
-                toastFolderNameRequired: 'Please enter a folder name',
-
-                backToDecks: 'Back to decks',
-                backToDeck: 'Back to deck',
-                saveDeckBtn: 'Save deck',
-                deckTitleLabel: 'Deck title',
-                deckTitlePlaceholder: 'e.g. Spanish Vocabulary — Unit 4',
-                deckDescLabel: 'Description (optional)',
-                deckDescPlaceholder: 'Short note about this deck...',
-                toolbarBold: 'Bold (Ctrl+B)',
-                toolbarItalic: 'Italic (Ctrl+I)',
-                toolbarUnderline: 'Underline (Ctrl+U)',
-                toolbarHighlight: 'Highlight text',
-                toolbarBulletList: 'Bulleted list',
-                toolbarUndo: 'Undo (Ctrl+Z)',
-                toolbarRedo: 'Redo (Ctrl+Y)',
-                reverseOrderBtn: 'Reverse order',
-                frontLabel: 'TERM (FRONT)',
-                backLabel: 'DEFINITION (BACK)',
-                frontPlaceholder: 'Enter term or paste an image (Ctrl+V)...',
-                backPlaceholder: 'Enter definition or paste an image (Ctrl+V)...',
-                addImageBtn: 'Add image',
-                removeImageBtn: 'Remove image',
-                moveUpTitle: 'Move up',
-                moveDownTitle: 'Move down',
-                removeCardTitle: 'Delete card',
-                addCardBtn: 'Add another card',
-
-                studyBtn: 'Study',
-                swipeHintSort: 'Swipe right = Know it • left = Still learning',
-                cardProgress: (curr, total) => `${curr} / ${total}`,
-                clickToFlip: 'Click card or press Space to flip',
-                stillLearningBtn: 'Still learning',
-                knowItBtn: 'Know it',
-                prevCardBtn: 'Previous',
-                nextCardBtn: 'Next',
-                summaryHeading: 'Study summary',
-                summaryMastered: 'Know it',
-                summaryToReview: 'Still learning',
-                summaryPerfectMsg: 'Awesome! You have mastered 100% of the flashcards in this deck.',
-                summaryKeepGoingMsg: (n) => `You still have ${n} ${n === 1 ? 'card' : 'cards'} to review.`,
-                continueLearningBtn: 'Study remaining cards',
-                restartFlashcardsBtn: 'Reset progress',
-                backToHomeBtn: 'Back to decks',
-
-                toastDeckSaved: 'Deck saved',
-                toastTitleRequired: 'Please enter a deck title before saving',
-                toastContentRequired: 'Add content to at least one card',
-                toastMinOneCard: 'A deck must have at least one card',
-                toastReversed: 'Card order reversed',
-                toastResetCards: 'Card review progress reset',
-                toastUndo: 'Undone (Ctrl+Z)',
-                toastRedo: 'Redone (Ctrl+Y)',
-                toastImageAdded: 'Image added and compressed',
-                toastImagePasted: 'Image pasted from clipboard',
-                toastImageError: 'Could not process image',
-                toastExported: 'Deck exported to JSON',
-                toastExportedAll: (n) => `Exported ${n} decks`,
-                toastNoDecksToExport: 'No decks to export',
-                toastImported: (n) => `Imported ${n} decks`,
-                toastImportError: 'Invalid JSON file',
-                toastThemeChanged: (name) => `Theme: ${name}`,
-                toastDbError: 'Error accessing local database'
-            }
+            toastDeckSaved: 'Deck saved',
+            toastTitleRequired: 'Please enter a deck title before saving',
+            toastContentRequired: 'Add content to at least one card',
+            toastMinOneCard: 'A deck must have at least one card',
+            toastReversed: 'Card order reversed',
+            toastResetCards: 'Card review progress reset',
+            toastUndo: 'Undone (Ctrl+Z)',
+            toastRedo: 'Redone (Ctrl+Y)',
+            toastImageAdded: 'Image added and compressed',
+            toastImagePasted: 'Image pasted from clipboard',
+            toastImageError: 'Could not process image',
+            toastExported: 'Deck exported to JSON',
+            toastExportedAll: (n) => `Exported ${n} decks`,
+            toastNoDecksToExport: 'No decks to export',
+            toastImported: (n) => `Imported ${n} decks`,
+            toastImportError: 'Invalid JSON file',
+            toastThemeChanged: (name) => `Theme: ${name}`,
+            toastDbError: 'Error accessing local database'
         };
 
         const Utils = {
@@ -736,11 +641,10 @@
                 this.decks = [];
                 this.folders = [];
                 this.openFolderMenuDeckId = null;
-                this.currentView = 'home'; // 'home' | 'browse' | 'study' | 'edit'
+                this.currentView = 'home';
                 this.activeDeck = null;
                 this.toastTimeout = null;
 
-                this.lang = localStorage.getItem('flashcards_lang') || 'pl';
                 this.theme = localStorage.getItem('flashcards_theme') || 'forest';
                 if (this.theme !== 'forest' && this.theme !== 'coffee') {
                     this.theme = 'forest';
@@ -772,27 +676,16 @@
                 };
 
                 this.applyTheme();
-                this.applyHeaderTranslations();
                 this.bindGlobalEvents();
             }
 
             t(key, ...args) {
-                const dict = I18N[this.lang] || I18N.pl;
-                const val = dict[key];
+                const val = I18N[key];
                 return typeof val === 'function' ? val(...args) : (val || key);
             }
 
-            pluralize(count, singularKey, fewKey, manyKey) {
-                if (this.lang === 'en') {
-                    return count === 1 ? this.t(singularKey) : this.t(manyKey);
-                }
-                if (count === 1) return this.t(singularKey);
-                const mod10 = count % 10;
-                const mod100 = count % 100;
-                if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
-                    return this.t(fewKey);
-                }
-                return this.t(manyKey);
+            pluralize(count, singularKey, manyKey) {
+                return count === 1 ? this.t(singularKey) : this.t(manyKey);
             }
 
             escapeHtml(str) {
@@ -827,7 +720,6 @@
                 const btnExport = document.getElementById('btn-export-all');
                 const btnImport = document.getElementById('btn-import-all');
                 const btnTheme = document.getElementById('btn-theme');
-                const btnLang = document.getElementById('btn-lang');
                 const themeIcon = document.getElementById('theme-icon');
                 const themeLabel = document.getElementById('theme-label');
 
@@ -835,7 +727,7 @@
                     header.className = 'shrink-0 z-30 backdrop-blur-md border-b border-forest-200 bg-[#f4f7f2]/90 transition-colors';
                     if (brandDot) brandDot.className = 'text-forest-600';
                     const btnStyle = 'border-forest-200 bg-white/80 text-forest-800 hover:bg-forest-100';
-                    [btnExport, btnImport, btnTheme, btnLang].forEach(el => {
+                    [btnExport, btnImport, btnTheme].forEach(el => {
                         if (el) el.className = `px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer flex items-center gap-1.5 ${btnStyle}`;
                     });
                     if (themeIcon) themeIcon.textContent = '🌿';
@@ -844,16 +736,14 @@
                     header.className = 'shrink-0 z-30 backdrop-blur-md border-b border-[#3a281f] bg-[#140f0c]/90 transition-colors';
                     if (brandDot) brandDot.className = 'text-[#d6a972]';
                     const btnStyle = 'border-[#3a281f] bg-[#221813] text-[#f5efe9] hover:bg-[#31231c]';
-                    [btnExport, btnImport, btnTheme, btnLang].forEach(el => {
+                    [btnExport, btnImport, btnTheme].forEach(el => {
                         if (el) el.className = `px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer flex items-center gap-1.5 ${btnStyle}`;
                     });
                     if (themeIcon) themeIcon.textContent = '☕';
                     if (themeLabel) themeLabel.textContent = this.t('themeCoffee');
                 }
 
-                // Style modali pod aktywny motyw
-                const modalIds = ['folder-modal-card', 'confirm-modal-card'];
-                modalIds.forEach(id => {
+                ['folder-modal-card', 'confirm-modal-card'].forEach(id => {
                     const el = document.getElementById(id);
                     if (!el) return;
                     el.className = isCoffee
@@ -887,32 +777,6 @@
                 this.applyTheme();
                 const labelKey = this.theme === 'coffee' ? 'themeCoffee' : 'themeForest';
                 this.showToast(this.t('toastThemeChanged', this.t(labelKey)));
-                this.render();
-            }
-
-            applyHeaderTranslations() {
-                document.documentElement.lang = this.lang;
-                const lblExport = document.getElementById('lbl-export');
-                const lblImport = document.getElementById('lbl-import');
-                const btnLang = document.getElementById('btn-lang');
-                const themeLabel = document.getElementById('theme-label');
-
-                if (lblExport) lblExport.textContent = this.t('exportAll');
-                if (lblImport) lblImport.textContent = this.t('importAll');
-                if (btnLang) btnLang.textContent = this.lang.toUpperCase();
-                if (themeLabel) {
-                    const labelKey = this.theme === 'coffee' ? 'themeCoffee' : 'themeForest';
-                    themeLabel.textContent = this.t(labelKey);
-                }
-            }
-
-            toggleLanguage() {
-                if (this.currentView === 'edit') {
-                    this.syncAllEditableFields();
-                }
-                this.lang = this.lang === 'pl' ? 'en' : 'pl';
-                localStorage.setItem('flashcards_lang', this.lang);
-                this.applyHeaderTranslations();
                 this.render();
             }
 
@@ -1009,7 +873,6 @@
                 modal.classList.remove('flex');
             }
 
-            // --- Foldery ---
             showFolderModal(mode = 'create', folder = null) {
                 const modal = document.getElementById('folder-modal');
                 const titleEl = document.getElementById('folder-modal-title');
@@ -1103,22 +966,24 @@
                 this.render();
             }
 
-            // --- Nawigacja ---
             async navigate(view, deckId = null) {
                 this.currentView = view;
                 this.openFolderMenuDeckId = null;
                 this.decks = await this.db.getAllDecks();
                 this.folders = await this.db.getAllFolders();
 
+                const html = document.documentElement;
                 const header = document.getElementById('top-header');
                 const root = document.getElementById('app-root');
 
+                html.classList.remove('study-locked', 'browse-mode');
+
                 if (view === 'study') {
-                    document.documentElement.classList.add('study-locked');
+                    html.classList.add('study-locked');
                     if (header) header.classList.add('hidden');
-                    if (root) root.className = 'flex-1 min-h-0 w-full max-w-2xl mx-auto px-4 py-4 flex flex-col justify-between overflow-hidden';
+                    if (root) root.className = 'flex-1 min-h-0 w-full max-w-2xl mx-auto px-4 pt-3 pb-4 flex flex-col justify-start overflow-hidden';
                 } else {
-                    document.documentElement.classList.remove('study-locked');
+                    if (view === 'browse') html.classList.add('browse-mode');
                     if (header) header.classList.remove('hidden');
                     if (root) root.className = 'flex-1 min-h-0 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col overflow-hidden';
                 }
@@ -1189,7 +1054,7 @@
                 const blob = new Blob([JSON.stringify(deck, null, 2)], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
-                const slug = (deck.title || 'deck').toLowerCase().replace(/[^a-z0-9ąęćłńóśźż]+/gi, '-');
+                const slug = (deck.title || 'deck').toLowerCase().replace(/[^a-z0-9]+/gi, '-');
                 a.href = url;
                 a.download = `flashcards-${slug}.json`;
                 a.click();
@@ -1273,9 +1138,6 @@
                 }
             }
 
-            // ====================================================================
-            // PRZEGLĄDANIE (BROWSE) I SFOKUSOWANY EKRAN STUDY
-            // ====================================================================
             startSession(cardsList) {
                 const clonedCards = (cardsList || []).map(c => ({
                     ...c,
@@ -1320,21 +1182,26 @@
 
                 const dx = this.swipeState.deltaX || 0;
                 const flipDeg = this.studyState.flipDeg || 0;
-                // Obrót względem punktu pod kartą (transform-origin: 50% 240%)
-                const angle = Math.max(-55, Math.min(55, (dx / 170) * 55));
 
+                if (this.currentView === 'browse') {
+                    // Prosta linia i ruch 1:1 za palcem
+                    inner.classList.toggle('is-dragging', Boolean(this.swipeState.active));
+                    inner.style.transform = `translate3d(${dx}px, 0, 0) rotate(0deg) rotateY(${flipDeg}deg)`;
+                    return;
+                }
+
+                // Tryb Study: duży okrąg pod kartą (transform-origin: 50% 420%) i ruch 1:1 za palcem
+                const angle = Math.max(-26, Math.min(26, (dx / 240) * 26));
                 inner.classList.toggle('is-dragging', Boolean(this.swipeState.active));
-                inner.style.transform = `translate3d(${dx * 0.45}px, 0, 0) rotate(${angle}deg) rotateY(${flipDeg}deg)`;
+                inner.style.transform = `translate3d(${dx}px, 0, 0) rotate(${angle}deg) rotateY(${flipDeg}deg)`;
 
-                const intensity = Math.min(1, Math.max(0, (Math.abs(dx) - 12) / 95));
+                const intensity = Math.min(1, Math.max(0, (Math.abs(dx) - 14) / 105));
                 const overlays = inner.querySelectorAll('.edge-gradient-overlay');
                 overlays.forEach(ov => {
                     if (dx < -8) {
-                        // Delikatny gradient w kolorze Still learning (bursztynowy)
                         ov.style.background = 'linear-gradient(90deg, rgba(245, 158, 11, 0.34) 0%, rgba(245, 158, 11, 0.06) 45%, transparent 100%)';
                         ov.style.opacity = String(intensity);
                     } else if (dx > 8) {
-                        // Delikatny gradient w kolorze Know it (szmaragdowy)
                         ov.style.background = 'linear-gradient(270deg, rgba(16, 185, 129, 0.34) 0%, rgba(16, 185, 129, 0.06) 45%, transparent 100%)';
                         ov.style.opacity = String(intensity);
                     } else {
@@ -1401,7 +1268,7 @@
                 this.swipeState.moved = false;
 
                 if (this.currentView === 'study') {
-                    if (wasMoved && Math.abs(dx) > 65) {
+                    if (wasMoved && Math.abs(dx) > 70) {
                         const status = dx > 0 ? 'known' : 'learning';
                         await this.rateCurrentCard(status, dx > 0 ? 1 : -1);
                     } else {
@@ -1411,7 +1278,7 @@
                         }
                     }
                 } else if (this.currentView === 'browse') {
-                    if (wasMoved && Math.abs(dx) > 65) {
+                    if (wasMoved && Math.abs(dx) > 70) {
                         await this.animateBrowseStep(dx < 0 ? 1 : -1);
                     } else {
                         this.applyCardTransform();
@@ -1433,7 +1300,7 @@
                     inner.classList.remove('is-dragging');
                     inner.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease';
                     inner.style.opacity = '0';
-                    inner.style.transform = `translate3d(${-delta * 180}px, 0, 0) rotate(${-delta * 18}deg) rotateY(${this.studyState.flipDeg}deg)`;
+                    inner.style.transform = `translate3d(${-delta * 260}px, 0, 0) rotate(0deg) rotateY(${this.studyState.flipDeg}deg)`;
                     await new Promise(resolve => setTimeout(resolve, 210));
                     this.studyState.isAnimatingOut = false;
                 }
@@ -1446,9 +1313,9 @@
                 if (nextInner) {
                     nextInner.style.transition = 'none';
                     nextInner.style.opacity = '0';
-                    nextInner.style.transform = `translate3d(${delta * 140}px, 0, 0) rotate(${delta * 14}deg)`;
+                    nextInner.style.transform = `translate3d(${delta * 220}px, 0, 0) rotate(0deg)`;
                     requestAnimationFrame(() => {
-                        nextInner.style.transition = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
+                        nextInner.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
                         nextInner.style.opacity = '1';
                         nextInner.style.transform = 'translate3d(0, 0, 0) rotate(0deg) rotateY(0deg)';
                     });
@@ -1476,7 +1343,7 @@
                     });
                     inner.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease';
                     inner.style.opacity = '0';
-                    inner.style.transform = `translate3d(${sign * 220}px, 0, 0) rotate(${sign * 52}deg) rotateY(${this.studyState.flipDeg}deg)`;
+                    inner.style.transform = `translate3d(${sign * 320}px, 0, 0) rotate(${sign * 26}deg) rotateY(${this.studyState.flipDeg}deg)`;
                     await new Promise(resolve => setTimeout(resolve, 270));
                     this.studyState.isAnimatingOut = false;
                 }
@@ -1541,9 +1408,6 @@
                 }
             }
 
-            // ====================================================================
-            // EDYTOR ZESTAWU
-            // ====================================================================
             pushUndoSnapshot() {
                 if (!this.editorState.deck) return;
                 const snap = JSON.stringify(this.editorState.deck);
@@ -1858,9 +1722,6 @@
                 this.navigate('home');
             }
 
-            // ====================================================================
-            // ZDARZENIA GLOBALNE & SKRÓTY KLAWISZOWE
-            // ====================================================================
             bindGlobalEvents() {
                 document.addEventListener('click', () => {
                     if (this.openFolderMenuDeckId !== null) {
@@ -1948,9 +1809,6 @@
                 });
             }
 
-            // ====================================================================
-            // RENDEROWANIE WIDOKÓW
-            // ====================================================================
             render() {
                 const root = document.getElementById('app-root');
                 if (!root) return;
@@ -1980,7 +1838,7 @@
 
             renderDeckCardItem(deck, isCoffee, showStudyBtn = true) {
                 const count = deck.cards?.length || 0;
-                const cardLabel = this.pluralize(count, 'cardSingular', 'cardPluralFew', 'cardPluralMany');
+                const cardLabel = this.pluralize(count, 'cardSingular', 'cardPluralMany');
                 const hardCount = (deck.cards || []).filter(c => Boolean(c.hard)).length;
                 const hasImages = (deck.cards || []).some(c => c.frontImage || c.backImage);
                 const deckFolder = deck.folderId ? this.folders.find(f => f.id === deck.folderId) : null;
@@ -2069,14 +1927,13 @@
                 `;
             }
 
-            // --- WIDOK 1: EKRAN GŁÓWNY ---
             renderHomeView() {
                 const isCoffee = this.theme === 'coffee';
                 const primaryBtn = this.getPrimaryButtonClass();
                 const totalCards = this.decks.reduce((sum, d) => sum + (d.cards?.length || 0), 0);
 
-                const deckWord = this.pluralize(this.decks.length, 'deckSingular', 'deckPluralFew', 'deckPluralMany');
-                const cardWord = this.pluralize(totalCards, 'cardSingular', 'cardPluralFew', 'cardPluralMany');
+                const deckWord = this.pluralize(this.decks.length, 'deckSingular', 'deckPluralMany');
+                const cardWord = this.pluralize(totalCards, 'cardSingular', 'cardPluralMany');
 
                 const uncategorizedDecks = this.decks.filter(d => !d.folderId);
                 const borderTopClass = isCoffee ? 'border-[#3a281f]' : 'border-forest-200';
@@ -2091,7 +1948,6 @@
                     : 'border-forest-200 bg-white text-forest-800 hover:bg-forest-100';
 
                 return `
-                    <!-- Zablokowana górna część ekranu -->
                     <div class="shrink-0 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b ${borderTopClass}">
                         <div>
                             <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">${this.t('yourFlashcardDecks')}</h1>
@@ -2111,7 +1967,6 @@
                         </div>
                     </div>
 
-                    <!-- Przewijalna dolna część ekranu -->
                     <div class="scroll-pane pt-6 pb-10 space-y-8">
                         <section class="space-y-4">
                             <div class="flex items-center justify-between">
@@ -2148,7 +2003,7 @@
                                 <div class="space-y-5">
                                     ${this.folders.map(folder => {
                                         const folderDecks = this.decks.filter(d => d.folderId === folder.id);
-                                        const fDeckWord = this.pluralize(folderDecks.length, 'deckSingular', 'deckPluralFew', 'deckPluralMany');
+                                        const fDeckWord = this.pluralize(folderDecks.length, 'deckSingular', 'deckPluralMany');
                                         return `
                                             <div class="${folderBlockClass} border rounded-2xl p-5 sm:p-6 space-y-4">
                                                 <div class="flex items-center justify-between gap-3 pb-3 border-b ${borderTopClass}">
@@ -2184,7 +2039,6 @@
                 `;
             }
 
-            // --- WIDOK 2: ZWYKŁE PRZEGLĄDANIE ZESTAWU (BROWSE) ---
             renderBrowseView() {
                 const isCoffee = this.theme === 'coffee';
                 const primaryBtn = this.getPrimaryButtonClass();
@@ -2243,7 +2097,6 @@
                                      onpointerdown="app.handleCardPointerDown(event)"
                                      class="flashcard-inner cursor-pointer select-none">
                                     <div class="flashcard-face">
-                                        <div class="edge-gradient-overlay"></div>
                                         <div class="text-[11px] font-semibold uppercase tracking-wider opacity-60">
                                             ${this.t('frontLabel')}
                                         </div>
@@ -2263,7 +2116,6 @@
                                     </div>
 
                                     <div class="flashcard-face flashcard-back">
-                                        <div class="edge-gradient-overlay"></div>
                                         <div class="text-[11px] font-semibold uppercase tracking-wider opacity-60">
                                             ${this.t('backLabel')}
                                         </div>
@@ -2302,7 +2154,6 @@
                 `;
             }
 
-            // --- WIDOK 3: SFOKUSOWANY EKRAN STUDY ---
             renderFocusedStudyView() {
                 if (this.studyState.isCompleted) {
                     return this.renderSummaryView();
@@ -2329,7 +2180,7 @@
                 }
 
                 return `
-                    <div class="flex items-center justify-between gap-3 pt-1 shrink-0">
+                    <div class="flex items-center justify-between gap-3 pb-2 shrink-0">
                         <button onclick="app.navigate('browse', '${this.activeDeck.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium opacity-80 hover:opacity-100 transition-opacity cursor-pointer">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                             ${this.t('backToDeck')}
@@ -2340,7 +2191,7 @@
                         </span>
                     </div>
 
-                    <div class="flex-1 flex flex-col items-center justify-center my-2 gap-4">
+                    <div class="flex flex-col items-center justify-start pt-2 gap-4">
                         <div class="relative w-full flashcard-perspective">
                             <div id="swipe-badge-left" style="opacity:0" class="pointer-events-none absolute top-4 left-4 z-20 px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-amber-950 shadow-md">
                                 ← ${this.t('stillLearningBtn')}
@@ -2360,7 +2211,7 @@
 
                                     <div class="my-auto py-4 flex flex-col items-center justify-center text-center gap-4 overflow-hidden">
                                         ${frontImg ? `
-                                            <img src="${frontImg}" onclick="event.stopPropagation(); app.openLightbox('${frontImg}')" alt="" class="max-h-40 rounded-xl object-contain shadow-md cursor-zoom-in">
+                                            <img src="${frontImg}" onclick="event.stopPropagation(); app.openLightbox('${frontImg}')" alt="" class="max-h-44 rounded-xl object-contain shadow-md cursor-zoom-in">
                                         ` : ''}
                                         <div class="text-xl sm:text-2xl font-medium leading-relaxed break-words max-w-full">
                                             ${frontHtml || '—'}
@@ -2383,7 +2234,7 @@
 
                                     <div class="my-auto py-4 flex flex-col items-center justify-center text-center gap-4 overflow-hidden">
                                         ${backImg ? `
-                                            <img src="${backImg}" onclick="event.stopPropagation(); app.openLightbox('${backImg}')" alt="" class="max-h-40 rounded-xl object-contain shadow-md cursor-zoom-in">
+                                            <img src="${backImg}" onclick="event.stopPropagation(); app.openLightbox('${backImg}')" alt="" class="max-h-44 rounded-xl object-contain shadow-md cursor-zoom-in">
                                         ` : ''}
                                         <div class="text-lg sm:text-xl font-normal leading-relaxed break-words max-w-full">
                                             ${backHtml || '—'}
@@ -2400,7 +2251,6 @@
                             </div>
                         </div>
 
-                        <!-- Przyciski tuż pod fiszką: widoczne tylko na komputerze -->
                         <div class="hidden md:flex items-center justify-center gap-3 w-full max-w-md">
                             <button onclick="app.rateCurrentCard('learning', -1)" class="flex-1 py-3 px-4 rounded-2xl text-sm font-semibold border border-amber-400/60 bg-amber-50 text-amber-800 hover:bg-amber-100 transition-colors cursor-pointer inline-flex items-center justify-center gap-2">
                                 <span>← ${this.t('stillLearningBtn')}</span>
@@ -2412,12 +2262,9 @@
                             </button>
                         </div>
                     </div>
-
-                    <div class="h-2 shrink-0"></div>
                 `;
             }
 
-            // --- EKRAN PODSUMOWANIA STUDY ---
             renderSummaryView() {
                 const isCoffee = this.theme === 'coffee';
                 const primaryBtn = this.getPrimaryButtonClass();
@@ -2443,7 +2290,7 @@
                     : 'bg-white border-forest-200 text-forest-800 hover:bg-forest-100';
 
                 return `
-                    <div class="my-auto w-full max-w-lg mx-auto">
+                    <div class="mt-4 w-full max-w-lg mx-auto">
                         <div class="${cardSurface} border rounded-3xl p-6 sm:p-8 shadow-sm text-center space-y-6">
                             <div class="space-y-1.5">
                                 <h2 class="text-2xl font-bold tracking-tight">${this.t('summaryHeading')}</h2>
@@ -2509,7 +2356,6 @@
                 `;
             }
 
-            // --- WIDOK 4: EDYTOR ZESTAWU ---
             renderEditView() {
                 const deck = this.editorState.deck;
                 if (!deck) return '';
