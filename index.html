@@ -110,28 +110,24 @@
             perspective: 1400px;
             user-select: none;
             -webkit-user-select: none;
-            touch-action: none;
+            touch-action: pan-y;
         }
         .flashcard-inner {
             position: relative;
             width: 100%;
             height: 360px;
-            transform-origin: 50% 560%;
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+            transform-origin: 50% 50%;
+            transition: transform 0.25s ease-out, opacity 0.2s ease;
             transform-style: preserve-3d;
             will-change: transform;
             touch-action: none;
-        }
-        html.browse-mode .flashcard-inner {
-            transform-origin: 50% 50%;
         }
         html.study-locked .flashcard-inner {
             height: 54vh;
             min-height: 380px;
             max-height: 540px;
         }
-        .flashcard-inner.is-dragging,
-        .flashcard-inner.is-swiping-out {
+        .flashcard-inner.is-dragging {
             transition: none !important;
         }
         .flashcard-face {
@@ -645,6 +641,7 @@
                 this.activeDeck = null;
                 this.toastTimeout = null;
                 this.summaryAnimRafId = null;
+                this.eventsBound = false;
 
                 this.theme = localStorage.getItem('flashcards_theme') || 'forest';
                 if (this.theme !== 'forest' && this.theme !== 'coffee') {
@@ -660,13 +657,12 @@
                     isAnimatingOut: false
                 };
 
-                this.swipeState = {
+                this.drag = {
                     active: false,
-                    pointerId: null,
+                    source: null,
                     startX: 0,
-                    deltaX: 0,
-                    moved: false,
-                    rafId: null
+                    dx: 0,
+                    moved: false
                 };
 
                 this.editorState = {
@@ -1156,9 +1152,7 @@
                 this.studyState.flipDeg = 0;
                 this.studyState.isCompleted = false;
                 this.studyState.isAnimatingOut = false;
-                this.swipeState.active = false;
-                this.swipeState.deltaX = 0;
-                this.swipeState.moved = false;
+                this.drag = { active: false, source: null, startX: 0, dx: 0, moved: false };
             }
 
             async resetDeckProgress() {
@@ -1186,90 +1180,79 @@
                 const rightBadge = document.getElementById('swipe-badge-right');
                 if (!inner) return;
 
-                const dx = this.swipeState.deltaX || 0;
+                const dx = this.drag.dx || 0;
                 const flipDeg = this.studyState.flipDeg || 0;
+                const tilt = this.currentView === 'browse' ? 0 : Math.max(-10, Math.min(10, dx * 0.04));
 
-                if (this.currentView === 'browse') {
-                    inner.classList.toggle('is-dragging', Boolean(this.swipeState.active));
-                    inner.style.transform = `translate3d(${dx}px, 0, 0) rotate(0deg) rotateY(${flipDeg}deg)`;
-                    return;
-                }
+                inner.classList.toggle('is-dragging', Boolean(this.drag.active));
+                inner.style.transform = `translate3d(${dx}px, 0, 0) rotate(${tilt}deg) rotateY(${flipDeg}deg)`;
 
-                const moveX = dx;
-                const angle = Math.max(-12, Math.min(12, (dx / 220) * 12));
-                inner.classList.toggle('is-dragging', Boolean(this.swipeState.active));
-                inner.style.transform = `translate3d(${moveX}px, 0, 0) rotate(${angle}deg) rotateY(${flipDeg}deg)`;
+                if (this.currentView === 'study') {
+                    const intensity = Math.min(1, Math.max(0, (Math.abs(dx) - 8) / 80));
+                    const overlays = inner.querySelectorAll('.edge-gradient-overlay');
+                    overlays.forEach(ov => {
+                        if (dx < -6) {
+                            ov.style.background = 'linear-gradient(90deg, rgba(245, 158, 11, 0.55) 0%, rgba(245, 158, 11, 0.18) 38%, transparent 100%)';
+                            ov.style.boxShadow = 'inset 14px 0 28px -6px rgba(245, 158, 11, 0.6)';
+                            ov.style.opacity = String(intensity);
+                        } else if (dx > 6) {
+                            ov.style.background = 'linear-gradient(270deg, rgba(16, 185, 129, 0.55) 0%, rgba(16, 185, 129, 0.18) 38%, transparent 100%)';
+                            ov.style.boxShadow = 'inset -14px 0 28px -6px rgba(16, 185, 129, 0.6)';
+                            ov.style.opacity = String(intensity);
+                        } else {
+                            ov.style.opacity = '0';
+                            ov.style.boxShadow = 'none';
+                        }
+                    });
 
-                const intensity = Math.min(1, Math.max(0, (Math.abs(dx) - 8) / 85));
-                const overlays = inner.querySelectorAll('.edge-gradient-overlay');
-                overlays.forEach(ov => {
-                    if (dx < -6) {
-                        ov.style.background = 'linear-gradient(90deg, rgba(245, 158, 11, 0.58) 0%, rgba(245, 158, 11, 0.22) 38%, rgba(245, 158, 11, 0.04) 72%, transparent 100%)';
-                        ov.style.boxShadow = 'inset 14px 0 28px -6px rgba(245, 158, 11, 0.65)';
-                        ov.style.opacity = String(intensity);
-                    } else if (dx > 6) {
-                        ov.style.background = 'linear-gradient(270deg, rgba(16, 185, 129, 0.58) 0%, rgba(16, 185, 129, 0.22) 38%, rgba(16, 185, 129, 0.04) 72%, transparent 100%)';
-                        ov.style.boxShadow = 'inset -14px 0 28px -6px rgba(16, 185, 129, 0.65)';
-                        ov.style.opacity = String(intensity);
-                    } else {
-                        ov.style.opacity = '0';
-                        ov.style.boxShadow = 'none';
+                    if (leftBadge) {
+                        leftBadge.style.opacity = dx < -16 ? String(Math.min(1, (-dx - 16) / 50)) : '0';
                     }
-                });
-
-                if (leftBadge) {
-                    leftBadge.style.opacity = dx < -16 ? String(Math.min(1, (-dx - 16) / 50)) : '0';
-                }
-                if (rightBadge) {
-                    rightBadge.style.opacity = dx > 16 ? String(Math.min(1, (dx - 16) / 50)) : '0';
+                    if (rightBadge) {
+                        rightBadge.style.opacity = dx > 16 ? String(Math.min(1, (dx - 16) / 50)) : '0';
+                    }
                 }
             }
 
-            handleCardPointerDown(e) {
+            beginDrag(clientX, source) {
                 if (this.studyState.isCompleted || this.studyState.isAnimatingOut) return;
                 if (this.currentView !== 'study' && this.currentView !== 'browse') return;
-                if (e.target.closest('img')) return;
-
-                this.swipeState.active = true;
-                this.swipeState.pointerId = e.pointerId;
-                this.swipeState.startX = e.clientX;
-                this.swipeState.deltaX = 0;
-                this.swipeState.moved = false;
+                this.drag = { active: true, source, startX: clientX, dx: 0, moved: false };
             }
 
-            handleCardPointerMove(e) {
-                if (!this.swipeState.active) return;
-                if (this.swipeState.pointerId !== null && e.pointerId !== this.swipeState.pointerId) return;
-
-                const dx = e.clientX - this.swipeState.startX;
-                if (!this.swipeState.moved && Math.abs(dx) > 6) {
-                    this.swipeState.moved = true;
+            updateDrag(clientX, source, e = null) {
+                if (!this.drag.active || this.drag.source !== source) return;
+                const dx = clientX - this.drag.startX;
+                if (!this.drag.moved && Math.abs(dx) > 8) {
+                    this.drag.moved = true;
                 }
+                if (this.drag.moved) {
+                    if (e && e.cancelable) e.preventDefault();
+                    this.drag.dx = dx;
+                    this.applyCardTransform();
+                }
+            }
 
-                if (this.swipeState.moved) {
-                    if (e.cancelable) e.preventDefault();
-                    this.swipeState.deltaX = dx;
+            endDrag(source) {
+                if (!this.drag.active || this.drag.source !== source) return;
+                const dx = this.drag.dx;
+                const moved = this.drag.moved;
+                this.drag = { active: false, source: null, startX: 0, dx: 0, moved: false };
 
-                    // W trybie Study: po przekroczeniu 110px karta sama odlatuje dalej
-                    if (this.currentView === 'study' && Math.abs(dx) >= 110) {
-                        if (this.swipeState.rafId) {
-                            cancelAnimationFrame(this.swipeState.rafId);
-                            this.swipeState.rafId = null;
-                        }
-                        this.swipeState.active = false;
-                        this.swipeState.pointerId = null;
-                        this.swipeState.deltaX = 0;
-                        this.swipeState.moved = false;
+                if (this.currentView === 'study') {
+                    if (moved && Math.abs(dx) > 75) {
                         const status = dx > 0 ? 'known' : 'learning';
                         this.rateCurrentCard(status, dx > 0 ? 1 : -1);
-                        return;
+                    } else {
+                        this.applyCardTransform();
+                        if (!moved) this.flipCard(1);
                     }
-
-                    if (!this.swipeState.rafId) {
-                        this.swipeState.rafId = requestAnimationFrame(() => {
-                            this.swipeState.rafId = null;
-                            this.applyCardTransform();
-                        });
+                } else if (this.currentView === 'browse') {
+                    if (moved && Math.abs(dx) > 70) {
+                        this.animateBrowseStep(dx < 0 ? 1 : -1);
+                    } else {
+                        this.applyCardTransform();
+                        if (!moved) this.flipCard(1);
                     }
                 }
             }
@@ -1279,17 +1262,17 @@
                 const total = this.studyState.roundCards.length;
                 if (total === 0) return;
 
+                this.studyState.isAnimatingOut = true;
                 const inner = document.getElementById('flashcard-inner');
                 if (inner) {
-                    this.studyState.isAnimatingOut = true;
                     inner.classList.remove('is-dragging');
-                    inner.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease';
+                    inner.style.transition = 'transform 0.22s ease-out, opacity 0.2s ease';
                     inner.style.opacity = '0';
-                    inner.style.transform = `translate3d(${-delta * 260}px, 0, 0) rotate(0deg) rotateY(${this.studyState.flipDeg}deg)`;
-                    await new Promise(resolve => setTimeout(resolve, 210));
-                    this.studyState.isAnimatingOut = false;
+                    inner.style.transform = `translate3d(${-delta * 220}px, 0, 0) rotateY(${this.studyState.flipDeg}deg)`;
                 }
 
+                await new Promise(resolve => setTimeout(resolve, 190));
+                this.studyState.isAnimatingOut = false;
                 this.studyState.currentIndex = (this.studyState.currentIndex + delta + total) % total;
                 this.studyState.flipDeg = 0;
                 this.render();
@@ -1298,11 +1281,11 @@
                 if (nextInner) {
                     nextInner.style.transition = 'none';
                     nextInner.style.opacity = '0';
-                    nextInner.style.transform = `translate3d(${delta * 220}px, 0, 0) rotate(0deg)`;
+                    nextInner.style.transform = `translate3d(${delta * 180}px, 0, 0)`;
                     requestAnimationFrame(() => {
-                        nextInner.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
+                        nextInner.style.transition = 'transform 0.26s ease-out, opacity 0.2s ease';
                         nextInner.style.opacity = '1';
-                        nextInner.style.transform = 'translate3d(0, 0, 0) rotate(0deg) rotateY(0deg)';
+                        nextInner.style.transform = 'translate3d(0, 0, 0) rotateY(0deg)';
                     });
                 }
             }
@@ -1313,28 +1296,29 @@
                 const currentCard = cards[this.studyState.currentIndex];
                 if (!currentCard) return;
 
+                this.studyState.isAnimatingOut = true;
                 const sign = directionSign !== null ? directionSign : (status === 'known' ? 1 : -1);
                 const inner = document.getElementById('flashcard-inner');
 
                 if (inner) {
-                    this.studyState.isAnimatingOut = true;
                     inner.classList.remove('is-dragging');
                     const overlays = inner.querySelectorAll('.edge-gradient-overlay');
                     overlays.forEach(ov => {
                         ov.style.background = sign > 0
-                            ? 'linear-gradient(270deg, rgba(16, 185, 129, 0.58) 0%, rgba(16, 185, 129, 0.22) 38%, rgba(16, 185, 129, 0.04) 72%, transparent 100%)'
-                            : 'linear-gradient(90deg, rgba(245, 158, 11, 0.58) 0%, rgba(245, 158, 11, 0.22) 38%, rgba(245, 158, 11, 0.04) 72%, transparent 100%)';
+                            ? 'linear-gradient(270deg, rgba(16, 185, 129, 0.55) 0%, rgba(16, 185, 129, 0.18) 38%, transparent 100%)'
+                            : 'linear-gradient(90deg, rgba(245, 158, 11, 0.55) 0%, rgba(245, 158, 11, 0.18) 38%, transparent 100%)';
                         ov.style.boxShadow = sign > 0
-                            ? 'inset -14px 0 28px -6px rgba(16, 185, 129, 0.65)'
-                            : 'inset 14px 0 28px -6px rgba(245, 158, 11, 0.65)';
+                            ? 'inset -14px 0 28px -6px rgba(16, 185, 129, 0.6)'
+                            : 'inset 14px 0 28px -6px rgba(245, 158, 11, 0.6)';
                         ov.style.opacity = '1';
                     });
-                    inner.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease';
+                    inner.style.transition = 'transform 0.24s ease-out, opacity 0.2s ease';
                     inner.style.opacity = '0';
-                    inner.style.transform = `translate3d(${sign * 260}px, 0, 0) rotate(${sign * 14}deg) rotateY(${this.studyState.flipDeg}deg)`;
-                    await new Promise(resolve => setTimeout(resolve, 270));
-                    this.studyState.isAnimatingOut = false;
+                    inner.style.transform = `translate3d(${sign * 240}px, 0, 0) rotate(${sign * 10}deg) rotateY(${this.studyState.flipDeg}deg)`;
                 }
+
+                await new Promise(resolve => setTimeout(resolve, 210));
+                this.studyState.isAnimatingOut = false;
 
                 this.studyState.sessionResults[currentCard.id] = status;
 
@@ -1407,7 +1391,6 @@
                 const step = (now) => {
                     const elapsed = now - startTime;
                     const t = Math.min(1, elapsed / duration);
-                    // Ease-out cubic
                     const eased = 1 - Math.pow(1 - t, 3);
 
                     const currentRatio = targetRatio * eased;
@@ -1764,6 +1747,9 @@
             }
 
             bindGlobalEvents() {
+                if (this.eventsBound) return;
+                this.eventsBound = true;
+
                 document.addEventListener('click', () => {
                     if (this.openFolderMenuDeckId !== null) {
                         this.openFolderMenuDeckId = null;
@@ -1771,21 +1757,49 @@
                     }
                 });
 
-                document.addEventListener('pointermove', (e) => {
-                    if (this.currentView === 'study' || this.currentView === 'browse') {
-                        this.handleCardPointerMove(e);
+                document.addEventListener('touchstart', (e) => {
+                    if (this.currentView !== 'study' && this.currentView !== 'browse') return;
+                    if (!e.target.closest('#flashcard-inner') || e.target.closest('img')) return;
+                    if (e.touches && e.touches.length === 1) {
+                        this.beginDrag(e.touches[0].clientX, 'touch');
+                    }
+                }, { passive: true });
+
+                document.addEventListener('touchmove', (e) => {
+                    if (!this.drag.active || this.drag.source !== 'touch') return;
+                    if (e.touches && e.touches.length === 1) {
+                        this.updateDrag(e.touches[0].clientX, 'touch', e);
                     }
                 }, { passive: false });
 
-                document.addEventListener('pointerup', (e) => {
-                    if (this.currentView === 'study' || this.currentView === 'browse') {
-                        this.handleCardPointerUp(e);
+                document.addEventListener('touchend', () => {
+                    if (this.drag.active && this.drag.source === 'touch') {
+                        this.endDrag('touch');
+                    }
+                }, { passive: true });
+
+                document.addEventListener('touchcancel', () => {
+                    if (this.drag.active && this.drag.source === 'touch') {
+                        this.endDrag('touch');
+                    }
+                }, { passive: true });
+
+                document.addEventListener('mousedown', (e) => {
+                    if (e.button !== 0) return;
+                    if (this.currentView !== 'study' && this.currentView !== 'browse') return;
+                    if (!e.target.closest('#flashcard-inner') || e.target.closest('img')) return;
+                    this.beginDrag(e.clientX, 'mouse');
+                });
+
+                document.addEventListener('mousemove', (e) => {
+                    if (this.drag.active && this.drag.source === 'mouse') {
+                        this.updateDrag(e.clientX, 'mouse', e);
                     }
                 });
 
-                document.addEventListener('pointercancel', (e) => {
-                    if (this.currentView === 'study' || this.currentView === 'browse') {
-                        this.handleCardPointerUp(e);
+                document.addEventListener('mouseup', () => {
+                    if (this.drag.active && this.drag.source === 'mouse') {
+                        this.endDrag('mouse');
                     }
                 });
 
@@ -2138,9 +2152,7 @@
                             </div>
 
                             <div class="flashcard-perspective">
-                                <div id="flashcard-inner"
-                                     onpointerdown="app.handleCardPointerDown(event)"
-                                     class="flashcard-inner cursor-pointer select-none">
+                                <div id="flashcard-inner" class="flashcard-inner cursor-pointer select-none">
                                     <div class="flashcard-face">
                                         <div class="text-[11px] font-semibold uppercase tracking-wider opacity-60">
                                             ${this.t('frontLabel')}
@@ -2245,9 +2257,7 @@
                                 ${this.t('knowItBtn')} →
                             </div>
 
-                            <div id="flashcard-inner"
-                                 onpointerdown="app.handleCardPointerDown(event)"
-                                 class="flashcard-inner w-full cursor-pointer select-none">
+                            <div id="flashcard-inner" class="flashcard-inner w-full cursor-pointer select-none">
                                 <div class="flashcard-face">
                                     <div class="edge-gradient-overlay"></div>
                                     <div class="text-[11px] font-semibold uppercase tracking-wider opacity-55">
