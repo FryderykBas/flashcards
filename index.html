@@ -116,7 +116,7 @@
             position: relative;
             width: 100%;
             height: 360px;
-            transform-origin: 50% 420%;
+            transform-origin: 50% 560%;
             transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
             transform-style: preserve-3d;
             will-change: transform;
@@ -156,10 +156,10 @@
         .edge-gradient-overlay {
             position: absolute;
             inset: 0;
+            z-index: 10;
             pointer-events: none;
             opacity: 0;
             border-radius: inherit;
-            transition: opacity 0.08s linear;
         }
 
         html.forest .flashcard-face {
@@ -644,6 +644,7 @@
                 this.currentView = 'home';
                 this.activeDeck = null;
                 this.toastTimeout = null;
+                this.summaryAnimRafId = null;
 
                 this.theme = localStorage.getItem('flashcards_theme') || 'forest';
                 if (this.theme !== 'forest' && this.theme !== 'coffee') {
@@ -967,6 +968,11 @@
             }
 
             async navigate(view, deckId = null) {
+                if (this.summaryAnimRafId) {
+                    cancelAnimationFrame(this.summaryAnimRafId);
+                    this.summaryAnimRafId = null;
+                }
+
                 this.currentView = view;
                 this.openFolderMenuDeckId = null;
                 this.decks = await this.db.getAllDecks();
@@ -981,7 +987,7 @@
                 if (view === 'study') {
                     html.classList.add('study-locked');
                     if (header) header.classList.add('hidden');
-                    if (root) root.className = 'flex-1 min-h-0 w-full max-w-2xl mx-auto px-4 pt-3 pb-4 flex flex-col justify-start overflow-hidden';
+                    if (root) root.className = 'flex-1 min-h-0 w-full max-w-2xl mx-auto px-4 pt-3 pb-4 flex flex-col overflow-hidden';
                 } else {
                     if (view === 'browse') html.classList.add('browse-mode');
                     if (header) header.classList.remove('hidden');
@@ -1184,36 +1190,38 @@
                 const flipDeg = this.studyState.flipDeg || 0;
 
                 if (this.currentView === 'browse') {
-                    // Prosta linia i ruch 1:1 za palcem
                     inner.classList.toggle('is-dragging', Boolean(this.swipeState.active));
                     inner.style.transform = `translate3d(${dx}px, 0, 0) rotate(0deg) rotateY(${flipDeg}deg)`;
                     return;
                 }
 
-                // Tryb Study: duży okrąg pod kartą (transform-origin: 50% 420%) i ruch 1:1 za palcem
-                const angle = Math.max(-26, Math.min(26, (dx / 240) * 26));
+                const moveX = dx * 0.65;
+                const angle = Math.max(-12, Math.min(12, (dx / 220) * 12));
                 inner.classList.toggle('is-dragging', Boolean(this.swipeState.active));
-                inner.style.transform = `translate3d(${dx}px, 0, 0) rotate(${angle}deg) rotateY(${flipDeg}deg)`;
+                inner.style.transform = `translate3d(${moveX}px, 0, 0) rotate(${angle}deg) rotateY(${flipDeg}deg)`;
 
-                const intensity = Math.min(1, Math.max(0, (Math.abs(dx) - 14) / 105));
+                const intensity = Math.min(1, Math.max(0, (Math.abs(dx) - 8) / 85));
                 const overlays = inner.querySelectorAll('.edge-gradient-overlay');
                 overlays.forEach(ov => {
-                    if (dx < -8) {
-                        ov.style.background = 'linear-gradient(90deg, rgba(245, 158, 11, 0.34) 0%, rgba(245, 158, 11, 0.06) 45%, transparent 100%)';
+                    if (dx < -6) {
+                        ov.style.background = 'linear-gradient(90deg, rgba(245, 158, 11, 0.58) 0%, rgba(245, 158, 11, 0.22) 38%, rgba(245, 158, 11, 0.04) 72%, transparent 100%)';
+                        ov.style.boxShadow = 'inset 14px 0 28px -6px rgba(245, 158, 11, 0.65)';
                         ov.style.opacity = String(intensity);
-                    } else if (dx > 8) {
-                        ov.style.background = 'linear-gradient(270deg, rgba(16, 185, 129, 0.34) 0%, rgba(16, 185, 129, 0.06) 45%, transparent 100%)';
+                    } else if (dx > 6) {
+                        ov.style.background = 'linear-gradient(270deg, rgba(16, 185, 129, 0.58) 0%, rgba(16, 185, 129, 0.22) 38%, rgba(16, 185, 129, 0.04) 72%, transparent 100%)';
+                        ov.style.boxShadow = 'inset -14px 0 28px -6px rgba(16, 185, 129, 0.65)';
                         ov.style.opacity = String(intensity);
                     } else {
                         ov.style.opacity = '0';
+                        ov.style.boxShadow = 'none';
                     }
                 });
 
                 if (leftBadge) {
-                    leftBadge.style.opacity = dx < -18 ? String(Math.min(1, (-dx - 18) / 55)) : '0';
+                    leftBadge.style.opacity = dx < -16 ? String(Math.min(1, (-dx - 16) / 50)) : '0';
                 }
                 if (rightBadge) {
-                    rightBadge.style.opacity = dx > 18 ? String(Math.min(1, (dx - 18) / 55)) : '0';
+                    rightBadge.style.opacity = dx > 16 ? String(Math.min(1, (dx - 16) / 50)) : '0';
                 }
             }
 
@@ -1268,7 +1276,7 @@
                 this.swipeState.moved = false;
 
                 if (this.currentView === 'study') {
-                    if (wasMoved && Math.abs(dx) > 70) {
+                    if (wasMoved && Math.abs(dx) > 75) {
                         const status = dx > 0 ? 'known' : 'learning';
                         await this.rateCurrentCard(status, dx > 0 ? 1 : -1);
                     } else {
@@ -1337,13 +1345,16 @@
                     const overlays = inner.querySelectorAll('.edge-gradient-overlay');
                     overlays.forEach(ov => {
                         ov.style.background = sign > 0
-                            ? 'linear-gradient(270deg, rgba(16, 185, 129, 0.42) 0%, rgba(16, 185, 129, 0.08) 50%, transparent 100%)'
-                            : 'linear-gradient(90deg, rgba(245, 158, 11, 0.42) 0%, rgba(245, 158, 11, 0.08) 50%, transparent 100%)';
+                            ? 'linear-gradient(270deg, rgba(16, 185, 129, 0.58) 0%, rgba(16, 185, 129, 0.22) 38%, rgba(16, 185, 129, 0.04) 72%, transparent 100%)'
+                            : 'linear-gradient(90deg, rgba(245, 158, 11, 0.58) 0%, rgba(245, 158, 11, 0.22) 38%, rgba(245, 158, 11, 0.04) 72%, transparent 100%)';
+                        ov.style.boxShadow = sign > 0
+                            ? 'inset -14px 0 28px -6px rgba(16, 185, 129, 0.65)'
+                            : 'inset 14px 0 28px -6px rgba(245, 158, 11, 0.65)';
                         ov.style.opacity = '1';
                     });
                     inner.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease';
                     inner.style.opacity = '0';
-                    inner.style.transform = `translate3d(${sign * 320}px, 0, 0) rotate(${sign * 26}deg) rotateY(${this.studyState.flipDeg}deg)`;
+                    inner.style.transform = `translate3d(${sign * 260}px, 0, 0) rotate(${sign * 14}deg) rotateY(${this.studyState.flipDeg}deg)`;
                     await new Promise(resolve => setTimeout(resolve, 270));
                     this.studyState.isAnimatingOut = false;
                 }
@@ -1396,6 +1407,59 @@
                     knownCards,
                     learningCards
                 };
+            }
+
+            animateSummaryChart() {
+                if (this.summaryAnimRafId) {
+                    cancelAnimationFrame(this.summaryAnimRafId);
+                    this.summaryAnimRafId = null;
+                }
+
+                const progressCircle = document.getElementById('summary-progress-circle');
+                const percentLabel = document.getElementById('summary-percent-label');
+                const countLabel = document.getElementById('summary-count-label');
+                if (!progressCircle || !percentLabel) return;
+
+                const stats = this.computeRoundStats();
+                const radius = 54;
+                const circumference = 2 * Math.PI * radius;
+                const targetRatio = stats.total > 0 ? (stats.knownCount / stats.total) : 0;
+                const duration = 720;
+                const startTime = performance.now();
+
+                const step = (now) => {
+                    const elapsed = now - startTime;
+                    const t = Math.min(1, elapsed / duration);
+                    // Ease-out cubic
+                    const eased = 1 - Math.pow(1 - t, 3);
+
+                    const currentRatio = targetRatio * eased;
+                    const currentDash = currentRatio * circumference;
+                    const remainingDash = Math.max(0, circumference - currentDash);
+
+                    progressCircle.setAttribute('stroke-dasharray', `${currentDash} ${remainingDash}`);
+                    if (stats.knownCount > 0 && currentDash > 0.5) {
+                        progressCircle.setAttribute('stroke-linecap', stats.learningCount > 0 ? 'butt' : 'round');
+                    }
+
+                    const animatedPercent = Math.round(stats.percent * eased);
+                    percentLabel.textContent = `${animatedPercent}%`;
+
+                    if (countLabel) {
+                        const animatedCount = Math.round(stats.knownCount * eased);
+                        countLabel.textContent = `${animatedCount} / ${stats.total}`;
+                    }
+
+                    if (t < 1) {
+                        this.summaryAnimRafId = requestAnimationFrame(step);
+                    } else {
+                        this.summaryAnimRafId = null;
+                        percentLabel.textContent = `${stats.percent}%`;
+                        if (countLabel) countLabel.textContent = `${stats.knownCount} / ${stats.total}`;
+                    }
+                };
+
+                this.summaryAnimRafId = requestAnimationFrame(step);
             }
 
             async handleSummaryPrimaryAction() {
@@ -1820,7 +1884,11 @@
                     this.applyCardTransform();
                 } else if (this.currentView === 'study') {
                     root.innerHTML = this.renderFocusedStudyView();
-                    this.applyCardTransform();
+                    if (this.studyState.isCompleted) {
+                        this.animateSummaryChart();
+                    } else {
+                        this.applyCardTransform();
+                    }
                 } else if (this.currentView === 'edit') {
                     root.innerHTML = this.renderEditView();
                     this.updateToolbarState();
@@ -2191,7 +2259,7 @@
                         </span>
                     </div>
 
-                    <div class="flex flex-col items-center justify-start pt-2 gap-4">
+                    <div class="flex-1 flex flex-col items-center justify-center md:justify-start md:pt-2 gap-4">
                         <div class="relative w-full flashcard-perspective">
                             <div id="swipe-badge-left" style="opacity:0" class="pointer-events-none absolute top-4 left-4 z-20 px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-amber-950 shadow-md">
                                 ← ${this.t('stillLearningBtn')}
@@ -2272,9 +2340,6 @@
 
                 const radius = 54;
                 const circumference = 2 * Math.PI * radius;
-                const knownRatio = stats.total > 0 ? (stats.knownCount / stats.total) : 0;
-                const knownDash = knownRatio * circumference;
-                const learningDash = circumference - knownDash;
 
                 const isPerfect = stats.learningCount === 0;
                 const actionBtnLabel = isPerfect
@@ -2290,7 +2355,7 @@
                     : 'bg-white border-forest-200 text-forest-800 hover:bg-forest-100';
 
                 return `
-                    <div class="mt-4 w-full max-w-lg mx-auto">
+                    <div class="my-auto w-full max-w-lg mx-auto">
                         <div class="${cardSurface} border rounded-3xl p-6 sm:p-8 shadow-sm text-center space-y-6">
                             <div class="space-y-1.5">
                                 <h2 class="text-2xl font-bold tracking-tight">${this.t('summaryHeading')}</h2>
@@ -2310,17 +2375,18 @@
                                             stroke-opacity="0.28"
                                         />
                                         <circle
+                                            id="summary-progress-circle"
                                             cx="70" cy="70" r="${radius}"
                                             fill="transparent"
                                             stroke="${isCoffee ? '#b88655' : '#25462e'}"
                                             stroke-width="16"
-                                            stroke-linecap="${stats.knownCount > 0 && stats.learningCount > 0 ? 'butt' : 'round'}"
-                                            stroke-dasharray="${knownDash} ${learningDash}"
+                                            stroke-linecap="round"
+                                            stroke-dasharray="0 ${circumference}"
                                         />
                                     </svg>
                                     <div class="absolute inset-0 flex flex-col items-center justify-center">
-                                        <span class="text-2xl font-bold">${stats.percent}%</span>
-                                        <span class="text-[11px] opacity-60">${stats.knownCount} / ${stats.total}</span>
+                                        <span id="summary-percent-label" class="text-2xl font-bold tabular-nums">0%</span>
+                                        <span id="summary-count-label" class="text-[11px] opacity-60 tabular-nums">0 / ${stats.total}</span>
                                     </div>
                                 </div>
 
