@@ -1195,7 +1195,7 @@
                     return;
                 }
 
-                const moveX = dx * 0.65;
+                const moveX = dx;
                 const angle = Math.max(-12, Math.min(12, (dx / 220) * 12));
                 inner.classList.toggle('is-dragging', Boolean(this.swipeState.active));
                 inner.style.transform = `translate3d(${moveX}px, 0, 0) rotate(${angle}deg) rotateY(${flipDeg}deg)`;
@@ -1249,50 +1249,27 @@
                 if (this.swipeState.moved) {
                     if (e.cancelable) e.preventDefault();
                     this.swipeState.deltaX = dx;
+
+                    // W trybie Study: po przekroczeniu 110px karta sama odlatuje dalej
+                    if (this.currentView === 'study' && Math.abs(dx) >= 110) {
+                        if (this.swipeState.rafId) {
+                            cancelAnimationFrame(this.swipeState.rafId);
+                            this.swipeState.rafId = null;
+                        }
+                        this.swipeState.active = false;
+                        this.swipeState.pointerId = null;
+                        this.swipeState.deltaX = 0;
+                        this.swipeState.moved = false;
+                        const status = dx > 0 ? 'known' : 'learning';
+                        this.rateCurrentCard(status, dx > 0 ? 1 : -1);
+                        return;
+                    }
+
                     if (!this.swipeState.rafId) {
                         this.swipeState.rafId = requestAnimationFrame(() => {
                             this.swipeState.rafId = null;
                             this.applyCardTransform();
                         });
-                    }
-                }
-            }
-
-            async handleCardPointerUp(e) {
-                if (!this.swipeState.active) return;
-                if (e && this.swipeState.pointerId !== null && e.pointerId !== this.swipeState.pointerId) return;
-
-                if (this.swipeState.rafId) {
-                    cancelAnimationFrame(this.swipeState.rafId);
-                    this.swipeState.rafId = null;
-                }
-
-                const dx = this.swipeState.deltaX;
-                const wasMoved = this.swipeState.moved;
-
-                this.swipeState.active = false;
-                this.swipeState.pointerId = null;
-                this.swipeState.deltaX = 0;
-                this.swipeState.moved = false;
-
-                if (this.currentView === 'study') {
-                    if (wasMoved && Math.abs(dx) > 75) {
-                        const status = dx > 0 ? 'known' : 'learning';
-                        await this.rateCurrentCard(status, dx > 0 ? 1 : -1);
-                    } else {
-                        this.applyCardTransform();
-                        if (!wasMoved) {
-                            this.flipCard(1);
-                        }
-                    }
-                } else if (this.currentView === 'browse') {
-                    if (wasMoved && Math.abs(dx) > 70) {
-                        await this.animateBrowseStep(dx < 0 ? 1 : -1);
-                    } else {
-                        this.applyCardTransform();
-                        if (!wasMoved) {
-                            this.flipCard(1);
-                        }
                     }
                 }
             }
